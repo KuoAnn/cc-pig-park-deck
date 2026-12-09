@@ -3,5 +3,9 @@ window.DECK_PAGES = [
   {
     "file": "01-cover.html",
     "title": "CC豬仔園區"
+  },
+  {
+    "file": "02-coffee.html",
+    "title": "08:30 咖啡，開工"
   }
 ];
