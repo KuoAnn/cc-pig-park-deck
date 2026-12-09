@@ -27,5 +27,9 @@ window.DECK_PAGES = [
   {
     "file": "07-dispatch.html",
     "title": "14:00 派工：一問一豬一技"
+  },
+  {
+    "file": "08-breeds.html",
+    "title": "豬仔品種圖鑑"
   }
 ];
