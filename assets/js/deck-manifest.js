@@ -23,5 +23,9 @@ window.DECK_PAGES = [
   {
     "file": "06-sort.html",
     "title": "13:30 分類：依專案分欄"
+  },
+  {
+    "file": "07-dispatch.html",
+    "title": "14:00 派工：一問一豬一技"
   }
 ];
