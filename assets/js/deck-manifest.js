@@ -35,5 +35,9 @@ window.DECK_PAGES = [
   {
     "file": "09-patrol.html",
     "title": "16:00 巡園：誰在混？"
+  },
+  {
+    "file": "10-delivery.html",
+    "title": "17:00 豬仔交貨"
   }
 ];
