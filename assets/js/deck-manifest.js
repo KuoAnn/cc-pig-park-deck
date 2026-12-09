@@ -7,5 +7,9 @@ window.DECK_PAGES = [
   {
     "file": "02-coffee.html",
     "title": "08:30 咖啡，開工"
+  },
+  {
+    "file": "03-messages.html",
+    "title": "10:00 訊息一直來"
   }
 ];
