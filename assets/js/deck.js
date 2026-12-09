@@ -80,6 +80,7 @@
     el.querySelectorAll("[data-cur]").forEach((x) => x.classList.toggle("cur", +x.dataset.cur === step || (x.dataset.hold != null && step >= +x.dataset.cur)));
     document.body.classList.toggle("dark", el.hasAttribute("data-dark"));
     if (el.hasAttribute("data-demo")) demo();
+    document.dispatchEvent(new CustomEvent("deck:step", { detail: { step, slide: el } }));
 
     const n = pageIdx >= 0 ? pageIdx + 1 : "?";
     document.getElementById("counter").textContent = `${n} / ${PAGES.length || "?"}`;
