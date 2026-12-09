@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/css/deck.css"><link rel="stylesheet" href="../assets/css/story.css">
+<title>元件圖鑑</title><style>html,body{overflow:visible;height:auto;background:#F7F5F0}.g{display:grid;grid-template-columns:repeat(6,150px);gap:18px;padding:20px}</style>
+<script src="../assets/js/story.js" defer></script></head><body><div class="g" id="g"></div>
+<script>
+const g=document.getElementById('g');
+for(const b of ['luna','sol','codex','copilot'])for(const s of ['idle','run','done','slack','zap','need'])g.insertAdjacentHTML('beforeend',`<cc-pig breed="${b}" state="${s}" size="130" tag="${b}/${s}"></cc-pig>`);
+for(const m of ['happy','focus','panic','smug'])g.insertAdjacentHTML('beforeend',`<cc-engineer mood="${m}" prop="${m=='happy'?'mug':m=='smug'?'zapper':m=='panic'?'':'crook bag'}" size="120"></cc-engineer>`);
+</script></body></html>
