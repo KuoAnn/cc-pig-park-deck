@@ -31,5 +31,9 @@ window.DECK_PAGES = [
   {
     "file": "08-breeds.html",
     "title": "豬仔品種圖鑑"
+  },
+  {
+    "file": "09-patrol.html",
+    "title": "16:00 巡園：誰在混？"
   }
 ];
