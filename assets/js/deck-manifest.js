@@ -11,5 +11,9 @@ window.DECK_PAGES = [
   {
     "file": "03-messages.html",
     "title": "10:00 訊息一直來"
+  },
+  {
+    "file": "04-boom.html",
+    "title": "11:30 爆炸"
   }
 ];
