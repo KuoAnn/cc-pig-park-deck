@@ -19,5 +19,9 @@ window.DECK_PAGES = [
   {
     "file": "05-herdr.html",
     "title": "還好我有 herdr"
+  },
+  {
+    "file": "06-sort.html",
+    "title": "13:30 分類：依專案分欄"
   }
 ];
