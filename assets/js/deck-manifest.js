@@ -15,5 +15,9 @@ window.DECK_PAGES = [
   {
     "file": "04-boom.html",
     "title": "11:30 爆炸"
+  },
+  {
+    "file": "05-herdr.html",
+    "title": "還好我有 herdr"
   }
 ];
