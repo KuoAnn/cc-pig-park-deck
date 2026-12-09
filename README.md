@@ -1,39 +1,60 @@
-# herdr 三分鐘推廣簡報（拆頁版）
+# CC豬仔園區・工程師的一天（road show 簡報）
 
-由 `../herdr 三分鐘推廣簡報_20261208.html` 拆出，畫面逐頁逐步與原檔一致。
+用「工程師的一天」故事線包裝 herdr：把 AI agent 比喻成園區裡的豬仔，集中管理、看誰在混、在混的就電它。
 
 ## 開啟
 雙擊 `index.html`（會跳到第 1 頁），或直接開任一 `slides/*.html` 單頁預覽。
+元件長相看 `docs/components.html`。
+
+## 故事線
+| # | 時間 | 頁面 | 橋段 | 實際畫面 |
+|---|---|---|---|---|
+| 1 | — | `01-cover` | CC豬仔園區開場、「請勿通報」梗 | 概念圖 |
+| 2 | 08:30 | `02-coffee` | 咖啡 → 開發，立 flag「今天準時下班」 | 程式碼示意，待補 |
+| 3 | 10:00 | `03-messages` | 訊息一直來，99+ | 訊息示意，待補 |
+| 4 | 11:30 | `04-boom` | 認知債爆表 → 「還好我有 herdr」 | 概念圖 |
+| 5 | 11:35 | `05-herdr` | 園區大門打開，herdr 登場 | 沿用 herdr 官網截圖 |
+| 6 | 13:30 | `06-sort` | 分類：mod 依專案分圈、篩選 | 沿用 mod 截圖 |
+| 7 | 14:00 | `07-dispatch` | 派工：一問一豬一技（技能＝裝備） | 待補技能選單截圖 |
+| 8 | 14:05 | `08-breeds` | 豬仔品種圖鑑：看題目挑豬 | 概念圖 |
+| 9 | 16:00 | `09-patrol` | 巡園：誰完成、誰在混 → 電它 | 待補 herdr 狀態截圖 |
+| 10 | 17:00 | `10-delivery` | 豬仔交貨：測資、APP、回覆 | 沿用 v1 結果截圖 |
+| 11 | 18:00 | `11-wrapup` | 一天又平安的過去了，感謝 CC豬仔 | 概念圖 |
+
+未用到的 v1 截圖仍在 `assets/img/`（水平分割、狀態側欄、技能選單、客製 UI），補畫面時可直接引用。
 
 ## 結構
 ```
-index.html                 入口，跳轉第 1 頁
-slides/NN-slug.html        每頁一檔：<section class="slide"> + 備忘稿
-assets/css/deck.css        全部樣式（共用元件 class 都在這）
-assets/js/deck.js          共用 runtime：HUD、頁碼、備忘稿、分步、跨頁導航、計時
-assets/js/deck-manifest.js 頁序清單（增刪、調換頁面只改這裡）
-assets/img/                原本內嵌的 base64 圖片
+index.html                 入口
+slides/NN-slug.html        每頁一檔
+assets/css/deck.css        v1 共用樣式（標題、標籤、卡片、截圖框…）
+assets/css/story.css       故事線元件與動畫
+assets/js/deck.js          簡報 runtime：HUD、頁碼、備忘稿、分步、跨頁導航
+assets/js/story.js         <cc-pig>、<cc-engineer>、時鐘進度條
+assets/js/deck-manifest.js 頁序清單
+archive/v1-herdr-intro/    舊版備份（git tag v1-herdr-intro），只供取用
+docs/components.html       元件圖鑑
 ```
 
-## 編輯單頁
-- 內容：改 `slides/NN-*.html` 裡的 `<section class="slide">`。
-- 分步：`data-steps="N"` 是本頁步數；元素加 `class="f" data-s="k"` 表示第 k 步出現，`data-fx` 選進場效果（up / pop / drop / left / drawy…），`data-d` 為延遲（×0.15s）。
-- 深色頁：section 加 `data-dark`。互動 demo 頁：加 `data-demo`。
-- 備忘稿：頁尾 `<script type="text/plain" id="speaker-notes">` 內的純文字，換行照原樣顯示。
-
 ## 共用元件
-| 元件 | 來源 | 用法 |
-|---|---|---|
-| HUD／頁碼／備忘稿面板 | `deck.js` 自動注入 | 頁面不用寫，N 開關備忘稿、F 全螢幕 |
-| 標籤列 | `deck.css` `.pills` `.pl` | `.pl.y` 黃、`.pl.d` 深、`.pl.w` 白、`.pl.cr` 米 |
-| 標題 | `.ttl`、重點字 `<em>` | |
-| 卡片／截圖框 | `.card`、`.shot`、`.browser` | |
-| 定位 | `.abs` + inline `left/top/width` | 舞台固定 1280×720 |
+**豬仔** `<cc-pig breed="luna" state="run" size="120">`
+- `breed`：`luna` 笨笨豬・GPT 6 Luna／`sol` 學霸豬・GPT-6.1-Sol／`codex` 工頭豬・Codex／`copilot` 驗收豬・Copilot
+- `state`：`idle` `run`（打筆電）`done`（打勾跳）`slack`（睡覺 Zzz）`zap`（被電）`need`（需要我）
+- `data-states='["slack","zap","run"]'`：依頁內步數切換；`tag="自訂名牌"`、`notag` 隱藏名牌
 
-## 新增一頁
-1. 複製一個相近的 `slides/*.html` 改名。
-2. 在 `deck-manifest.js` 對應位置加 `{ "file": "...", "title": "..." }`。
+**工程師** `<cc-engineer mood="happy" prop="mug" size="160">`
+- `mood`：`happy` `focus` `panic` `smug`；`data-moods` 依步數切換
+- `prop`（可多個，空白分隔）：`mug` 咖啡、`crook` 牧羊杖、`zapper` 電擊棒、`bag` 公事包
+
+**時鐘**：section 加 `data-time="10:00" data-day="0.2"`，右上角自動出現時間與一天進度條。
+
+**積木 class**：`.fence`（豬圈，`.sign` 招牌）、`.say`（對白，`.y` 黃／`.d` 深）、`.toast2`（訊息通知）、`.todo-shot`（待補畫面框）、`.gate`（開門動畫）、`.breed`（品種卡）。
+
+## 編輯單頁
+- 分步：`data-steps="N"`；元素加 `class="f" data-s="k"` 第 k 步出現，`data-fx` 選效果（up／pop／drop／left）；`data-cur="k"` 在第 k 步加 `.cur`，加 `data-hold` 之後保持。
+- 深色頁：section 加 `data-dark`。
+- 備忘稿：頁尾 `<script type="text/plain" id="speaker-notes">`，含講稿與時間配速。
+- 新增一頁：複製相近頁面，再到 `deck-manifest.js` 加一行。
 
 ## 導航
-→／空白／Enter 下一步（最後一步換下一頁），←／Backspace 上一步，Home／End 首末頁。
-網址 `#2` 表示本頁第 2 步，`#end` 表示本頁最後一步。計時器與備忘稿開關會跨頁保留（sessionStorage）。
+→／空白／Enter 下一步（最後一步換頁），←／Backspace 上一步，Home／End 首末頁，N 備忘稿，F 全螢幕。
