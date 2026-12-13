@@ -6,7 +6,7 @@ window.DECK_PAGES = [
   },
   {
     "file": "02-coffee.html",
-    "title": "08:30 咖啡，開工"
+    "title": "第一幕：平靜的早晨"
   },
   {
     "file": "03-messages.html",
