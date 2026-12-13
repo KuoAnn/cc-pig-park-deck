@@ -6,7 +6,7 @@
  *   breed：luna 笨笨豬 GPT 6 Luna／sol 學霸豬 GPT-6.1-Sol／codex 工頭豬 Codex／copilot 驗收豬 Copilot
  *   data-states：依頁內步數切換 state（超出長度沿用最後一個）
  *
- * <cc-engineer mood="happy|focus|panic|smug" prop="mug crook zapper bag" size="160" data-moods='["focus","panic"]'>
+ * <cc-engineer mood="happy|focus|annoyed|panic|overload|afro|smug" prop="mug crook zapper bag" size="160" data-moods='["focus","panic"]'>
  *
  * <section data-time="08:30" data-day="0.1">：自動在左下角畫時鐘與一天進度條（data-day 0~1）
  */
@@ -107,6 +107,20 @@
     }
   }
 
+  // 爆炸頭：一圈捲毛 + 冒煙 + 火花（mood="afro" 才顯示）
+  function afroSVG() {
+    let s = `<ellipse cx="63" cy="150" rx="44" ry="36" fill="#2B2E33"/>`;
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      if (a > 1.15 && a < 1.99) continue; // 下巴附近不長毛
+      s += `<circle cx="${(63 + 46 * Math.cos(a)).toFixed(1)}" cy="${(148 + 38 * Math.sin(a)).toFixed(1)}" r="${i % 2 ? 13 : 15}" fill="#2B2E33"/>`;
+    }
+    s += `<g fill="none" stroke="#4A4F57" stroke-width="2" stroke-linecap="round"><path d="M34 128 q4 -6 9 -2 M58 112 q5 -5 10 0 M86 124 q5 -4 8 2 M28 156 q3 -5 8 -1 M96 150 q4 -4 7 1"/></g>
+      <g class="eng-smoke" fill="#CFCBC2" stroke="#A9A59D" stroke-width="1.2"><circle cx="44" cy="104" r="7"/><circle cx="66" cy="98" r="9"/><circle cx="88" cy="106" r="6"/></g>
+      <g class="eng-zing" fill="#FFD966" stroke="#B07D00" stroke-width="1.2"><path d="M18 122 l3 -7 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3z"/><path d="M104 118 l2.4 -5.5 l2.4 5.5 l5.5 2.4 l-5.5 2.4 l-2.4 5.5 l-2.4 -5.5 l-5.5 -2.4z"/></g>`;
+    return s;
+  }
+
   function engSVG(props) {
     const has = (p) => props.includes(p);
     return `<svg viewBox="8 118 124 206" width="100%" height="100%" aria-hidden="true" overflow="visible">
@@ -122,8 +136,25 @@
       <path class="eng-steam" d="M100 200 q3 -6 0 -11 M106 200 q3 -6 0 -11" fill="none" stroke="#B9B4A8" stroke-width="2" stroke-linecap="round"/>` : ""}
     ${has("bag") ? `<rect x="88" y="232" width="34" height="26" rx="4" fill="#8A6A45" stroke="#5E4630" stroke-width="2"/><path d="M98 232 v-6 h14 v6" fill="none" stroke="#5E4630" stroke-width="2.4"/>` : ""}
     <g class="eng-head">
-      <circle cx="63" cy="170" r="25" fill="#F2C9A0"/>
-      <path d="M38 166 q0 -30 26 -30 q26 0 26 28 q-10 -12 -26 -12 q-16 0 -26 14 Z" fill="#2B2E33"/>
+      <g class="eng-afro">${afroSVG()}</g>
+      <circle class="eng-face" cx="63" cy="170" r="25" fill="#F2C9A0"/>
+      <path class="eng-hair" d="M38 166 q0 -30 26 -30 q26 0 26 28 q-10 -12 -26 -12 q-16 0 -26 14 Z" fill="#2B2E33"/>
+      <g class="eng-fringe" fill="#2B2E33"><circle cx="42" cy="155" r="7"/><circle cx="51" cy="149" r="8.5"/><circle cx="62" cy="147" r="9"/><circle cx="73" cy="148" r="8.5"/><circle cx="83" cy="154" r="7.5"/></g>
+      <g class="m-annoyed"><path d="M50 163 l9 4 M77 163 l-9 4" stroke="#2B2E33" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="56" cy="171" r="2.4" fill="#2B2E33"/><circle cx="71" cy="171" r="2.4" fill="#2B2E33"/>
+        <rect x="56" y="180" width="15" height="6.5" rx="2" fill="#fff" stroke="#2B2E33" stroke-width="1.6"/><path d="M61 180v6.5 M66 180v6.5" stroke="#2B2E33" stroke-width="1.2"/>
+        <g class="eng-vein" fill="none" stroke="#D93A2B" stroke-width="2.4" stroke-linecap="round"><path d="M79 143 q4 1 4 5 M89 143 q-4 1 -4 5 M79 155 q4 -1 4 -5 M89 155 q-4 -1 -4 -5"/></g></g>
+      <g class="m-overload"><circle cx="55" cy="170" r="6.5" fill="#fff" stroke="#2B2E33" stroke-width="1.6"/><circle cx="55" cy="170" r="1.4" fill="#2B2E33"/>
+        <circle cx="72" cy="170" r="6.5" fill="#fff" stroke="#2B2E33" stroke-width="1.6"/><circle cx="72" cy="170" r="1.4" fill="#2B2E33"/>
+        <path d="M53 185 l3 -3 l3 3 l3 -3 l3 3 l3 -3 l3 3" fill="none" stroke="#7A2E26" stroke-width="2.2" stroke-linejoin="round"/>
+        <g class="eng-puff" fill="#fff" stroke="#C9C4B8" stroke-width="1.4"><circle cx="34" cy="166" r="5"/><circle cx="92" cy="166" r="5"/></g>
+        <path class="eng-sweat" d="M88 150 q-5 8 0 11 q5 -3 0 -11z" fill="#A8D8FF" stroke="#6FA8D6" stroke-width="1.2"/>
+        <path class="eng-sweat s2" d="M40 152 q-4 7 0 9 q4 -2 0 -9z" fill="#A8D8FF" stroke="#6FA8D6" stroke-width="1.2"/></g>
+      <g class="m-afro"><g fill="#6E6B64" opacity=".35"><ellipse cx="47" cy="176" rx="7" ry="4"/><ellipse cx="80" cy="170" rx="5" ry="3.5"/><ellipse cx="60" cy="160" rx="6" ry="2.5"/></g>
+        <g class="eng-spiral" fill="none" stroke="#2B2E33" stroke-width="1.7" stroke-linecap="round">
+          <path d="M56 171 a1.2 1.2 0 0 1 2.4 0 a2.4 2.4 0 0 1 -4.8 0 a3.6 3.6 0 0 1 7.2 0"/><path d="M71 171 a1.2 1.2 0 0 1 2.4 0 a2.4 2.4 0 0 1 -4.8 0 a3.6 3.6 0 0 1 7.2 0"/></g>
+        <ellipse cx="63" cy="185" rx="3.2" ry="3.8" fill="#5A2A2A"/>
+        <g class="eng-cough" fill="#D6D3CC" stroke="#A9A59D" stroke-width="1.2"><circle cx="76" cy="188" r="3"/><circle cx="82" cy="185" r="4"/><circle cx="89" cy="181" r="5"/></g></g>
       <g class="m-happy"><path d="M52 172 q4 -5 8 0 M68 172 q4 -5 8 0" fill="none" stroke="#2B2E33" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M56 182 q8 9 16 0" fill="none" stroke="#B5655A" stroke-width="2.4" stroke-linecap="round"/></g>
       <g class="m-focus"><circle cx="56" cy="171" r="2.6" fill="#2B2E33"/><circle cx="72" cy="171" r="2.6" fill="#2B2E33"/>

@@ -61,12 +61,48 @@ cc-pig[state=slack] .pz-tag{opacity:.75}
 cc-engineer{display:inline-block;width:var(--eng,160px);aspect-ratio:124/206}
 cc-engineer svg *{transform-box:fill-box}
 cc-engineer [class^=m-]{display:none}
-cc-engineer[mood=happy] .m-happy,cc-engineer[mood=focus] .m-focus,cc-engineer[mood=panic] .m-panic,cc-engineer[mood=smug] .m-smug{display:inline}
+cc-engineer[mood=happy] .m-happy,cc-engineer[mood=focus] .m-focus,cc-engineer[mood=panic] .m-panic,cc-engineer[mood=smug] .m-smug,cc-engineer[mood=annoyed] .m-annoyed,cc-engineer[mood=overload] .m-overload,cc-engineer[mood=afro] .m-afro{display:inline}
 .eng-steam{animation:eng-steam 2s ease-in-out infinite}
 cc-engineer[mood=panic] .eng-body{transform-origin:center bottom;animation:pz-shock .18s linear infinite}
 .eng-sweat{transform-origin:center top;animation:pz-drip 1.2s ease-in infinite}
 .eng-spark{transform-origin:center bottom;animation:pz-flicker .25s steps(2) infinite}
 @keyframes eng-steam{0%{opacity:0;transform:translateY(4px)}50%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+
+/* 新表情：annoyed 煩躁、overload 過載、afro 爆炸頭 */
+cc-engineer .eng-afro,cc-engineer .eng-fringe{display:none}
+cc-engineer[mood=afro] .eng-afro,cc-engineer[mood=afro] .eng-fringe{display:inline}
+cc-engineer[mood=afro] .eng-hair{display:none}
+cc-engineer .eng-face{transition:fill .4s}
+cc-engineer[mood=annoyed] .eng-body{transform-origin:center bottom;animation:eng-tremble .35s linear infinite}
+.eng-vein{transform-origin:center;animation:eng-throb .6s ease-in-out infinite}
+cc-engineer[mood=overload] .eng-face{fill:#F4A48E}
+cc-engineer[mood=overload] .eng-body{transform-origin:center bottom;animation:pz-shock .12s linear infinite}
+cc-engineer[mood=overload] .eng-head{transform-origin:center bottom;animation:eng-swell .45s ease-in-out infinite alternate}
+.eng-puff circle{transform-origin:center;animation:eng-puff 1s ease-out infinite}
+.eng-puff circle+circle{animation-delay:.5s}
+.eng-sweat.s2{animation-delay:.6s}
+cc-engineer[mood=afro] .eng-face{fill:#E6BC94}
+cc-engineer[mood=afro] .eng-afro{transform-origin:center bottom;animation:afro-pop .7s cubic-bezier(.2,1.6,.4,1) both,afro-jiggle 2.6s .7s ease-in-out infinite}
+cc-engineer[mood=afro] .eng-body{transform-origin:center bottom;animation:eng-wobble 2.4s ease-in-out infinite}
+.eng-smoke circle{transform-origin:center;animation:eng-smoke 2.6s ease-out infinite}
+.eng-smoke circle:nth-child(2){animation-delay:.9s}.eng-smoke circle:nth-child(3){animation-delay:1.7s}
+.eng-zing path{transform-origin:center;animation:eng-zing 1.2s ease-in-out infinite}
+.eng-zing path+path{animation-delay:.6s}
+.eng-spiral path{transform-origin:center;animation:spin 1.6s linear infinite}
+.eng-cough circle{transform-origin:center;animation:eng-puff 1.8s ease-out infinite}
+.eng-cough circle:nth-child(2){animation-delay:.3s}.eng-cough circle:nth-child(3){animation-delay:.6s}
+cc-engineer.groove[mood=happy] .eng-body,cc-engineer.groove[mood=smug] .eng-body{transform-origin:center bottom;animation:eng-groove 1.6s ease-in-out infinite}
+cc-engineer.typing[mood=focus] .eng-body{transform-origin:center bottom;animation:pz-busy .4s ease-in-out infinite}
+@keyframes eng-tremble{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
+@keyframes eng-throb{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes eng-swell{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes eng-puff{0%{transform:translateY(0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-14px) scale(1.4);opacity:0}}
+@keyframes afro-pop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes afro-jiggle{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.04,.97) rotate(-2deg)}60%{transform:scale(.97,1.04) rotate(2deg)}}
+@keyframes eng-wobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes eng-smoke{0%{transform:translateY(6px) scale(.5);opacity:0}25%{opacity:.95}100%{transform:translateY(-34px) scale(1.6);opacity:0}}
+@keyframes eng-zing{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+@keyframes eng-groove{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}}
 
 /* ---------- 一天時鐘 ---------- */
 .dayclock{position:absolute;right:76.8px;top:60px;display:flex;align-items:center;gap:14px;z-index:3}
