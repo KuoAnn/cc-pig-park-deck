@@ -14,7 +14,7 @@ window.DECK_PAGES = [
   },
   {
     "file": "04-boom.html",
-    "title": "11:30 爆炸"
+    "title": "第三幕：腦袋火山爆發"
   },
   {
     "file": "05-herdr.html",
