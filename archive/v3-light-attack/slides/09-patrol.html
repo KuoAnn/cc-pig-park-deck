@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. 16:00 巡園：誰在混？｜CC豬仔園區</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<link rel="stylesheet" href="../assets/css/story.css">
+<script src="../assets/js/deck-manifest.js" defer></script>
+<script src="../assets/js/story.js" defer></script>
+<script src="../assets/js/deck.js" defer></script>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section class="slide" data-steps="3" data-time="16:00" data-day="0.75" aria-label="16:00 巡園：看哪隻豬完成、哪隻在混">
+  <div class="abs pills" style="left:76.8px;top:53.8px"><span class="pl y">狀態</span><span class="pl d">herdr</span><span class="pl">巡園</span></div>
+  <h2 class="abs ttl" style="left:76.8px;top:102.4px;width:1126.4px">16:00　巡園：誰做完、誰在跑、<em>誰在混</em></h2>
+  <cc-engineer class="abs" prop="zapper" mood="focus" data-moods='["focus","smug","smug","happy"]' size="165" style="left:90px;top:290px" aria-label="園長工程師拿著電擊棒"></cc-engineer>
+  <div class="abs fence" style="left:330px;top:205px;width:870px;height:410px"><span class="sign">CC豬仔園區・7 隻上工中</span>
+    <div class="pigrow" style="margin-top:28px">
+      <cc-pig breed="codex" size="112" data-states='["run","run","run","done"]' tag="工頭豬・開發"></cc-pig>
+      <cc-pig breed="sol" size="112" data-states='["run","run","run","run"]' tag="學霸豬・查邏輯"></cc-pig>
+      <cc-pig breed="copilot" size="112" data-states='["need","need","need","run"]' tag="驗收豬・等我確認"></cc-pig>
+    </div>
+    <div class="pigrow" style="margin-top:14px">
+      <cc-pig breed="codex" size="112" state="done" tag="工頭豬・模擬測資"></cc-pig>
+      <cc-pig class="suspect" breed="luna" size="112" data-states='["slack","slack","zap","run"]' data-cur="1" tag="笨笨豬・查問題"></cc-pig>
+      <cc-pig breed="copilot" size="112" state="done" tag="驗收豬・Review"></cc-pig>
+    </div>
+  </div>
+  <div class="abs say d f" data-s="1" data-fx="pop" style="left:120px;top:215px">抓到了，<br>在混！</div>
+  <div class="abs zap-hit f" data-s="2" data-fx="pop" style="left:850px;top:420px">電！⚡</div>
+  <div class="abs pzlegend f" data-s="3" data-fx="up" style="left:330px;top:628px;flex-direction:row;gap:28px">
+    <div><b style="min-width:0">✓ 完成</b></div><div><b style="min-width:0">⌨ 處理中</b></div><div><b style="min-width:0">! 需要我</b></div><div><b style="min-width:0">Zzz 在混</b></div>
+    <span class="tagline">herdr 側邊欄一眼看完</span>
+  </div>
+</section>
+</div></div>
+
+<!-- 備忘稿：純文字，換行照原樣顯示（按 N 開啟） -->
+<script type="text/plain" id="speaker-notes">
+【16:00 1:55–2:15】
+下午四點，巡園時間。herdr 的側邊欄，每隻豬的狀態一眼看完：誰做完了、誰還在跑、誰需要我確認。
+（→）然後——抓到了，這隻笨笨豬在混！
+（→）在混的就電牠！（實際上是：卡住的分頁直接切過去，補一句指令讓牠繼續。）
+（→）園區恢復秩序：完成的打勾、在跑的繼續跑、需要我的我去處理。
+（實際 herdr 狀態畫面待補）
+</script>
+</body>
+</html>
