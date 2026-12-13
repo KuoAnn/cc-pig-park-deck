@@ -192,7 +192,32 @@
     const pick = (json) => { const a = JSON.parse(json); return a[Math.min(step, a.length - 1)]; };
     slide.querySelectorAll("cc-pig[data-states]").forEach((p) => p.setAttribute("state", pick(p.dataset.states)));
     slide.querySelectorAll("cc-engineer[data-moods]").forEach((p) => p.setAttribute("mood", pick(p.dataset.moods)));
+    // 量表：data-vals 依步數設定 --v（0~100），<30 加 .low、>=100 加 .max
+    slide.querySelectorAll("[data-vals]").forEach((m) => {
+      const v = +pick(m.dataset.vals);
+      m.style.setProperty("--v", v);
+      m.classList.toggle("low", v < 30);
+      m.classList.toggle("max", v >= 100);
+    });
+    // 數字跳動：data-counts 依步數決定目標值；data-cap 封頂顯示「N+」；data-suffix 單位
+    slide.querySelectorAll("[data-counts]").forEach((c) => countTo(c, +pick(c.dataset.counts)));
   });
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countTo(c, to) {
+    const from = c._v ?? 0, cap = +c.dataset.cap || Infinity, sfx = c.dataset.suffix || "";
+    const show = (v) => { c.textContent = (v >= cap ? cap + "+" : Math.round(v)) + sfx; c.classList.toggle("is-zero", v === 0); };
+    cancelAnimationFrame(c._raf);
+    c._v = to;
+    if (calm || from === to) return show(to);
+    const t0 = performance.now(), dur = Math.min(1400, 300 + Math.abs(to - from) * 12);
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      show(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) c._raf = requestAnimationFrame(tick);
+    };
+    c._raf = requestAnimationFrame(tick);
+  }
 
   // 一天的時鐘與進度條
   document.querySelectorAll(".slide[data-time]").forEach((s) => {
