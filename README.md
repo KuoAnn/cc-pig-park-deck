@@ -10,7 +10,7 @@
 | # | 時間 | 頁面 | 橋段 | 實際畫面 |
 |---|---|---|---|---|
 | 1 | — | `01-cover` | cube 豬仔園區開場：用看板自動化，把一團亂的訊息變成可管理的待辦；18 位成員頭像（`<cc-face>`，依合照畫）圍住豬圈 | 概念圖 |
-| 2 | — | `02-pain-messages` | 痛點：我正在開發，訊息卻一直跳進來 → 通知塞滿畫面「專注？已經不見了」（取自 herdr 三分鐘推廣簡報第 2 頁） | 漫畫＋通知動畫 |
+| 2 | — | `02-pain-messages` | 痛點：我正在開發，訊息卻一直跳進來 → 通知塞滿畫面「專注？已經不見了」（取自 herdr 三分鐘推廣簡報第 2 頁）；每則訊息跳出都有叮咚聲（洗版時小聲） | 漫畫＋通知動畫 |
 | 3 | — | `03-daily-asks` | 現況：工程師一天要接的事——8 種題目與對應技能（沿用第二頁訊息配色），最後圈出這次示範的「模擬測資」 | 概念圖 |
 | 4 | 11:35 | `04-workflow` | 園區大門打開，五站看板工作流登場 | 概念圖 |
 | 5 | 14:00 | `05-dispatch` | 派工：一問一豬一技（技能＝裝備）；問題、豬、技能四組同步輪流（台股申購 API＋笨笨豬＋查業務邏輯、可用額度＋學霸豬＋PRD、模擬資料＋工頭豬＋模擬測資、回歸測試失敗＋驗收豬＋查問題） | 待補技能選單截圖 |
@@ -30,6 +30,7 @@ assets/js/deck.js          簡報 runtime：HUD、頁碼、備忘稿、分步、
 assets/js/story.js         <cc-pig>、<cc-engineer>、時鐘進度條
 assets/js/deck-manifest.js 頁序清單
 assets/js/bumblebee.js     《大黃蜂的飛行》主旋律（公版曲），Web Audio 即時合成、不需音檔；07-board 最後一步播放，M 靜音
+assets/js/chime.js         訊息「叮咚」提示音（Web Audio 合成）：元素加 data-chime，往後按到它出現時響；data-chime="soft" 小聲，M 靜音
 archive/v1-herdr-intro/    舊版備份（git tag v1-herdr-intro），只供取用
 archive/v2-story-opening/  第 1～4 頁故事線開場備份（封面、咖啡、訊息、爆炸；換成 herdr 版開場前），只供取用
 docs/components.html       元件圖鑑
