@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herdr automation-board 自動化看板生命週期 POC</title>
+  <style>
+    /* =========================================
+       設計系統與色票變數
+       ========================================= */
+    :root {
+      --bg-base: #0f1117;
+      --bg-panel: #161b22;
+      --bg-card: #1e242d;
+      --bg-card-hover: #252c38;
+      --border: #30363d;
+      --border-light: #444c56;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-muted: #6e7681;
+
+      --blue: #58a6ff;
+      --blue-soft: rgba(88, 166, 255, 0.14);
+      --green: #3fb950;
+      --green-soft: rgba(63, 185, 80, 0.14);
+      --amber: #d29922;
+      --amber-soft: rgba(210, 153, 34, 0.14);
+      --purple: #a371f7;
+      --purple-soft: rgba(163, 113, 247, 0.14);
+      --red: #f85149;
+      --red-soft: rgba(248, 81, 73, 0.16);
+      --slack: #e01e5a;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================
+       整體版面架構
+       ========================================= */
+    .app-shell {
+      display: flex;
+      height: calc(100vh - 82px);
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* 左側側邊欄 */
+    .sidebar {
+      width: 228px;
+      flex-shrink: 0;
+      background-color: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px;
+      gap: 18px;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 0 10px rgba(88, 166, 255, 0.7);
+    }
+
+    .brand-ver {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      padding: 0 6px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: default;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-item.active {
+      background-color: #212834;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .space-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .space-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .space-code {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .agent-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(48, 54, 61, 0.6);
+      font-size: 11px;
+    }
+
+    .agent-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .agent-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .status-dot.run {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .status-dot.idle {
+      background: var(--text-muted);
+    }
+
+    /* 主區域 */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background-color: var(--bg-base);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 頂部標題列 */
+    .topbar {
+      padding: 12px 18px;
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-sub {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(63, 185, 80, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: default;
+    }
+
+    .tab-btn.active {
+      background-color: #e6edf3;
+      color: #0f1117;
+      border-color: #e6edf3;
+      font-weight: 700;
+    }
+
+    .scan-bar {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      background-color: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scan-highlight {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* =========================================
+       看板區域（5 欄 + 視覺焦點區隔）
+       ========================================= */
+    .board-wrapper {
+      flex: 1;
+      padding: 16px 16px 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(210px, 1fr));
+      gap: 12px;
+      height: 100%;
+      min-height: 0;
+      position: relative;
+    }
+
+    .column {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      position: relative;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+    }
+
+    /* 管理者專注區（待處理、待驗收） */
+    .column.zone-human {
+      border: 1.5px dashed rgba(210, 153, 34, 0.55);
+      background: linear-gradient(180deg, rgba(210, 153, 34, 0.05) 0%, var(--bg-panel) 110px);
+    }
+
+    .column.zone-human.focus-active {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px rgba(210, 153, 34, 0.45), 0 0 26px rgba(210, 153, 34, 0.22);
+    }
+
+    /* AI 自動化調度區（待派工、執行中） */
+    .column.zone-ai {
+      border: 1.5px solid rgba(163, 113, 247, 0.45);
+      background: linear-gradient(180deg, rgba(88, 166, 255, 0.05) 0%, var(--bg-panel) 110px);
+      box-shadow: inset 0 0 18px rgba(88, 166, 255, 0.05);
+    }
+
+    .column.zone-ai.focus-active {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 1px rgba(163, 113, 247, 0.55), 0 0 28px rgba(88, 166, 255, 0.26);
+    }
+
+    .column.zone-done {
+      border: 1px solid rgba(63, 185, 80, 0.35);
+      background: linear-gradient(180deg, rgba(63, 185, 80, 0.05) 0%, var(--bg-panel) 110px);
+    }
+
+    .zone-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      margin: 8px 10px 0;
+    }
+
+    .zone-badge.human {
+      background: var(--amber-soft);
+      color: #f0c05a;
+      border: 1px solid rgba(210, 153, 34, 0.45);
+    }
+
+    .zone-badge.ai {
+      background: var(--purple-soft);
+      color: #cbb0ff;
+      border: 1px solid rgba(163, 113, 247, 0.45);
+    }
+
+    .zone-badge.done {
+      background: var(--green-soft);
+      color: #6ee787;
+      border: 1px solid rgba(63, 185, 80, 0.4);
+    }
+
+    .col-header {
+      padding: 8px 12px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .col-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .col-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .col-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .col-count {
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0 6px;
+    }
+
+    .col-body {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .col-empty {
+      margin: auto 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 18px 8px;
+      border: 1px dashed rgba(48, 54, 61, 0.8);
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================
+       任務卡片樣式
+       ========================================= */
+    .task-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: cardEnter 0.35s cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .task-card.highlight-amber {
+      border-color: var(--amber);
+      box-shadow: 0 0 18px rgba(210, 153, 34, 0.28);
+    }
+
+    .task-card.highlight-purple {
+      border-color: var(--purple);
+      box-shadow: 0 0 18px rgba(163, 113, 247, 0.3);
+    }
+
+    .task-card.highlight-red {
+      border-color: var(--red);
+      box-shadow: 0 0 18px rgba(248, 81, 73, 0.32);
+    }
+
+    .task-card.highlight-green {
+      border-color: var(--green);
+      box-shadow: 0 0 16px rgba(63, 185, 80, 0.24);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-id {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .card-status {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .card-status.amber {
+      color: #f0c05a;
+      background: var(--amber-soft);
+      border-color: rgba(210, 153, 34, 0.45);
+    }
+
+    .card-status.purple {
+      color: #d2baff;
+      background: var(--purple-soft);
+      border-color: rgba(163, 113, 247, 0.45);
+    }
+
+    .card-status.red {
+      color: #ffa198;
+      background: var(--red-soft);
+      border-color: rgba(248, 81, 73, 0.45);
+    }
+
+    .card-status.green {
+      color: #7ee787;
+      background: var(--green-soft);
+      border-color: rgba(63, 185, 80, 0.45);
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 9.5px;
+      font-family: var(--font-mono);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background-color: var(--bg-base);
+    }
+
+    .tag.blue { color: var(--blue); border-color: rgba(88, 166, 255, 0.4); background: var(--blue-soft); }
+    .tag.purple { color: #d2baff; border-color: rgba(163, 113, 247, 0.45); background: var(--purple-soft); }
+    .tag.amber { color: #f0c05a; border-color: rgba(210, 153, 34, 0.45); background: var(--amber-soft); }
+    .tag.green { color: #7ee787; border-color: rgba(63, 185, 80, 0.45); background: var(--green-soft); }
+    .tag.red { color: #ffa198; border-color: rgba(248, 81, 73, 0.45); background: var(--red-soft); }
+
+    .card-note {
+      font-size: 10.5px;
+      line-height: 1.4;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--amber);
+      background: rgba(210, 153, 34, 0.08);
+      color: #f3d58d;
+    }
+
+    .card-note.reject {
+      border-left-color: var(--red);
+      background: rgba(248, 81, 73, 0.12);
+      color: #ffc1ba;
+    }
+
+    .card-note.pass {
+      border-left-color: var(--green);
+      background: rgba(63, 185, 80, 0.1);
+      color: #9be9a8;
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--bg-base);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .progress-fill.fast {
+      background: linear-gradient(90deg, var(--green), var(--blue));
+    }
+
+    /* =========================================
+       Slack 通知 Toast 與飛行影子動畫
+       ========================================= */
+    .slack-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 98px;
+      width: 325px;
+      max-width: calc(100vw - 32px);
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 10px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .slack-toast {
+      background-color: #1b1f27;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--slack);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      animation: toastSlideIn 0.36s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+      transition: border-color 0.25s ease, opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    @keyframes toastSlideIn {
+      0% { opacity: 0; transform: translateX(48px) translateY(14px) scale(0.92); }
+      100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+    }
+
+    .slack-toast.converting {
+      border-color: var(--amber);
+      border-left-color: var(--amber);
+      box-shadow: 0 0 22px rgba(210, 153, 34, 0.32);
+    }
+
+    .slack-toast.leaving {
+      opacity: 0;
+      transform: translateX(-20px) scale(0.88);
+    }
+
+    .slack-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+
+    .slack-channel {
+      font-weight: 700;
+      color: #f9a8d4;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .slack-badge {
+      background: #4a154b;
+      color: #fff;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .slack-body {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .slack-status-pill {
+      align-self: flex-end;
+      font-size: 10px;
+      font-weight: 700;
+      color: #f0c05a;
+      background: var(--amber-soft);
+      border: 1px solid rgba(210, 153, 34, 0.5);
+      border-radius: 999px;
+      padding: 1.5px 8px;
+      display: none;
+    }
+
+    .slack-toast.converting .slack-status-pill {
+      display: inline-block;
+    }
+
+    .flying-ghost {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      width: 230px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      box-shadow: 0 0 26px rgba(210, 153, 34, 0.55), 0 12px 28px rgba(0, 0, 0, 0.7);
+      font-size: 11px;
+      color: #f5d88b;
+      font-weight: 600;
+      left: 0;
+      top: 0;
+      will-change: transform, opacity;
+    }
+
+    /* =========================================
+       右側滑出詳情抽屜 (Slide-over Drawer)
+       ========================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 12, 18, 0.62);
+      z-index: 65;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 440px;
+      max-width: 94vw;
+      height: calc(100vh - 82px);
+      background-color: var(--bg-panel);
+      border-left: 1px solid var(--border-light);
+      box-shadow: -14px 0 40px rgba(0, 0, 0, 0.65);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-id {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .drawer-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .drawer-close {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 4px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .drawer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.3px;
+    }
+
+    .drawer-box {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .drawer-textarea {
+      width: 100%;
+      min-height: 88px;
+      background-color: var(--bg-base);
+      border: 1.5px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #f8e3a8;
+      resize: none;
+      outline: none;
+      box-shadow: 0 0 14px rgba(210, 153, 34, 0.16);
+    }
+
+    .drawer-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--bg-panel);
+    }
+
+    .btn-primary {
+      background-color: var(--blue);
+      color: #0b0e14;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary.pulse {
+      animation: btnPulse 0.9s infinite;
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(88, 166, 255, 0.65); transform: scale(1); }
+      50% { box-shadow: 0 0 0 10px rgba(88, 166, 255, 0); transform: scale(1.03); }
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       AI 任務分派劃分表 (Routing Matrix Modal)
+       ========================================= */
+    .matrix-modal {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -46%) scale(0.95);
+      width: min(860px, 92vw);
+      background-color: rgba(22, 27, 34, 0.98);
+      border: 1.5px solid var(--purple);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 40px rgba(163, 113, 247, 0.24);
+      padding: 18px 20px;
+      z-index: 68;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .matrix-modal.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .matrix-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .matrix-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e6edf3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .matrix-sub {
+      font-size: 11px;
+      color: var(--purple);
+      font-family: var(--font-mono);
+      background: var(--purple-soft);
+      border: 1px solid rgba(163, 113, 247, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .matrix-table th {
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--bg-base);
+    }
+
+    .matrix-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .matrix-table tr.extensible td {
+      color: var(--text-muted);
+      font-style: italic;
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    /* =========================================
+       總結橫幅
+       ========================================= */
+    .summary-banner {
+      position: fixed;
+      left: 50%;
+      top: 108px;
+      transform: translate(-50%, -18px);
+      background: linear-gradient(135deg, rgba(22, 27, 34, 0.98), rgba(30, 36, 45, 0.98));
+      border: 1.5px solid var(--green);
+      border-radius: var(--radius-lg);
+      padding: 14px 24px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 32px rgba(63, 185, 80, 0.25);
+      text-align: center;
+      z-index: 66;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 90vw;
+    }
+
+    .summary-banner.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .summary-main {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .summary-sub {
+      font-size: 12px;
+      color: #9be9a8;
+      margin-top: 4px;
+    }
+
+    /* =========================================
+       底部固定簡報控制列
+       ========================================= */
+    .control-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 82px;
+      background-color: #12161e;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 18px;
+      gap: 7px;
+      z-index: 90;
+    }
+
+    .control-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .ctrl-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-light);
+    }
+
+    .ctrl-btn.primary {
+      background-color: var(--blue);
+      color: #0b0e14;
+      border-color: var(--blue);
+    }
+
+    .act-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .act-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-panel);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .act-pill.active {
+      background-color: var(--amber-soft);
+      border-color: var(--amber);
+      color: #f5d88b;
+      font-weight: 700;
+    }
+
+    .narration-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .narration-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      padding: 1px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        display: none;
+      }
+      .board-grid {
+        grid-template-columns: repeat(5, minmax(195px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左側簡易側邊欄 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-title">
+          <span class="brand-dot"></span>
+          <span>Herdr</span>
+        </div>
+        <span class="brand-ver">core v1</span>
+      </div>
+
+      <div>
+        <div class="nav-section-title">Spaces</div>
+        <div class="nav-list">
+          <div class="nav-item active">
+            <div class="space-left">
+              <span class="space-badge" style="background:#238636;">T</span>
+              <span>Terry's</span>
+            </div>
+            <span class="space-code">00592270</span>
+          </div>
+          <div class="nav-item">
+            <div class="space-left">
+              <span class="space-badge" style="background:#d29922;">舊</span>
+              <span>舊架構_mmb</span>
+            </div>
+            <span class="space-code">mmb</span>
+          </div>
+          <div class="nav-item">
+            <div class="space-left">
+              <span class="space-badge" style="background:#1f6feb;">新</span>
+              <span>新架構</span>
+            </div>
+            <span class="space-code">cube</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-section-title">Agents 狀態</div>
+        <div class="nav-list">
+          <div class="agent-item">
+            <div class="agent-row">
+              <span>Codex</span>
+              <span class="status-dot run"></span>
+            </div>
+            <div class="agent-desc">架構師 / 知識庫查證 / API</div>
+          </div>
+          <div class="agent-item">
+            <div class="agent-row">
+              <span>Copilot</span>
+              <span class="status-dot run"></span>
+            </div>
+            <div class="agent-desc">UI 產圖 / 一般工程師切版</div>
+          </div>
+          <div class="agent-item">
+            <div class="agent-row">
+              <span>QA-Verifier</span>
+              <span class="status-dot idle"></span>
+            </div>
+            <div class="agent-desc">自動化驗收 / 法遵檢核</div>
+          </div>
+          <div class="agent-item">
+            <div class="agent-row">
+              <span>+ 可擴充 Agent</span>
+              <span class="status-dot idle"></span>
+            </div>
+            <div class="agent-desc">預留插件式調度介面</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主區域 -->
+    <main class="main-area">
+      <!-- 頂部標題列 -->
+      <header class="topbar">
+        <div class="topbar-row">
+          <div class="topbar-title-group">
+            <h1 class="topbar-title">任務交接站｜automation-board</h1>
+            <span class="topbar-sub">Slack → Skill → Model → 驗收</span>
+          </div>
+          <span class="live-pill">
+            <span class="status-dot run"></span>
+            服務運作中
+          </span>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="tab-group">
+            <span class="tab-btn active">任務看板</span>
+            <span class="tab-btn">新增任務</span>
+            <span class="tab-btn">Slack 與派工設定</span>
+            <span class="tab-btn">執行紀錄</span>
+          </div>
+          <div class="scan-bar" id="scanBar">
+            <span>上次掃描：</span>
+            <span>讀取 <strong class="scan-highlight" id="scanRead">0</strong> 則</span>
+            <span>·</span>
+            <span>新增 <strong class="scan-highlight" id="scanAdded">0</strong> 項</span>
+            <span>·</span>
+            <span id="scanNote">等待 Slack 訊息湧入...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 5 欄看板 -->
+      <section class="board-wrapper">
+        <div class="board-grid" id="boardGrid">
+          <!-- 1. 待處理 -->
+          <div class="column zone-human" id="col-todo">
+            <span class="zone-badge human">管理者專注區</span>
+            <div class="col-header">
+              <div class="col-title-wrap">
+                <div class="col-title">待處理</div>
+                <div class="col-sub">確認需求、補齊資料</div>
+              </div>
+              <span class="col-count" id="count-todo">0</span>
+            </div>
+            <div class="col-body" id="body-todo"></div>
+          </div>
+
+          <!-- 2. 待派工 -->
+          <div class="column zone-ai" id="col-dispatch">
+            <span class="zone-badge ai">AI 自動化調度區</span>
+            <div class="col-header">
+              <div class="col-title-wrap">
+                <div class="col-title">待派工</div>
+                <div class="col-sub">指派 Agent / Model / Skills</div>
+              </div>
+              <span class="col-count" id="count-dispatch">0</span>
+            </div>
+            <div class="col-body" id="body-dispatch"></div>
+          </div>
+
+          <!-- 3. 執行中 -->
+          <div class="column zone-ai" id="col-doing">
+            <span class="zone-badge ai">AI 自動化調度區</span>
+            <div class="col-header">
+              <div class="col-title-wrap">
+                <div class="col-title">執行中</div>
+                <div class="col-sub">Skill 與模型自動處理中</div>
+              </div>
+              <span class="col-count" id="count-doing">0</span>
+            </div>
+            <div class="col-body" id="body-doing"></div>
+          </div>
+
+          <!-- 4. 待驗收 -->
+          <div class="column zone-human" id="col-review">
+            <span class="zone-badge human">管理者專注區</span>
+            <div class="col-header">
+              <div class="col-title-wrap">
+                <div class="col-title">待驗收</div>
+                <div class="col-sub">檢視成果、退回或結案</div>
+              </div>
+              <span class="col-count" id="count-review">0</span>
+            </div>
+            <div class="col-body" id="body-review"></div>
+          </div>
+
+          <!-- 5. 已完成 -->
+          <div class="column zone-done" id="col-done">
+            <span class="zone-badge done">已結案紀錄</span>
+            <div class="col-header">
+              <div class="col-title-wrap">
+                <div class="col-title">已完成</div>
+                <div class="col-sub">保留成果與交接紀錄</div>
+              </div>
+              <span class="col-count" id="count-done">0</span>
+            </div>
+            <div class="col-body" id="body-done"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slack 右下角通知堆疊 -->
+  <div class="slack-stack" id="slackStack"></div>
+
+  <!-- 右側滑出詳情抽屜背景遮罩 -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- 右側滑出詳情抽屜 -->
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-id" id="drawerId">T-FC84F7447E</div>
+        <div class="drawer-title" id="drawerTitle">BU 想讓「可用額度」改讀新欄位，請評估影響範圍與可行性</div>
+      </div>
+      <button type="button" class="drawer-close" id="btnDrawerClose">關閉</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-chip-row">
+        <span class="tag amber" id="drawerStatus">待補資料</span>
+        <span class="tag blue">Skill : mmb-knowledge</span>
+        <span class="tag purple">Codex - 預設模型</span>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label">工作內容</div>
+        <div class="drawer-box">
+          來源 Slack 討論串僅提及「可用額度改讀新欄位」，尚未指定對應產品頁面、新舊欄位名稱與 API 契約版本。
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label">完成條件</div>
+        <div class="drawer-box">
+          依來源問題完成查證，列出證據、限制與下一步；資料不足時明列缺項，補齊後產出影響清單與驗證案例。
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label">補充 / 交接指示（管理者留言）</div>
+        <textarea class="drawer-textarea" id="drawerTextarea" readonly placeholder="請補充需求細節、欄位規則或驗收意見..."></textarea>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn-primary" id="btnDispatch">派工執行</button>
+      <button type="button" class="btn-secondary" id="btnSaveDraft">儲存分工</button>
+      <button type="button" class="btn-secondary" id="btnCancelTask">取消任務</button>
+    </div>
+  </aside>
+
+  <!-- 第 3 幕：AI 任務分派劃分表 -->
+  <section class="matrix-modal" id="matrixModal">
+    <div class="matrix-header">
+      <div class="matrix-title">AI 任務分派劃分表（Routing Matrix）</div>
+      <span class="matrix-sub">依任務類型自動匹配最佳資源</span>
+    </div>
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>任務類型 / 範例</th>
+          <th>Agent</th>
+          <th>Model 角色</th>
+          <th>推理強度</th>
+          <th>Skills</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>影響範圍評估（可用額度）</td>
+          <td><span class="tag purple">Codex</span></td>
+          <td>PM 規劃 / 開發-架構師</td>
+          <td><span class="tag amber">High</span></td>
+          <td><span class="tag blue">mmb-knowledge</span></td>
+        </tr>
+        <tr>
+          <td>Log 查證與問題定位（P0102）</td>
+          <td><span class="tag purple">Codex</span></td>
+          <td>開發-架構師</td>
+          <td><span class="tag amber">High</span></td>
+          <td><span class="tag blue">mmb-stg-uat-triage</span></td>
+        </tr>
+        <tr>
+          <td>防詐規則與交易流程（轉帳）</td>
+          <td><span class="tag purple">Codex</span></td>
+          <td>開發-架構師 / 品管驗收</td>
+          <td><span class="tag amber">High</span></td>
+          <td><span class="tag blue">api-contract</span></td>
+        </tr>
+        <tr>
+          <td>UI 改版與警語微調（信用卡）</td>
+          <td><span class="tag green">Copilot</span></td>
+          <td>UI 產圖 / 開發-工程師</td>
+          <td><span class="tag green">Low / Medium</span></td>
+          <td><span class="tag blue">bank-ui-kit</span></td>
+        </tr>
+        <tr class="extensible">
+          <td>未來新增業務模組</td>
+          <td>+ 可擴充 Agent</td>
+          <td>可自訂角色與權限</td>
+          <td>動態調整</td>
+          <td>可掛載新 Skills</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 第 6 幕：價值總結橫幅 -->
+  <div class="summary-banner" id="summaryBanner">
+    <div class="summary-main">管理者只需專注兩端（待處理與待驗收）｜中間派工、開發與降級重試全由 AI 自動完成</div>
+    <div class="summary-sub">從 Slack 自動收件、補充交接到智慧分派與驗收退件閉環，大幅降低溝通與管理成本</div>
+  </div>
+
+  <!-- 底部固定簡報控制列 -->
+  <footer class="control-bar">
+    <div class="control-top">
+      <div class="ctrl-btns">
+        <button type="button" class="ctrl-btn primary" id="btnPlayPause">暫停</button>
+        <button type="button" class="ctrl-btn" id="btnReplay">重播</button>
+        <button type="button" class="ctrl-btn" id="btnPrev">上一幕</button>
+        <button type="button" class="ctrl-btn" id="btnNext">下一幕</button>
+      </div>
+      <div class="act-pills" id="actPills">
+        <button type="button" class="act-pill" data-act="0">1. Slack 轉卡</button>
+        <button type="button" class="act-pill" data-act="1">2. 管理者補充</button>
+        <button type="button" class="act-pill" data-act="2">3. 智慧分派表</button>
+        <button type="button" class="act-pill" data-act="3">4. 驗收退件</button>
+        <button type="button" class="act-pill" data-act="4">5. 自動降級重派</button>
+        <button type="button" class="act-pill" data-act="5">6. 總結結案</button>
+      </div>
+    </div>
+    <div class="narration-bar">
+      <span class="narration-tag" id="narrationTag">第 1 幕</span>
+      <span id="narrationText">準備播放...</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         任務資料定義（銀行業務情境）
+         ========================================= */
+      var TASKS = {
+        A: {
+          id: 'T-FC84F7447E',
+          channel: '#mmb-需求支援',
+          shortMsg: '可用額度改讀新欄位，請評估影響範圍',
+          title: 'BU 想讓「可用額度」改讀新欄位，請評估影響範圍與可行性',
+          skill: 'mmb-knowledge',
+          agent: 'Codex',
+          model: 'PM 規劃 / 架構師',
+          effort: 'High'
+        },
+        B: {
+          id: 'T-6A7102648B',
+          channel: '#mmb-維運通報',
+          shortMsg: 'stg 環境 SSO 網銀 P0102 log 查詢',
+          title: 'stg 環境 SSO 到網銀 P0102_AcctStatementSearch_Inq log 查詢',
+          skill: 'mmb-stg-uat-triage',
+          agent: 'Codex',
+          model: '開發-架構師',
+          effort: 'High'
+        },
+        C: {
+          id: 'T-9B2C1188A0',
+          channel: '#網銀轉帳防詐',
+          shortMsg: '跨行非約定轉帳防詐冷靜期與限額提示',
+          title: '[轉帳] 跨行非約定轉帳防詐冷靜期與限額提示',
+          skill: 'api-contract',
+          agent: 'Codex',
+          model: '開發-架構師',
+          effort: 'High'
+        },
+        D: {
+          id: 'T-4E1D9022F5',
+          channel: '#信用卡業務群',
+          shortMsg: '帳單分期試算器 UI 改版與利率警語',
+          title: '[信用卡] 帳單分期試算器 UI 改版與利率警語',
+          skill: 'bank-ui-kit',
+          agent: 'Copilot',
+          model: 'UI 產圖 / 工程師',
+          effort: 'Medium'
+        }
+      };
+
+      var ACT_DURATIONS = [9500, 7500, 7500, 7500, 6500, 6000];
+      var currentAct = 0;
+      var isPlaying = true;
+      var timers = [];
+      var intervals = [];
+
+      /* =========================================
+         DOM 參照取得
+         ========================================= */
+      var cols = {
+        todo: document.getElementById('col-todo'),
+        dispatch: document.getElementById('col-dispatch'),
+        doing: document.getElementById('col-doing'),
+        review: document.getElementById('col-review'),
+        done: document.getElementById('col-done')
+      };
+
+      var bodies = {
+        todo: document.getElementById('body-todo'),
+        dispatch: document.getElementById('body-dispatch'),
+        doing: document.getElementById('body-doing'),
+        review: document.getElementById('body-review'),
+        done: document.getElementById('body-done')
+      };
+
+      var counts = {
+        todo: document.getElementById('count-todo'),
+        dispatch: document.getElementById('count-dispatch'),
+        doing: document.getElementById('count-doing'),
+        review: document.getElementById('count-review'),
+        done: document.getElementById('count-done')
+      };
+
+      var scanRead = document.getElementById('scanRead');
+      var scanAdded = document.getElementById('scanAdded');
+      var scanNote = document.getElementById('scanNote');
+      var slackStack = document.getElementById('slackStack');
+      var drawer = document.getElementById('drawer');
+      var drawerBackdrop = document.getElementById('drawerBackdrop');
+      var drawerTextarea = document.getElementById('drawerTextarea');
+      var btnDispatch = document.getElementById('btnDispatch');
+      var matrixModal = document.getElementById('matrixModal');
+      var summaryBanner = document.getElementById('summaryBanner');
+      var narrationTag = document.getElementById('narrationTag');
+      var narrationText = document.getElementById('narrationText');
+      var btnPlayPause = document.getElementById('btnPlayPause');
+      var btnReplay = document.getElementById('btnReplay');
+      var btnPrev = document.getElementById('btnPrev');
+      var btnNext = document.getElementById('btnNext');
+      var btnDrawerClose = document.getElementById('btnDrawerClose');
+      var actPills = document.querySelectorAll('.act-pill');
+
+      /* =========================================
+         計時器安全管理（防止切換幕次衝突）
+         ========================================= */
+      function clearAllTimers() {
+        while (timers.length > 0) {
+          clearTimeout(timers.pop());
+        }
+        while (intervals.length > 0) {
+          clearInterval(intervals.pop());
+        }
+      }
+
+      function scheduleTimeout(fn, delay) {
+        var id = setTimeout(fn, delay);
+        timers.push(id);
+        return id;
+      }
+
+      function scheduleInterval(fn, delay) {
+        var id = setInterval(fn, delay);
+        intervals.push(id);
+        return id;
+      }
+
+      /* =========================================
+         共用畫面輔助函式
+         ========================================= */
+      function updateCounts() {
+        var keys = ['todo', 'dispatch', 'doing', 'review', 'done'];
+        keys.forEach(function (k) {
+          var body = bodies[k];
+          var countEl = counts[k];
+          if (!body || !countEl) return;
+          var cardCount = body.querySelectorAll('.task-card').length;
+          countEl.textContent = String(cardCount);
+          var emptyEl = body.querySelector('.col-empty');
+          if (cardCount === 0 && !emptyEl) {
+            var div = document.createElement('div');
+            div.className = 'col-empty';
+            div.textContent = '目前沒有任務';
+            body.appendChild(div);
+          } else if (cardCount > 0 && emptyEl) {
+            emptyEl.remove();
+          }
+        });
+      }
+
+      function resetOverlaysAndFocus() {
+        Object.keys(cols).forEach(function (k) {
+          if (cols[k]) cols[k].classList.remove('focus-active');
+        });
+        if (slackStack) slackStack.innerHTML = '';
+        var ghosts = document.querySelectorAll('.flying-ghost');
+        ghosts.forEach(function (g) { g.remove(); });
+        if (drawer) drawer.classList.remove('open');
+        if (drawerBackdrop) drawerBackdrop.classList.remove('open');
+        if (btnDispatch) btnDispatch.classList.remove('pulse');
+        if (matrixModal) matrixModal.classList.remove('show');
+        if (summaryBanner) summaryBanner.classList.remove('show');
+      }
+
+      function clearBoard() {
+        Object.keys(bodies).forEach(function (k) {
+          if (bodies[k]) bodies[k].innerHTML = '';
+        });
+        updateCounts();
+      }
+
+      function createCardElement(key, opts) {
+        var t = TASKS[key];
+        var options = opts || {};
+        var card = document.createElement('div');
+        card.className = 'task-card' + (options.cardClass ? ' ' + options.cardClass : '');
+        card.id = 'card-' + key;
+
+        var statusClass = options.statusClass || '';
+        var statusText = options.statusText || 'Slack 進件';
+
+        var html = '';
+        html += '<div class="card-top">';
+        html += '<span class="card-id">' + t.id + '</span>';
+        html += '<span class="card-status ' + statusClass + '">' + statusText + '</span>';
+        html += '</div>';
+        html += '<div class="card-title">' + t.title + '</div>';
+
+        html += '<div class="card-meta">';
+        html += '<span class="tag blue">' + t.skill + '</span>';
+        if (options.tags && options.tags.length > 0) {
+          options.tags.forEach(function (tg) {
+            html += '<span class="tag ' + (tg.cls || '') + '">' + tg.text + '</span>';
+          });
+        }
+        html += '</div>';
+
+        if (options.note) {
+          html += '<div class="card-note ' + (options.noteClass || '') + '">' + options.note + '</div>';
+        }
+
+        if (typeof options.progress === 'number') {
+          html += '<div class="progress-wrap">';
+          html += '<div class="progress-label"><span>' + (options.progressLabel || 'AI 執行中') + '</span><span id="pct-' + key + '">' + options.progress + '%</span></div>';
+          html += '<div class="progress-track"><div class="progress-fill ' + (options.fastBar ? 'fast' : '') + '" id="bar-' + key + '" style="width:' + options.progress + '%;"></div></div>';
+          html += '</div>';
+        }
+
+        card.innerHTML = html;
+        return card;
+      }
+
+      function appendCard(colKey, cardKey, opts) {
+        var body = bodies[colKey];
+        if (!body) return;
+        var existing = document.getElementById('card-' + cardKey);
+        if (existing) existing.remove();
+        var el = createCardElement(cardKey, opts);
+        body.appendChild(el);
+        updateCounts();
+      }
+
+      function setNarration(actIdx, text) {
+        if (narrationTag) narrationTag.textContent = '第 ' + (actIdx + 1) + ' 幕';
+        if (narrationText) narrationText.textContent = text;
+        actPills.forEach(function (pill, idx) {
+          pill.classList.toggle('active', idx === actIdx);
+        });
+      }
+
+      function typeText(el, fullText, speedMs) {
+        if (!el) return;
+        el.value = '';
+        var i = 0;
+        var iv = scheduleInterval(function () {
+          i += 1;
+          el.value = fullText.slice(0, i);
+          if (i >= fullText.length) {
+            clearInterval(iv);
+          }
+        }, speedMs);
+      }
+
+      function launchSlackToastAndFly(key, index) {
+        var t = TASKS[key];
+        if (!slackStack || !cols.todo) return;
+
+        var toast = document.createElement('div');
+        toast.className = 'slack-toast';
+        toast.innerHTML =
+          '<div class="slack-head">' +
+            '<span class="slack-channel"><span class="slack-badge">#</span>' + t.channel + '</span>' +
+            '<span style="color:#8b949e;font-size:10px;">剛剛</span>' +
+          '</div>' +
+          '<div class="slack-body">' + t.shortMsg + '</div>' +
+          '<div class="slack-status-pill">轉建卡片中...</div>';
+
+        slackStack.appendChild(toast);
+
+        scheduleTimeout(function () {
+          toast.classList.add('converting');
+
+          var startRect = toast.getBoundingClientRect();
+          var targetRect = cols.todo.getBoundingClientRect();
+
+          var ghost = document.createElement('div');
+          ghost.className = 'flying-ghost';
+          ghost.textContent = t.id + ' · ' + t.shortMsg;
+          document.body.appendChild(ghost);
+
+          var sx = startRect.left + startRect.width * 0.5 - 115;
+          var sy = startRect.top + startRect.height * 0.5 - 20;
+          var ex = targetRect.left + targetRect.width * 0.5 - 115;
+          var ey = targetRect.top + 110 + Math.min(index, 2) * 34;
+
+          ghost.style.transform = 'translate3d(' + sx + 'px, ' + sy + 'px, 0) scale(1)';
+          ghost.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease';
+
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              ghost.style.transform = 'translate3d(' + ex + 'px, ' + ey + 'px, 0) scale(0.88)';
+              ghost.style.opacity = '0.88';
+            });
+          });
+
+          scheduleTimeout(function () {
+            ghost.remove();
+            appendCard('todo', key, {
+              statusText: key === 'A' ? '待補資料' : 'Slack 進件',
+              statusClass: key === 'A' ? 'amber' : '',
+              cardClass: 'highlight-amber'
+            });
+            if (scanRead) scanRead.textContent = String(index + 1);
+            if (scanAdded) scanAdded.textContent = String(index + 1);
+            if (scanNote) scanNote.textContent = '已建立卡片 ' + t.id;
+
+            scheduleTimeout(function () {
+              var c = document.getElementById('card-' + key);
+              if (c) c.classList.remove('highlight-amber');
+            }, 700);
+          }, 680);
+
+          scheduleTimeout(function () {
+            toast.classList.add('leaving');
+            scheduleTimeout(function () {
+              toast.remove();
+            }, 320);
+          }, 500);
+        }, 550);
+      }
+
+      /* =========================================
+         六幕完整生命週期腳本
+         ========================================= */
+      function renderAct(actIdx) {
+        clearAllTimers();
+        resetOverlaysAndFocus();
+        clearBoard();
+        currentAct = actIdx;
+
+        if (actIdx === 0) {
+          setNarration(0, 'Slack 持續湧入 4 則銀行業務需求，系統自動轉建卡片並飛入「待處理」欄位。');
+          cols.todo.classList.add('focus-active');
+          if (scanRead) scanRead.textContent = '0';
+          if (scanAdded) scanAdded.textContent = '0';
+          if (scanNote) scanNote.textContent = '監聽 Slack 頻道中...';
+
+          ['A', 'B', 'C', 'D'].forEach(function (k, idx) {
+            scheduleTimeout(function () {
+              launchSlackToastAndFly(k, idx);
+            }, idx * 1800 + 250);
+          });
+        } else if (actIdx === 1) {
+          setNarration(1, '管理者僅需專注「待處理」：打開抽屜補充需求條件，點擊「派工執行」送入「待派工」。');
+          cols.todo.classList.add('focus-active');
+          if (scanRead) scanRead.textContent = '4';
+          if (scanAdded) scanAdded.textContent = '4';
+          if (scanNote) scanNote.textContent = '共 4 張待處理卡片';
+
+          appendCard('todo', 'A', { statusText: '待補資料', statusClass: 'amber', cardClass: 'highlight-amber' });
+          appendCard('todo', 'B', { statusText: 'Slack 進件' });
+          appendCard('todo', 'C', { statusText: 'Slack 進件' });
+          appendCard('todo', 'D', { statusText: 'Slack 進件' });
+
+          scheduleTimeout(function () {
+            if (drawer) drawer.classList.add('open');
+            if (drawerBackdrop) drawerBackdrop.classList.add('open');
+            typeText(
+              drawerTextarea,
+              '補充：對應網銀 App 信用卡可用額度頁，新舊欄位預設值以 0 處理，請產出影響清單與驗證案例。',
+              42
+            );
+          }, 600);
+
+          scheduleTimeout(function () {
+            if (btnDispatch) btnDispatch.classList.add('pulse');
+          }, 4700);
+
+          scheduleTimeout(function () {
+            if (drawer) drawer.classList.remove('open');
+            if (drawerBackdrop) drawerBackdrop.classList.remove('open');
+            if (btnDispatch) btnDispatch.classList.remove('pulse');
+            appendCard('dispatch', 'A', {
+              statusText: '已補充說明',
+              statusClass: 'purple',
+              cardClass: 'highlight-purple',
+              note: '已補充：網銀 App 信用卡可用額度頁，缺值預設以 0 處理。'
+            });
+          }, 5900);
+        } else if (actIdx === 2) {
+          setNarration(2, '進入 AI 自動化調度區：依任務類型查閱分派劃分表，自動配置 Agent + Model + 推理強度 + Skills。');
+          cols.dispatch.classList.add('focus-active');
+          cols.doing.classList.add('focus-active');
+
+          appendCard('dispatch', 'A', { statusText: '待分派', statusClass: 'purple' });
+          appendCard('dispatch', 'B', { statusText: '待分派', statusClass: 'purple' });
+          appendCard('dispatch', 'C', { statusText: '待分派', statusClass: 'purple' });
+          appendCard('dispatch', 'D', { statusText: '待分派', statusClass: 'purple' });
+
+          scheduleTimeout(function () {
+            if (matrixModal) matrixModal.classList.add('show');
+          }, 400);
+
+          scheduleTimeout(function () {
+            if (matrixModal) matrixModal.classList.remove('show');
+            clearBoard();
+
+            appendCard('doing', 'A', {
+              statusText: '執行中',
+              statusClass: 'purple',
+              cardClass: 'highlight-purple',
+              tags: [{ text: 'Codex', cls: 'purple' }, { text: 'High', cls: 'amber' }],
+              progress: 35
+            });
+            appendCard('doing', 'B', {
+              statusText: '執行中',
+              statusClass: 'purple',
+              tags: [{ text: 'Codex', cls: 'purple' }, { text: 'High', cls: 'amber' }],
+              progress: 50
+            });
+            appendCard('doing', 'C', {
+              statusText: '執行中',
+              statusClass: 'purple',
+              tags: [{ text: 'Codex', cls: 'purple' }, { text: 'High', cls: 'amber' }],
+              progress: 40
+            });
+            appendCard('doing', 'D', {
+              statusText: '執行中',
+              statusClass: 'purple',
+              tags: [{ text: 'Copilot', cls: 'green' }, { text: 'Medium', cls: 'amber' }],
+              progress: 60
+            });
+
+            scheduleTimeout(function () {
+              [['A', 82], ['B', 96], ['C', 88], ['D', 100]].forEach(function (pair) {
+                var bar = document.getElementById('bar-' + pair[0]);
+                var pct = document.getElementById('pct-' + pair[0]);
+                if (bar) bar.style.width = pair[1] + '%';
+                if (pct) pct.textContent = pair[1] + '%';
+              });
+            }, 350);
+          }, 4300);
+        } else if (actIdx === 3) {
+          setNarration(3, '信用卡等任務驗收通過；「轉帳防詐冷靜期」經管理者檢視退回，補充修正意見並移回「待派工」。');
+          cols.review.classList.add('focus-active');
+          cols.dispatch.classList.add('focus-active');
+
+          appendCard('done', 'B', { statusText: '已完成', statusClass: 'green', note: 'Log 查詢完成並已歸檔', noteClass: 'pass' });
+          appendCard('done', 'D', { statusText: '已完成', statusClass: 'green', note: '信用卡 UI 改版已驗收通過', noteClass: 'pass' });
+          appendCard('review', 'A', { statusText: '待驗收', statusClass: 'amber', note: '影響清單與驗證案例已產出' });
+          appendCard('review', 'C', {
+            statusText: '待驗收',
+            statusClass: 'amber',
+            cardClass: 'highlight-amber',
+            note: '待管理者確認防詐警語與操作流程'
+          });
+
+          scheduleTimeout(function () {
+            appendCard('review', 'C', {
+              statusText: '退回修正',
+              statusClass: 'red',
+              cardClass: 'highlight-red',
+              note: '退回修正：超過 5 萬元時防詐警語字體太小，且缺少一鍵返回按鈕。',
+              noteClass: 'reject'
+            });
+          }, 1700);
+
+          scheduleTimeout(function () {
+            appendCard('dispatch', 'C', {
+              statusText: '退件重派',
+              statusClass: 'red',
+              cardClass: 'highlight-red',
+              note: '退回修正：超過 5 萬元時防詐警語字體太小，且缺少一鍵返回按鈕。',
+              noteClass: 'reject'
+            });
+          }, 4300);
+        } else if (actIdx === 4) {
+          setNarration(4, 'AI 判斷退件僅屬 UI 微調，自動降級為 Copilot + Low 推理強度，快速修正後再次送回「待驗收」。');
+          cols.dispatch.classList.add('focus-active');
+          cols.doing.classList.add('focus-active');
+          cols.review.classList.add('focus-active');
+
+          appendCard('done', 'A', { statusText: '已完成', statusClass: 'green', note: '影響評估報告結案', noteClass: 'pass' });
+          appendCard('done', 'B', { statusText: '已完成', statusClass: 'green', note: 'Log 查詢完成', noteClass: 'pass' });
+          appendCard('done', 'D', { statusText: '已完成', statusClass: 'green', note: '信用卡 UI 改版結案', noteClass: 'pass' });
+
+          appendCard('doing', 'C', {
+            statusText: '自動降級執行',
+            statusClass: 'green',
+            cardClass: 'highlight-green',
+            tags: [
+              { text: 'Copilot', cls: 'green' },
+              { text: 'UI 產圖 / 工程師', cls: 'blue' },
+              { text: '推理強度: Low', cls: 'green' }
+            ],
+            progress: 25,
+            progressLabel: 'Copilot UI 快速微調中',
+            fastBar: true
+          });
+
+          scheduleTimeout(function () {
+            var bar = document.getElementById('bar-C');
+            var pct = document.getElementById('pct-C');
+            if (bar) bar.style.width = '100%';
+            if (pct) pct.textContent = '100%';
+          }, 500);
+
+          scheduleTimeout(function () {
+            appendCard('review', 'C', {
+              statusText: '待複檢',
+              statusClass: 'green',
+              cardClass: 'highlight-green',
+              tags: [{ text: 'Copilot', cls: 'green' }, { text: 'Low', cls: 'green' }],
+              note: '已放大防詐警語字體並補上一鍵返回按鈕，請確認。',
+              noteClass: 'pass'
+            });
+          }, 3400);
+        } else if (actIdx === 5) {
+          setNarration(5, '管理者確認通過！所有任務完成閉環：人類專注頭尾，AI 全自動負責中間調度與執行。');
+          cols.todo.classList.add('focus-active');
+          cols.review.classList.add('focus-active');
+
+          ['A', 'B', 'C', 'D'].forEach(function (k) {
+            appendCard('done', k, {
+              statusText: '已完成',
+              statusClass: 'green',
+              cardClass: 'highlight-green',
+              note: '驗收通過，正式結案',
+              noteClass: 'pass'
+            });
+          });
+
+          scheduleTimeout(function () {
+            if (summaryBanner) summaryBanner.classList.add('show');
+          }, 400);
+        }
+
+        if (isPlaying) {
+          scheduleTimeout(function () {
+            var next = (currentAct + 1) % ACT_DURATIONS.length;
+            renderAct(next);
+          }, ACT_DURATIONS[actIdx]);
+        }
+      }
+
+      /* =========================================
+         控制列事件綁定
+         ========================================= */
+      if (btnPlayPause) {
+        btnPlayPause.addEventListener('click', function () {
+          isPlaying = !isPlaying;
+          btnPlayPause.textContent = isPlaying ? '暫停' : '播放';
+          renderAct(currentAct);
+        });
+      }
+
+      if (btnReplay) {
+        btnReplay.addEventListener('click', function () {
+          isPlaying = true;
+          if (btnPlayPause) btnPlayPause.textContent = '暫停';
+          renderAct(0);
+        });
+      }
+
+      if (btnPrev) {
+        btnPrev.addEventListener('click', function () {
+          var prev = (currentAct - 1 + ACT_DURATIONS.length) % ACT_DURATIONS.length;
+          renderAct(prev);
+        });
+      }
+
+      if (btnNext) {
+        btnNext.addEventListener('click', function () {
+          var next = (currentAct + 1) % ACT_DURATIONS.length;
+          renderAct(next);
+        });
+      }
+
+      if (btnDrawerClose) {
+        btnDrawerClose.addEventListener('click', function () {
+          if (drawer) drawer.classList.remove('open');
+          if (drawerBackdrop) drawerBackdrop.classList.remove('open');
+        });
+      }
+
+      actPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var targetAct = Number(pill.getAttribute('data-act'));
+          if (!isNaN(targetAct)) {
+            renderAct(targetAct);
+          }
+        });
+      });
+
+      /* 確保 DOM 載入完成後再啟動 */
+      window.addEventListener('DOMContentLoaded', function () {
+        renderAct(0);
+      });
+    })();
+  </script>
+</body>
+</html>
