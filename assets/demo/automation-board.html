@@ -1347,14 +1347,14 @@
               <span>Codex</span>
               <span class="status-dot run"></span>
             </div>
-            <div class="agent-desc">架構師 / 知識庫查證 / API</div>
+            <div class="agent-desc">架構師 / 知識庫查證 / 產圖</div>
           </div>
           <div class="agent-item">
             <div class="agent-row">
               <span>Copilot</span>
               <span class="status-dot run"></span>
             </div>
-            <div class="agent-desc">UI 產圖 / 一般工程師切版</div>
+            <div class="agent-desc">查客訴 / 一般工程師切版</div>
           </div>
           <div class="agent-item">
             <div class="agent-row">
@@ -1540,7 +1540,7 @@
         <tr>
           <th>任務類型 / 範例</th>
           <th>Agent</th>
-          <th>Model 角色</th>
+          <th>Model / 角色</th>
           <th>推理強度</th>
           <th>Skills</th>
         </tr>
@@ -1568,9 +1568,16 @@
           <td><span class="tag blue">api-contract</span></td>
         </tr>
         <tr>
+          <td>產圖（UI 視覺稿）</td>
+          <td><span class="tag purple">Codex</span></td>
+          <td>gpt-6.2-sol</td>
+          <td><span class="tag green">Medium</span></td>
+          <td><span class="tag blue">bank-ui-kit</span></td>
+        </tr>
+        <tr>
           <td>UI 改版與警語微調（信用卡）</td>
           <td><span class="tag green">Copilot</span></td>
-          <td>UI 產圖 / 開發-工程師</td>
+          <td>開發-工程師</td>
           <td><span class="tag green">Low / Medium</span></td>
           <td><span class="tag blue">bank-ui-kit</span></td>
         </tr>
@@ -1584,8 +1591,8 @@
         <tr>
           <td>PM 查客訴（資產總覽顯示 0 元）</td>
           <td><span class="tag green">Copilot</span></td>
-          <td>開發-工程師</td>
-          <td><span class="tag green">Medium</span></td>
+          <td>Claude Sonnet 5.6</td>
+          <td><span class="tag amber">High</span></td>
           <td><span class="tag inhouse">cube-customer-compliant-skill</span></td>
         </tr>
         <tr>
@@ -1764,7 +1771,7 @@
           title: '[信用卡] 帳單分期試算器 UI 改版與利率警語',
           skill: 'bank-ui-kit',
           agent: 'Copilot',
-          model: 'UI 產圖 / 工程師',
+          model: '開發-工程師',
           effort: 'Medium'
         },
         /* 以下為行內實際會遇到的情境（inhouse） */
@@ -1786,8 +1793,8 @@
           title: '[客訴] 帳戶有 100 萬，資產總覽顯示 0 元',
           skill: 'cube-customer-compliant-skill',
           agent: 'Copilot',
-          model: '開發-工程師',
-          effort: 'Medium',
+          model: 'Claude Sonnet 5.6',
+          effort: 'High',
           inhouse: true
         },
         G: {
@@ -2295,7 +2302,7 @@
               cardClass: 'highlight-green',
               tags: [
                 { text: 'Copilot', cls: 'green' },
-                { text: 'UI 產圖 / 工程師', cls: 'blue' },
+                { text: '開發-工程師', cls: 'blue' },
                 { text: '推理強度: Low', cls: 'green' }
               ],
               progress: 25,
