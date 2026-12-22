@@ -1101,7 +1101,7 @@
     .task-card.inhouse { border-left: 3px solid #ffd966; }
     .tag.inhouse { color: #ffd966; border-color: rgba(255, 217, 102, 0.5); background: rgba(255, 217, 102, 0.12); }
 
-    /* 一欄超過 3 張卡時改精簡顯示，避免捲動 */
+    /* 一欄 3 張以上改精簡顯示，避免捲動（DENSE_LIMIT） */
     .col-body.dense { gap: 5px; }
     .col-body.dense .task-card { padding: 6px 9px; gap: 4px; }
     .col-body.dense .card-top,
@@ -1851,7 +1851,7 @@
       var HERO = 'E'; /* 全程跟著走的主角任務：模擬測試資料 */
       var ALL_KEYS = ['E', 'A', 'B', 'H', 'F', 'C', 'I', 'G', 'J', 'D', 'K', 'L', 'M'];
       var OTHERS = ALL_KEYS.filter(function (k) { return k !== HERO; });
-      var DENSE_LIMIT = 3;
+      var DENSE_LIMIT = 2; /* 3 張以上就精簡顯示：最後一步亂序時執行中可能同時有 3 張帶進度條的卡 */
       var DENSER_LIMIT = 7; /* 超過 7 張再縮成一行標題，13 張也放得下 */
       var DRAWER_TEXT = '補充：位置在 App 投研報告-理財講堂，觸發條件設為全部，建好後請確認 App 畫面。';
       var REDISPATCH_TEXT = '補充：測資與 App 畫面都確認 OK，請回覆 Slack 原討論串，通知 Terry 可以驗證。';
@@ -2462,21 +2462,22 @@
         { who: '總結', title: '其他十二件，走同一條路', desc: '補充、派工、執行、驗收、結案；我顧頭尾，豬仔跑中間', ms: 9000,
           end: { hero: ['done', CARD.done], others: 'done', focus: ['done'] },
           play: function () {
-            /* 十二件依序跑完 → 停一下 → 全部回到「待處理」再跑一輪；換步時 renderState 會清掉計時器，循環就停 */
+            /* 十二件亂序開跑、每站停留時間也隨機（有的卡在執行中久一點）→ 全部完成停一下 → 回到「待處理」再跑一輪；
+               換步時 renderState 會清掉計時器，循環就停 */
             var fast = { ms: 380 };
-            var last = OTHERS.length - 1;
+            function rand(min, max) { return min + Math.random() * (max - min); }
             function round() {
-              focusCols(['dispatch', 'doing', 'review', 'done']);
-              OTHERS.forEach(function (k, idx) {
+              var left = OTHERS.length;
+              OTHERS.forEach(function (k) {
                 var t = TASKS[k];
                 var agent = [{ text: t.agent, cls: t.agent === 'Copilot' ? 'green' : 'purple' }];
-                seq([wait(400 + idx * 300),
-                  move(k, 'dispatch', { statusText: '已派工', statusClass: 'purple' }, fast), wait(160),
+                seq([wait(rand(200, 4200)),
+                  move(k, 'dispatch', { statusText: '已派工', statusClass: 'purple' }, fast), wait(rand(100, 900)),
                   move(k, 'doing', { statusText: '執行中', statusClass: 'purple', tags: agent, progress: 30 }, fast),
-                  act(function () { setProgress(k, 100); }), wait(420),
-                  move(k, 'review', { statusText: '待驗收', statusClass: 'amber' }, fast), wait(160),
+                  act(function () { setProgress(k, 100); }), wait(rand(300, 2200)),
+                  move(k, 'review', { statusText: '待驗收', statusClass: 'amber' }, fast), wait(rand(100, 900)),
                   move(k, 'done', CARD.done, fast),
-                  act(function () { if (idx === last) { focusCols(['done']); scheduleTimeout(again, 1800); } })]);
+                  act(function () { if (--left === 0) { focusCols(['done']); scheduleTimeout(again, 1800); } })]);
               });
             }
             function again() {
