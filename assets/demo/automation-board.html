@@ -1115,6 +1115,10 @@
       overflow: hidden;
       line-height: 1.35;
     }
+    .col-body.denser { gap: 3px; }
+    .col-body.denser .task-card,
+    .embed .col-body.denser .task-card:has(.progress-wrap) { padding: 4px 9px; gap: 2px; }
+    .col-body.denser .card-title { -webkit-line-clamp: 1; }
 
     /* =========================================
        App 模擬需求流程
@@ -1774,13 +1778,81 @@
           model: 'PM 規劃 / 架構師',
           effort: 'High',
           inhouse: true
+        },
+        /* 以下六件取自前面痛點頁的訊息與第 1 步「工程師一天要接的事」 */
+        H: {
+          id: 'T-5F09C3E21B',
+          channel: '#中台',
+          shortMsg: '回歸測試有兩個案例失敗，可以幫忙查嗎？',
+          title: '[回歸測試] 兩個案例失敗，請協助查原因',
+          skill: 'mmb-stg-uat-triage',
+          agent: 'Codex',
+          model: '開發-工程師',
+          effort: 'High',
+          inhouse: true
+        },
+        I: {
+          id: 'T-A73D1E6C40',
+          channel: '#cube豬仔集中營',
+          shortMsg: '回歸測試要一份測試報告',
+          title: '[測報] 產出本次回歸測試報告',
+          skill: 'graylog-test-report',
+          agent: 'Codex',
+          model: '開發-工程師',
+          effort: 'Low',
+          inhouse: true
+        },
+        J: {
+          id: 'T-2C88B4F017',
+          channel: '#信用卡業務群',
+          shortMsg: '權益方案頁要拿掉權益分級區塊，請看 PRD 影響',
+          title: '[PRD] 信用卡權益方案頁移除權益分級區塊',
+          skill: 'cube-prd-impact',
+          agent: 'Codex',
+          model: 'PM 規劃 / 架構師',
+          effort: 'Medium',
+          inhouse: true
+        },
+        K: {
+          id: 'T-D41E07A95C',
+          channel: '#自主項目-台股申購變更終止',
+          shortMsg: '台股申購那支 API 現在回什麼？',
+          title: '[業務邏輯] 台股申購變更終止 API 回傳說明',
+          skill: 'mmb-knowledge',
+          agent: 'Codex',
+          model: '開發-架構師',
+          effort: 'Medium',
+          inhouse: true
+        },
+        L: {
+          id: 'T-7B60F2D83E',
+          channel: '#cube豬仔集中營',
+          shortMsg: '轉帳流程的 PR 發了，幫看一下',
+          title: '[Code Review] 轉帳流程項目 PR',
+          skill: 'code-review',
+          agent: 'Copilot',
+          model: 'Claude Sonnet 5.6',
+          effort: 'Medium',
+          inhouse: true
+        },
+        M: {
+          id: 'T-E9A4562B1D',
+          channel: '#繳費-公路養管',
+          shortMsg: '上線前要再確認一項設定，麻煩看一下',
+          title: '[上線確認] 公路養管繳費上線前設定檢查',
+          skill: 'mmb-knowledge',
+          agent: 'Codex',
+          model: '開發-工程師',
+          effort: 'Low',
+          inhouse: true
         }
       };
 
       var HERO = 'E'; /* 全程跟著走的主角任務：模擬測試資料 */
-      var ALL_KEYS = ['E', 'A', 'B', 'F', 'C', 'G', 'D'];
+      var ALL_KEYS = ['E', 'A', 'B', 'H', 'F', 'C', 'I', 'G', 'J', 'D', 'K', 'L', 'M'];
       var OTHERS = ALL_KEYS.filter(function (k) { return k !== HERO; });
       var DENSE_LIMIT = 3;
+      var DENSER_LIMIT = 7; /* 超過 7 張再縮成一行標題，13 張也放得下 */
       var DRAWER_TEXT = '補充：位置在 App 投研報告-理財講堂，觸發條件設為全部，建好後請確認 App 畫面。';
       var REDISPATCH_TEXT = '補充：測資與 App 畫面都確認 OK，請回覆 Slack 原討論串，通知 Terry 可以驗證。';
       var REPLY_TEXT = '@Terry 模擬資料「歐印台積電」已建立，APP 投研報告-理財講堂已可看到，麻煩協助驗證～';
@@ -1886,6 +1958,7 @@
           var cardCount = body.querySelectorAll('.task-card').length;
           countEl.textContent = String(cardCount);
           body.classList.toggle('dense', cardCount > DENSE_LIMIT);
+          body.classList.toggle('denser', cardCount > DENSER_LIMIT);
           var emptyEl = body.querySelector('.col-empty');
           if (cardCount === 0 && !emptyEl) {
             var div = document.createElement('div');
@@ -2263,17 +2336,17 @@
             lanes.forEach(function (el, idx) { scheduleTimeout(function () { on(el); }, 300 + idx * 350); });
             scheduleTimeout(function () { lanes[2].classList.add('pick'); }, 3900);
           } },
-        { who: '需求', title: 'Slack 訊息自動變卡片', desc: 'Terry 要一筆模擬測試資料，跟其他需求一起飛進「待處理」', ms: 8000,
+        { who: '需求', title: 'Slack 訊息自動變卡片', desc: 'Terry 要一筆模擬測試資料，跟其他需求一起飛進「待處理」', ms: 10000,
           end: { hero: ['todo', CARD.todo], others: 'todo', focus: ['todo'] },
           play: function () {
             laneModal.classList.remove('show');
             focusCols(['todo']);
             scheduleTimeout(function () { launchSlackToastAndFly(HERO, 0); }, 500);
             OTHERS.forEach(function (k, idx) {
-              scheduleTimeout(function () { launchSlackToastAndFly(k, idx + 1); }, 2600 + idx * 550);
+              scheduleTimeout(function () { launchSlackToastAndFly(k, idx + 1); }, 2600 + idx * 380);
             });
           } },
-        { who: '我', title: '打開卡片，看需求', desc: '其他六件先放著，先處理「模擬測資」', ms: 4000,
+        { who: '我', title: '打開卡片，看需求', desc: '其他十二件先放著，先處理「模擬測資」', ms: 4000,
           end: { hero: ['todo', CARD.todo], others: 'todo', focus: ['todo'], ui: function () { openDrawer(false, ''); } },
           play: function () {
             seq([wait(300), click('我', heroCard), act(function () { openDrawer(false, ''); })]);
@@ -2386,20 +2459,36 @@
           play: function () {
             seq([wait(300), hide(slackModal), wait(500), move(HERO, 'done', CARD.done, { who: '我' })]);
           } },
-        { who: '總結', title: '其他六件，走同一條路', desc: '補充、派工、執行、驗收、結案；我顧頭尾，豬仔跑中間', ms: 9000,
+        { who: '總結', title: '其他十二件，走同一條路', desc: '補充、派工、執行、驗收、結案；我顧頭尾，豬仔跑中間', ms: 9000,
           end: { hero: ['done', CARD.done], others: 'done', focus: ['done'] },
           play: function () {
+            /* 十二件依序跑完 → 停一下 → 全部回到「待處理」再跑一輪；換步時 renderState 會清掉計時器，循環就停 */
             var fast = { ms: 380 };
-            OTHERS.forEach(function (k, idx) {
-              var t = TASKS[k];
-              var agent = [{ text: t.agent, cls: t.agent === 'Copilot' ? 'green' : 'purple' }];
-              seq([wait(400 + idx * 420),
-                move(k, 'dispatch', { statusText: '已派工', statusClass: 'purple' }, fast), wait(160),
-                move(k, 'doing', { statusText: '執行中', statusClass: 'purple', tags: agent, progress: 30 }, fast),
-                act(function () { setProgress(k, 100); }), wait(420),
-                move(k, 'review', { statusText: '待驗收', statusClass: 'amber' }, fast), wait(160),
-                move(k, 'done', CARD.done, fast)]);
-            });
+            var last = OTHERS.length - 1;
+            function round() {
+              focusCols(['dispatch', 'doing', 'review', 'done']);
+              OTHERS.forEach(function (k, idx) {
+                var t = TASKS[k];
+                var agent = [{ text: t.agent, cls: t.agent === 'Copilot' ? 'green' : 'purple' }];
+                seq([wait(400 + idx * 300),
+                  move(k, 'dispatch', { statusText: '已派工', statusClass: 'purple' }, fast), wait(160),
+                  move(k, 'doing', { statusText: '執行中', statusClass: 'purple', tags: agent, progress: 30 }, fast),
+                  act(function () { setProgress(k, 100); }), wait(420),
+                  move(k, 'review', { statusText: '待驗收', statusClass: 'amber' }, fast), wait(160),
+                  move(k, 'done', CARD.done, fast),
+                  act(function () { if (idx === last) { focusCols(['done']); scheduleTimeout(again, 1800); } })]);
+              });
+            }
+            function again() {
+              OTHERS.forEach(function (k) {
+                var c = document.getElementById('card-' + k);
+                if (c) c.remove();
+              });
+              appendAll('todo', OTHERS, { statusText: 'Slack 進件' });
+              focusCols(['todo']);
+              scheduleTimeout(round, 900);
+            }
+            round();
           } }
       ];
 
