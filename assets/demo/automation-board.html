@@ -1227,30 +1227,28 @@
     .mock-phone small { color: #57606a; display: block; font-size: 11px; }
     .mock-phone b { display: block; font-size: 15px; margin-top: 4px; }
 
-    /* 行內三條工作線 */
-    .lanes { display: flex; flex-direction: column; gap: 10px; }
+    /* 工程師一天要接的事 */
+    .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .lane {
       display: grid;
-      grid-template-columns: 120px 1fr 250px 180px;
-      gap: 16px;
+      grid-template-columns: 128px 1fr;
+      gap: 14px;
       align-items: center;
       background: var(--bg-base);
       border: 1px solid var(--border);
       border-left: 4px solid #ffd966;
       border-radius: var(--radius-md);
-      padding: 14px 16px;
-      font-size: 14px;
-      line-height: 1.5;
+      padding: 9px 14px;
+      font-size: 15px;
+      line-height: 1.45;
       opacity: 0.18;
       transition: opacity 0.35s ease;
     }
     .lane.on { opacity: 1; }
-    .lane h3 { font-size: 22px; color: #ffd966; line-height: 1.25; }
-    .lane h3 small { display: block; font-size: 14px; color: var(--text-primary); }
-    .lane ul { padding-left: 18px; }
-    .lane-skill { font-weight: 700; }
-    .lane-skill code { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: #cbb0ff; }
-    .lane-out { color: #9be9a8; font-weight: 700; }
+    .lane h3 { font-size: 20px; color: #ffd966; line-height: 1.25; }
+    .lane h3 small { display: block; font-size: 15px; color: var(--text-primary); white-space: nowrap; }
+    .lane-ask code { display: block; font-family: var(--font-mono); font-size: 13px; color: #cbb0ff; }
+    .lane-more { grid-column: 1 / -1; display: block; text-align: center; font-weight: 700; border-left-width: 1px; border-style: dashed; }
 
     /* =========================================
        內嵌簡報模式（?embed）：只留看板與旁白，由外層頁面控制幕次
@@ -1608,40 +1606,46 @@
     </table>
   </section>
 
-  <!-- 第 4 幕：行內三條工作線 -->
+  <!-- 第 4 幕：工程師一天要接的事 -->
   <section class="matrix-modal" id="laneModal">
     <div class="matrix-header">
-      <div class="matrix-title">行內現況：每天進來的，大多是這三種</div>
+      <div class="matrix-title">行內現況：工程師一天要接的事</div>
       <span class="matrix-sub">題目不同，豬仔帶的技能不同</span>
     </div>
     <div class="lanes">
       <div class="lane">
         <h3>PM<small>查客訴</small></h3>
-        <ul>
-          <li>客戶說帳戶有 100 萬，App 資產總覽顯示 0 元，可能原因？</li>
-          <li>帳單應繳 10,000 元，App 顯示 12,000 元，差在哪？</li>
-        </ul>
-        <div class="lane-skill">查問題<code>cube-customer-compliant-skill</code></div>
-        <div class="lane-out">可能原因＋還要補哪些資訊</div>
+        <div class="lane-ask">客戶說有 100 萬，App 卻顯示 0 元？<code>cube-customer-compliant-skill</code></div>
+      </div>
+      <div class="lane">
+        <h3>PM<small>看 PRD</small></h3>
+        <div class="lane-ask">權益方案 PRD 今天可以幫看一下嗎？<code>cube-prd-impact</code></div>
       </div>
       <div class="lane">
         <h3>QA<small>模擬測資</small></h3>
-        <ul>
-          <li>產出總資產 100 萬元的模擬客戶，測資產總覽</li>
-          <li>產出證券開戶「審核中」的模擬客戶，測進度顯示</li>
-        </ul>
-        <div class="lane-skill">模擬測資<code>cube-mock-case</code></div>
-        <div class="lane-out">測資＋App 畫面確認</div>
+        <div class="lane-ask">理財講堂標題改成「歐印台積電」<code>cube-mock-case</code></div>
+      </div>
+      <div class="lane">
+        <h3>QA<small>產測報</small></h3>
+        <div class="lane-ask">回歸測試要一份測試報告<code>graylog-test-report</code></div>
+      </div>
+      <div class="lane">
+        <h3>RD<small>查業務邏輯</small></h3>
+        <div class="lane-ask">台股申購那支 API 現在回什麼？<code>mmb-knowledge</code></div>
       </div>
       <div class="lane">
         <h3>RD<small>盤點 → 開發</small></h3>
-        <ul>
-          <li>證券開戶進度改讀新狀態欄位，盤點取值與畫面邏輯</li>
-          <li>「可用額度」改讀新欄位，評估影響範圍</li>
-        </ul>
-        <div class="lane-skill">查程式 → 開發<code>mmb-knowledge → cube-dev-start</code></div>
-        <div class="lane-out">影響範圍＋開發規劃</div>
+        <div class="lane-ask">「可用額度」改讀新欄位，影響多大？<code>mmb-knowledge → cube-dev-start</code></div>
       </div>
+      <div class="lane">
+        <h3>RD<small>Code Review</small></h3>
+        <div class="lane-ask">轉帳流程的 PR 發了，幫看一下<code>驗收豬（Copilot）</code></div>
+      </div>
+      <div class="lane">
+        <h3>PM<small>上線確認・追進度</small></h3>
+        <div class="lane-ask">上線前要再確認，現在到哪了？<code>回覆草稿，我確認後送出</code></div>
+      </div>
+      <div class="lane lane-more">還有自己的 Sprint 開發、臨時會議、同一題的追問……種類可以一直加</div>
     </div>
   </section>
 
@@ -1702,7 +1706,7 @@
         <button type="button" class="act-pill" data-act="0">1. Slack 轉卡</button>
         <button type="button" class="act-pill" data-act="1">2. 管理者補充</button>
         <button type="button" class="act-pill" data-act="2">3. 智慧分派表</button>
-        <button type="button" class="act-pill" data-act="3">4. 行內三條線</button>
+        <button type="button" class="act-pill" data-act="3">4. 一天要接的事</button>
         <button type="button" class="act-pill" data-act="4">5. App 模擬需求</button>
         <button type="button" class="act-pill" data-act="5">6. 驗收退件</button>
         <button type="button" class="act-pill" data-act="6">7. 自動降級重派</button>
@@ -1806,7 +1810,7 @@
         'Slack 持續湧入 7 則需求，自動轉建卡片飛入「待處理」（黃線為行內實例）。',
         '管理者只需專注「待處理」：補充需求條件後按「派工執行」，送入「待派工」。',
         '依任務類型查分派表，自動配置 Agent + Model + 推理強度 + Skills。',
-        '行內三條線：PM 查客訴、QA 模擬測資、RD 盤點後開發，各配對應技能。',
+        '一天要接的事：客訴、PRD、測資、測報、業務邏輯、盤點、Review、上線確認，各配對應的豬仔與技能。',
         'App 模擬需求：AI 建測資、確認 App 畫面、寫好回覆草稿，管理者確認後才送出。',
         '多數任務驗收通過；「轉帳防詐冷靜期」被退回，附上修正意見移回「待派工」。',
         '退件僅屬 UI 微調，自動降級為 Copilot + Low，快速修正後送回「待驗收」。',
@@ -2204,7 +2208,7 @@
           laneModal.classList.add('show');
           lanes.forEach(function (el, idx) {
             if (reduceMotion) el.classList.add('on');
-            else scheduleTimeout(function () { el.classList.add('on'); }, 400 + idx * 1100);
+            else scheduleTimeout(function () { el.classList.add('on'); }, 300 + idx * 450);
           });
         } else if (actIdx === 4) {
           cols.doing.classList.add('focus-active');
