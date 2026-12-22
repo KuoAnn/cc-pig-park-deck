@@ -9,6 +9,9 @@
  * <cc-engineer mood="happy|focus|panic|smug" prop="mug crook zapper bag" size="160" look="chibi" data-moods='["focus","panic"]'>
  *   look="dev"：第二頁那位工程師（扁平半身像，只有開心臉），prop="laptop" 加筆電
  *
+ * <cc-face hair="short|spiky|crew|messy|sweep|quiff|tall|high|part|bowl|fringe|curly|slick|long|middle" color="#2B2E33"
+ *          glasses="round|rect" mask beard="goatee|full" mouth="smile|grin|calm" chubby size="80">：成員頭像，只有頭
+ *
  * <section data-time="08:30" data-day="0.1">：自動在左下角畫時鐘與一天進度條（data-day 0~1）
  */
 (() => {
@@ -226,7 +229,82 @@
     }
   }
 
+  // <cc-face>：成員頭像（只有頭），畫風跟 look="dev" 一樣，臉、耳朵、眼睛、腮紅都沿用第二頁插圖的座標。
+  // hair 選髮型、color 髮色、glasses="round|rect"、mask 口罩、beard="goatee|full"、mouth="smile|grin|calm"、chubby 圓臉
+  const FACE_HAIR = {
+    short: { front: "M186 298 C176 228 214 212 250 214 C298 212 328 236 314 298 C306 266 286 252 250 252 C220 252 196 266 186 298 Z",
+      extra: (c) => `<path d="M232 214 C240 198 256 196 262 206" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round"/>` },
+    spiky: { front: "M186 296 C178 246 196 222 214 216 L220 198 L232 212 L242 194 L252 210 L264 194 L272 212 L284 200 L288 220 C310 230 324 256 314 296 C308 268 288 254 250 254 C218 254 194 266 186 296 Z" },
+    crew: { front: "M187 294 C180 240 210 216 250 216 C292 216 322 240 313 294 C309 272 300 262 290 258 C276 266 234 266 214 258 C202 264 192 276 187 294 Z" },
+    messy: { front: "M184 300 C168 232 204 198 250 200 C300 198 336 232 316 300 C312 280 304 268 294 262 L284 276 L274 258 L258 276 L246 258 L232 276 L222 260 L212 272 C200 276 190 288 184 300 Z" },
+    sweep: { front: "M186 300 C176 232 214 210 252 212 C300 210 330 240 314 300 C312 280 306 266 296 258 C268 262 232 274 204 288 C196 292 190 296 186 300 Z" },
+    quiff: { front: "M190 288 C184 236 204 208 236 204 C252 198 282 196 298 210 C314 224 318 254 310 288 C306 264 294 250 278 246 C264 240 240 240 228 244 C210 248 196 264 190 288 Z" },
+    tall: { front: "M190 292 C186 268 190 252 198 244 L302 244 C310 252 314 268 310 292 C304 274 292 262 274 258 L226 258 C208 262 196 274 190 292 Z",
+      extra: (c) => [[206, 238, 18], [224, 216, 20], [250, 206, 22], [276, 216, 20], [294, 238, 18], [250, 234, 26]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("") },
+    high: { front: "M188 290 C184 240 210 222 250 222 C290 222 316 240 312 290 C306 266 296 252 282 246 C270 240 230 240 218 246 C204 252 194 266 188 290 Z" },
+    part: { front: "M186 294 C180 236 212 212 250 212 C296 212 324 238 314 294 C310 268 298 254 284 250 C266 252 232 256 212 254 C200 262 190 276 186 294 Z",
+      extra: (c, skin) => `<path d="M272 214 Q276 232 282 250" stroke="${skin}" stroke-width="3.5" fill="none" stroke-linecap="round"/>` },
+    bowl: { front: "M182 304 C170 236 206 208 250 208 C294 208 330 236 318 304 C316 292 312 282 308 276 L192 276 C188 282 184 292 182 304 Z" },
+    fringe: { front: "M184 302 C172 236 206 208 250 208 C294 208 328 236 316 302 C314 290 310 282 304 276 L296 286 L286 272 L274 286 L262 272 L250 286 L238 272 L226 286 L214 272 L204 284 C196 284 188 292 184 302 Z" },
+    curly: { front: "M190 296 C184 260 196 240 214 236 L286 236 C304 240 316 260 310 296 C304 274 290 262 272 258 L228 258 C210 262 196 274 190 296 Z",
+      extra: (c) => [[194, 276, 14], [200, 252, 18], [220, 232, 20], [246, 222, 21], [272, 226, 20], [294, 242, 19], [306, 266, 15], [230, 254, 10], [254, 250, 10], [276, 255, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("") },
+    slick: { front: "M188 288 C184 234 212 208 250 208 C290 208 318 234 312 288 C308 266 296 252 280 246 C262 238 238 238 220 246 C204 252 194 266 188 288 Z" },
+    long: { back: "M178 300 C170 230 208 202 250 202 C292 202 330 230 322 300 L328 370 Q312 384 296 372 L204 372 Q188 384 172 370 Z",
+      front: "M188 298 C184 240 212 216 250 216 C288 216 316 240 312 298 C306 266 290 248 268 242 C252 254 224 266 198 276 C194 282 190 290 188 298 Z" },
+    middle: { back: "M178 300 C170 230 208 202 250 202 C292 202 330 230 322 300 L328 370 Q312 384 296 372 L204 372 Q188 384 172 370 Z",
+      front: "M188 300 C184 240 212 214 250 216 C288 214 316 240 312 300 C306 266 286 244 252 238 L248 238 C214 244 194 266 188 300 Z" },
+  };
+  function faceSVG(o) {
+    const ink = "#2B2E33", c = o.color || ink, skin = "#F2CBA3", ear = "#EDBF95";
+    const h = FACE_HAIR[o.hair] || FACE_HAIR.short;
+    const R = o.chubby ? 67 : 62, k = R / 62;
+    const wide = (svg) => k === 1 ? svg : `<g transform="translate(250 0) scale(${k} 1) translate(-250 0)">${svg}</g>`;
+    const happy = o.mouth === "grin";
+    const eyes = happy
+      ? `<path d="M219 305 Q228 295 237 305 M263 305 Q272 295 281 305" stroke="${ink}" stroke-width="5" stroke-linecap="round" fill="none"/>`
+      : `<ellipse cx="228" cy="302" rx="5.5" ry="7.5" fill="${ink}"/><ellipse cx="272" cy="302" rx="5.5" ry="7.5" fill="${ink}"/>`;
+    const brows = `<path d="M215 283 Q228 276 241 283 M259 283 Q272 276 285 283" stroke="${c}" stroke-width="4.5" stroke-linecap="round" fill="none"/>`;
+    const mouth = o.mouth === "grin"
+      ? `<path d="M231 327 Q250 356 269 327 Z" fill="#A4534A"/><path d="M234 328 H266 Q264 334 250 334 Q236 334 234 328 Z" fill="#fff"/>`
+      : o.mouth === "calm"
+        ? `<path d="M239 333 Q250 340 261 333" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" fill="none"/>`
+        : `<path d="M234 330 Q250 345 266 330" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" fill="none"/>`;
+    const glasses = o.glasses === "round"
+      ? `<g fill="#fff" fill-opacity=".2" stroke="${ink}" stroke-width="3.5"><circle cx="228" cy="302" r="15.5"/><circle cx="272" cy="302" r="15.5"/></g>`
+      : o.glasses === "rect" ? `<g fill="#fff" fill-opacity=".2" stroke="${ink}" stroke-width="3.5"><rect x="211" y="290" width="34" height="25" rx="7"/><rect x="255" y="290" width="34" height="25" rx="7"/></g>` : "";
+    const frame = glasses && `${glasses}<path d="M243.5 299 Q250 294 256.5 299 M212.5 299 L${250 - R} 295 M287.5 299 L${250 + R} 295" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    const beard = o.beard === "full"
+      ? `<path d="M190 312 C192 352 222 372 250 372 C278 372 308 352 310 312 C306 330 296 340 284 344 Q250 358 216 344 C204 340 194 330 190 312 Z" fill="${c}"/>`
+      : o.beard === "goatee" ? `<path d="M230 348 Q250 341 270 348 L269 354 Q250 378 231 354 Z" fill="${c}"/>` : "";
+    const mask = o.mask ? `<path d="M194 314 Q250 304 306 314 L302 346 Q250 378 198 346 Z" fill="#DCEAF5" stroke="#9FB7CB" stroke-width="2.5"/>
+      <path d="M206 326 Q250 318 294 326 M208 338 Q250 332 292 338" stroke="#B4C8D8" stroke-width="2.5" fill="none"/>
+      <path d="M195 316 L${250 - R} 304 M305 316 L${250 + R} 304" stroke="#C8D8E6" stroke-width="2.5"/>` : "";
+    const cheeks = o.mask ? "" : `<ellipse cx="${250 - 38 * k}" cy="324" rx="11" ry="6" fill="#EE9F8E" opacity=".5"/><ellipse cx="${250 + 38 * k}" cy="324" rx="11" ry="6" fill="#EE9F8E" opacity=".5"/>`;
+    return `<svg viewBox="150 176 200 210" width="100%" height="100%" aria-hidden="true" overflow="visible">
+  ${h.back ? wide(`<path d="${h.back}" fill="${c}"/>`) : ""}
+  <circle cx="${250 - R}" cy="306" r="12" fill="${ear}"/><circle cx="${250 + R}" cy="306" r="12" fill="${ear}"/>
+  <ellipse cx="250" cy="300" rx="${R}" ry="68" fill="${skin}"/>
+  ${eyes}${brows}${cheeks}${mouth}${beard}
+  ${wide(`<path d="${h.front}" fill="${c}"/>${h.extra ? h.extra(c, skin) : ""}`)}
+  ${frame}${mask}
+</svg>`;
+  }
+
+  class CCFace extends HTMLElement {
+    connectedCallback() {
+      if (this._built) return;
+      this._built = true;
+      this.style.setProperty("--face", (+this.getAttribute("size") || 80) + "px");
+      const a = (n) => this.getAttribute(n);
+      this.innerHTML = faceSVG({ hair: a("hair"), color: a("color"), glasses: a("glasses"), mask: this.hasAttribute("mask"),
+        beard: a("beard"), mouth: a("mouth"), chubby: this.hasAttribute("chubby") });
+      this.setAttribute("role", "img");
+      if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "成員");
+    }
+  }
+
   customElements.define("cc-pig", CCPig);
+  customElements.define("cc-face", CCFace);
   customElements.define("cc-engineer", CCEngineer);
 
   // 依步數切換 state / mood

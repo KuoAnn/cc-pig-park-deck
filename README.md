@@ -46,6 +46,8 @@ assets/demo/automation-board.html  工作流看板動畫：直接開可獨立播
 - `look="chibi"`：Q 版上班族（大頭圓身、襯衫領帶識別證），畫布比例跟豬一樣，同 `size` 就跟豬同高
 - `look="dev"`：第二頁「專心開發中」那位工程師的扁平半身像（只有開心臉），`prop="laptop"` 加筆電；同 `size` 就跟豬同高、腳底對齊
 
+`<cc-face>`：成員頭像（只有頭），畫風跟 `look="dev"` 一樣。`hair` 選髮型（short／spiky／crew／messy／sweep／quiff／tall／high／part／bowl／fringe／curly／slick／long／middle）、`color` 髮色、`glasses="round|rect"`、`mask` 口罩、`beard="goatee|full"`、`mouth="smile|grin|calm"`、`chubby` 圓臉、`size` 寬度
+
 **時鐘**：section 加 `data-time="10:00" data-day="0.2"`，右上角自動出現時間與一天進度條。
 
 **積木 class**：`.fence`（豬圈，`.sign` 招牌）、`.say`（對白，`.y` 黃／`.d` 深）、`.toast2`（訊息通知）、`.todo-shot`（待補畫面框）、`.gate`（開門動畫）、`.breed`（品種卡）、`<button data-home class="homebtn">`（回首頁按鈕）。

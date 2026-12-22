@@ -61,6 +61,7 @@ cc-pig[state=slack] .pz-tag{opacity:.75}
 cc-engineer{display:inline-block;width:var(--eng,160px);aspect-ratio:124/206}
 cc-engineer[look=chibi],cc-engineer[look=dev]{aspect-ratio:132/146}
 cc-engineer svg *{transform-box:fill-box}
+cc-face{display:inline-block;width:var(--face,80px);aspect-ratio:200/210}
 cc-engineer [class^=m-]{display:none}
 cc-engineer[mood=happy] .m-happy,cc-engineer[mood=focus] .m-focus,cc-engineer[mood=panic] .m-panic,cc-engineer[mood=smug] .m-smug{display:inline}
 .eng-steam{animation:eng-steam 2s ease-in-out infinite}
