@@ -1160,7 +1160,6 @@
     .check-list small { display: block; font-size: 13px; font-weight: 400; color: var(--text-secondary); }
     .check-list .reveal.on { border-color: var(--green); }
     .check-list .reveal.on::before { content: '✓'; float: right; color: #9be9a8; font-size: 20px; }
-    .app-check .btn-primary { width: 100%; margin-top: 12px; padding: 11px; font-size: 16px; }
 
     /* 模擬 Slack 視窗 */
     .slack-win {
@@ -1188,6 +1187,15 @@
     .slack-win.sent .sw-composer { display: none; }
     .sw-sent { display: none; margin: 0 18px 16px; background: #007a5a; color: #fff; text-align: center; border-radius: 8px; padding: 10px; font-size: 18px; font-weight: 700; }
     .slack-win.sent .sw-sent { display: block; }
+
+    /* 拖曳示意：游標抓著卡片移動 */
+    .drag-card, .drag-cursor { position: fixed; left: 0; top: 0; margin: 0; pointer-events: none; z-index: 90; }
+    .drag-card { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 0 2px #ffd966; rotate: 3deg; }
+    .drag-cursor { width: 34px; height: 34px; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8)); }
+    /* 進場動畫會蓋掉拖曳的位移與透明度，拖曳時關閉 */
+    .task-card.drag-card, .task-card.drag-source { animation: none; }
+    .task-card.drag-card { transition: none; }
+    .task-card.drag-source { opacity: 0.25; }
 
     .matrix-table tr.pick td { background: rgba(255, 217, 102, 0.16); }
     .lane.pick { border-color: #ffd966; box-shadow: 0 0 20px rgba(255, 217, 102, 0.4); }
@@ -1463,8 +1471,8 @@
     <div class="drawer-body">
       <div class="drawer-chip-row">
         <span class="tag amber" id="drawerStatus">待補資料</span>
-        <span class="tag blue">Skill : cube-mock-case</span>
-        <span class="tag purple">Codex</span>
+        <span class="tag blue" id="drawerSkill">Skill : cube-mock-case</span>
+        <span class="tag purple" id="drawerAgent">Codex</span>
       </div>
 
       <div class="drawer-section">
@@ -1657,12 +1665,12 @@
           <li class="reveal"><small>標題</small>歐印台積電</li>
           <li class="reveal"><small>內容</small>買就對了</li>
         </ul>
-        <button type="button" class="btn-primary reveal" id="btnRedispatch" tabindex="-1">畫面正確，再派工：回覆 Slack</button>
+        <div class="ok-line reveal">✓ 畫面與需求一致，模擬成功</div>
       </div>
     </div>
   </section>
 
-  <!-- 第 7、8 幕：Slack 草稿與送出（模擬畫面） -->
+  <!-- 第 8、9 幕：Slack 草稿與送出（模擬畫面） -->
   <section class="matrix-modal slack-win" id="slackModal">
     <div class="sw-bar"># cube豬仔集中營<span>討論串・模擬畫面</span></div>
     <div class="sw-body">
@@ -1694,8 +1702,10 @@
         <button type="button" class="act-pill" data-act="3">4. 分派表</button>
         <button type="button" class="act-pill" data-act="4">5. 建立測資</button>
         <button type="button" class="act-pill" data-act="5">6. 確認 App 畫面</button>
-        <button type="button" class="act-pill" data-act="6">7. 再派工寫草稿</button>
-        <button type="button" class="act-pill" data-act="7">8. 送出 Slack 回覆</button>
+        <button type="button" class="act-pill" data-act="6">7. 拉回再派工</button>
+        <button type="button" class="act-pill" data-act="7">8. 寫回覆草稿</button>
+        <button type="button" class="act-pill" data-act="8">9. 送出 Slack 回覆</button>
+        <button type="button" class="act-pill" data-act="9">10. 拉到已完成</button>
       </div>
     </div>
     <div class="narration-bar">
@@ -1792,18 +1802,21 @@
       var ALL_KEYS = ['E', 'A', 'B', 'F', 'C', 'G', 'D'];
       var OTHERS = ALL_KEYS.filter(function (k) { return k !== HERO; });
       var DENSE_LIMIT = 3;
-      var ACT_DURATIONS = [7500, 10000, 8000, 9000, 7500, 7500, 9500, 7000];
+      var ACT_DURATIONS = [7500, 10000, 8000, 9000, 7500, 7500, 10500, 8500, 7000, 7000];
       var NARRATION = [
         '一天要接的事：客訴、PRD、測資、測報、業務邏輯、盤點、Review、上線確認；這次示範「模擬測資」。',
         '需求：Slack 訊息自動轉建卡片，飛入「待處理」；Terry 要一筆模擬測試資料。',
         '派工：管理者補充位置與條件，按「派工執行」送入「待派工」。',
         '依任務類型查分派表，自動配置 Agent、模型、推理強度與技能。',
         '成功建立模擬測資：測試歐印台積電，狀態碼 200、查詢成功。',
-        '確認 App 畫面：標題與內容都出現了，模擬成功，按下再派工。',
-        '再派工：產生 Slack 回覆草稿，送到「待驗收」等管理者確認。',
-        '管理者確認送出，Slack 回覆成功，任務結案。'
+        '確認 App 畫面：標題與內容都出現了，模擬成功。',
+        '管理者把卡片從「待驗收」拉回「待派工」，補充要回覆 Slack，再按派工。',
+        '產生 Slack 回覆草稿，送到「待驗收」等管理者確認。',
+        '管理者確認送出，Slack 回覆成功。',
+        '管理者確認任務完成，把卡片從「待驗收」拉到「已完成」，結案。'
       ];
       var DRAWER_TEXT = '補充：位置在 App 投研報告-理財講堂，觸發條件設為全部，建好後請確認 App 畫面。';
+      var REDISPATCH_TEXT = '補充：測資與 App 畫面都確認 OK，請回覆 Slack 原討論串，通知 Terry 可以驗證。';
       var REPLY_TEXT = '@Terry 模擬資料「歐印台積電」已建立，APP 投研報告-理財講堂已可看到，麻煩協助驗證～';
 
       var isEmbed = /[?&]embed\b/.test(location.search);
@@ -1856,7 +1869,9 @@
       var appModal = document.getElementById('appModal');
       var slackModal = document.getElementById('slackModal');
       var slackDraft = document.getElementById('slackDraft');
-      var btnRedispatch = document.getElementById('btnRedispatch');
+      var drawerStatus = document.getElementById('drawerStatus');
+      var drawerSkill = document.getElementById('drawerSkill');
+      var drawerAgent = document.getElementById('drawerAgent');
       var btnSend = document.getElementById('btnSend');
       var narrationTag = document.getElementById('narrationTag');
       var narrationText = document.getElementById('narrationText');
@@ -1931,7 +1946,7 @@
         if (mockModal) mockModal.classList.remove('show');
         appModal.classList.remove('show');
         slackModal.classList.remove('show', 'sent');
-        btnRedispatch.classList.remove('pulse');
+        document.querySelectorAll('.drag-card, .drag-cursor').forEach(function (el) { el.remove(); });
         btnSend.classList.remove('pulse');
         document.querySelectorAll('.reveal').forEach(function (el) { el.classList.remove('on'); });
       }
@@ -2042,6 +2057,57 @@
         }, speedMs);
       }
 
+      function setDrawer(status, skill, agent) {
+        drawerStatus.textContent = status;
+        drawerSkill.textContent = skill;
+        drawerAgent.textContent = agent;
+        drawerTextarea.value = '';
+      }
+
+      /* 示意管理者用游標把卡片拖到另一欄，放下後呼叫 onDrop */
+      function dragCard(cardKey, targetCol, onDrop) {
+        var card = document.getElementById('card-' + cardKey);
+        var from = card.getBoundingClientRect();
+        var to = bodies[targetCol].getBoundingClientRect();
+        var at = function (x, y) { return 'translate(' + x + 'px, ' + y + 'px)'; };
+        var gx = from.left + from.width * 0.5;
+        var gy = from.top + 26;
+        var dx = to.left + 8 - from.left;
+        var placed = bodies[targetCol].querySelectorAll('.task-card');
+        var dropTop = placed.length ? placed[placed.length - 1].getBoundingClientRect().bottom : to.top;
+        var dy = Math.min(dropTop + 8, window.innerHeight - from.height - 14) - from.top; /* 不拖出畫面 */
+
+        var cursor = document.createElement('div');
+        cursor.className = 'drag-cursor';
+        cursor.innerHTML = '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 2l15 11-6.6 1.1L16 21l-3 1.4-3.5-7L4 20z" fill="#fff" stroke="#1f2328" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+        cursor.style.transform = at(gx + 90, gy + 190);
+        document.body.appendChild(cursor);
+        cursor.getBoundingClientRect(); /* 先定位再開始位移 */
+        cursor.style.transition = 'transform 0.7s ease';
+        cursor.style.transform = at(gx, gy);
+
+        scheduleTimeout(function () {
+          var ghost = card.cloneNode(true);
+          ghost.removeAttribute('id');
+          ghost.classList.add('drag-card');
+          ghost.style.width = from.width + 'px';
+          ghost.style.transform = at(from.left, from.top);
+          document.body.insertBefore(ghost, cursor);
+          card.classList.add('drag-source');
+          ghost.getBoundingClientRect();
+          scheduleTimeout(function () {
+            ghost.style.transition = cursor.style.transition = 'transform 1.4s cubic-bezier(0.45, 0, 0.2, 1)';
+            ghost.style.transform = at(from.left + dx, from.top + dy);
+            cursor.style.transform = at(gx + dx, gy + dy);
+          }, 300);
+          scheduleTimeout(function () {
+            ghost.remove();
+            cursor.remove();
+            onDrop();
+          }, 1850);
+        }, 850);
+      }
+
       /* 依序點亮 modal 內的 .reveal；減少動態時直接全亮 */
       function revealIn(modal, startMs, gapMs) {
         modal.querySelectorAll('.reveal').forEach(function (el, idx) {
@@ -2119,7 +2185,7 @@
       }
 
       /* =========================================
-         八幕完整生命週期腳本
+         十幕完整生命週期腳本
          ========================================= */
       function renderAct(actIdx) {
         clearAllTimers();
@@ -2160,6 +2226,7 @@
           cols.todo.classList.add('focus-active');
           appendAll('todo', ALL_KEYS, { statusText: 'Slack 進件' });
           document.getElementById('card-' + HERO).classList.add('highlight-amber');
+          setDrawer('待補資料', 'Skill : cube-mock-case', 'Codex');
           if (reduceMotion) {
             drawer.classList.add('open');
             drawerBackdrop.classList.add('open');
@@ -2200,44 +2267,71 @@
           });
           later(function () { appModal.classList.add('show'); }, 900);
           revealIn(appModal, 1700, 800);
-          later(function () { btnRedispatch.classList.add('pulse'); }, 4800);
         } else if (actIdx === 6) {
-          /* 再派工：產生 Slack 草稿 */
-          cols.dispatch.classList.add('focus-active');
+          /* 管理者把卡片拉回待派工，補充要回覆 Slack */
+          cols.review.classList.add('focus-active');
           appendAll('done', OTHERS, { statusText: '已完成', statusClass: 'green' });
-          if (!reduceMotion) {
+          setDrawer('再派工', 'Slack 回覆草稿', 'Codex · gpt-6-luna');
+          var dropToDispatch = function () {
+            cols.review.classList.remove('focus-active');
+            cols.dispatch.classList.add('focus-active');
             appendCard('dispatch', HERO, {
               statusText: '再派工',
               statusClass: 'purple',
               cardClass: 'highlight-purple',
-              note: '測資與畫面都確認，請寫 Slack 回覆草稿。'
+              note: '補充：請回覆 Slack'
+            });
+          };
+          /* 這裡不蓋遮罩，讓拉回待派工的卡片保持清楚 */
+          if (reduceMotion) {
+            dropToDispatch();
+            drawer.classList.add('open');
+            drawerTextarea.value = REDISPATCH_TEXT;
+          } else {
+            appendCard('review', HERO, {
+              statusText: '驗收 OK',
+              statusClass: 'green',
+              cardClass: 'highlight-amber',
+              note: '測資 200，App 畫面正確'
             });
             scheduleTimeout(function () {
-              cols.dispatch.classList.remove('focus-active');
-              cols.doing.classList.add('focus-active');
-              appendCard('doing', HERO, {
-                statusText: '執行中',
-                statusClass: 'purple',
-                cardClass: 'highlight-purple',
-                tags: [{ text: 'gpt-6-luna', cls: 'purple' }, { text: 'Low', cls: 'green' }],
-                progress: 15,
-                progressLabel: '撰寫回覆草稿',
-                fastBar: true
+              dragCard(HERO, 'dispatch', function () {
+                dropToDispatch();
+                scheduleTimeout(function () {
+                  drawer.classList.add('open');
+                  typeText(drawerTextarea, REDISPATCH_TEXT, 50);
+                }, 700);
+                scheduleTimeout(function () { btnDispatch.classList.add('pulse'); }, 3500);
               });
-              scheduleTimeout(function () { setProgress(HERO, 100); }, 200);
-            }, 1700);
+            }, 600);
+          }
+        } else if (actIdx === 7) {
+          /* 產生 Slack 草稿 */
+          cols.doing.classList.add('focus-active');
+          appendAll('done', OTHERS, { statusText: '已完成', statusClass: 'green' });
+          if (!reduceMotion) {
+            appendCard('doing', HERO, {
+              statusText: '執行中',
+              statusClass: 'purple',
+              cardClass: 'highlight-purple',
+              tags: [{ text: 'gpt-6-luna', cls: 'purple' }, { text: 'Low', cls: 'green' }],
+              note: '補充：請回覆 Slack',
+              progress: 15,
+              progressLabel: '撰寫回覆草稿',
+              fastBar: true
+            });
+            scheduleTimeout(function () { setProgress(HERO, 100); }, 200);
           }
           later(function () {
-            cols.dispatch.classList.remove('focus-active');
             cols.doing.classList.remove('focus-active');
             cols.review.classList.add('focus-active');
             appendCard('review', HERO, { statusText: '草稿待確認', statusClass: 'amber', cardClass: 'highlight-amber' });
             slackModal.classList.add('show');
             if (reduceMotion) slackDraft.value = REPLY_TEXT;
             else typeText(slackDraft, REPLY_TEXT, 45);
-          }, 3700);
-        } else if (actIdx === 7) {
-          /* 確認送出，結案 */
+          }, 2300);
+        } else if (actIdx === 8) {
+          /* 確認送出 */
           cols.review.classList.add('focus-active');
           appendAll('done', OTHERS, { statusText: '已完成', statusClass: 'green' });
           appendCard('review', HERO, { statusText: '草稿待確認', statusClass: 'amber', cardClass: 'highlight-amber' });
@@ -2246,10 +2340,29 @@
           later(function () { btnSend.classList.add('pulse'); }, 500);
           later(function () {
             slackModal.classList.add('sent');
+            appendCard('review', HERO, { statusText: '已回覆', statusClass: 'green', cardClass: 'highlight-green' });
+          }, 1900);
+        } else if (actIdx === 9) {
+          /* 確認任務完成，把卡片拉到已完成 */
+          cols.review.classList.add('focus-active');
+          appendAll('done', OTHERS, { statusText: '已完成', statusClass: 'green' });
+          var dropToDone = function () {
             cols.review.classList.remove('focus-active');
             cols.done.classList.add('focus-active');
             appendCard('done', HERO, { statusText: '已完成', statusClass: 'green', cardClass: 'highlight-green' });
-          }, 1900);
+          };
+          if (reduceMotion) {
+            dropToDone();
+          } else {
+            appendCard('review', HERO, {
+              statusText: '已回覆',
+              statusClass: 'green',
+              cardClass: 'highlight-green',
+              note: '測資、App 畫面、Slack 回覆都完成',
+              noteClass: 'pass'
+            });
+            scheduleTimeout(function () { dragCard(HERO, 'done', dropToDone); }, 1200);
+          }
         }
 
         if (isPlaying) {
