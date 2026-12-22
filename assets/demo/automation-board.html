@@ -1296,8 +1296,8 @@
         <div class="nav-list">
           <div class="nav-item active">
             <div class="space-left">
-              <span class="space-badge" style="background:#238636;">T</span>
-              <span>Terry's</span>
+              <span class="space-badge" style="background:#238636;">P</span>
+              <span>PM's</span>
             </div>
             <span class="space-code">me</span>
           </div>
@@ -1481,7 +1481,7 @@
       <div class="drawer-section">
         <div class="drawer-label">工作內容</div>
         <div class="drawer-box">
-          Terry：可以幫我建立以下模擬資料嗎？標題改成「歐印台積電」，內容寫「買就對了」。
+          PM：可以幫我建立以下模擬資料嗎？標題改成「歐印台積電」，內容寫「買就對了」。
         </div>
       </div>
 
@@ -1681,9 +1681,9 @@
   <section class="matrix-modal slack-win" id="slackModal">
     <div class="sw-bar"># cube豬仔集中營<span>討論串・模擬畫面</span></div>
     <div class="sw-body">
-      <div class="sw-msg"><i>T</i><div><b>Terry</b><small>下午 04:58</small><br>可以幫我建立以下模擬資料嗎？標題改成「歐印台積電」，內容寫「買就對了」</div></div>
+      <div class="sw-msg"><i>PM</i><div><b>PM</b><small>下午 04:58</small><br>可以幫我建立以下模擬資料嗎？標題改成「歐印台積電」，內容寫「買就對了」</div></div>
       <div class="sw-replies">討論串回覆</div>
-      <div class="sw-msg me"><i>我</i><div><b>我</b><small>剛剛</small><br><span class="at">@Terry</span> 模擬資料「歐印台積電」已建立，APP 投研報告-理財講堂已可看到，麻煩協助驗證～</div></div>
+      <div class="sw-msg me"><i>我</i><div><b>我</b><small>剛剛</small><br><span class="at">@PM</span> 模擬資料「歐印台積電」已建立，APP 投研報告-理財講堂已可看到，麻煩協助驗證～</div></div>
     </div>
     <div class="sw-composer">
       <small id="slackLabel"></small>
@@ -1868,8 +1868,8 @@
       var DENSE_LIMIT = 2; /* 3 張以上就精簡顯示：最後一步亂序時執行中可能同時有 3 張帶進度條的卡 */
       var DENSER_LIMIT = 7; /* 超過 7 張再縮成一行標題，13 張也放得下 */
       var DRAWER_TEXT = '補充：位置在 App 投研報告-理財講堂，觸發條件設為全部，建好後請確認 App 畫面。';
-      var REDISPATCH_TEXT = '補充：測資與 App 畫面都確認 OK，請回覆 Slack 原討論串，通知 Terry 可以驗證。';
-      var REPLY_TEXT = '@Terry 模擬資料「歐印台積電」已建立，APP 投研報告-理財講堂已可看到，麻煩協助驗證～';
+      var REDISPATCH_TEXT = '補充：測資與 App 畫面都確認 OK，請回覆 Slack 原討論串，通知 PM 可以驗證。';
+      var REPLY_TEXT = '@PM 模擬資料「歐印台積電」已建立，APP 投研報告-理財講堂已可看到，麻煩協助驗證～';
 
       var isEmbed = /[?&]embed\b/.test(location.search);
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2351,7 +2351,7 @@
             lanes.forEach(function (el, idx) { scheduleTimeout(function () { on(el); }, 300 + idx * 350); });
             scheduleTimeout(function () { lanes[2].classList.add('pick'); }, 3900);
           } },
-        { who: '需求', title: 'Slack 訊息自動變卡片', desc: 'Terry 要一筆模擬測試資料，跟其他需求一起飛進「待處理」', ms: 10000,
+        { who: '需求', title: 'Slack 訊息自動變卡片', desc: 'PM 要一筆模擬測試資料，跟其他需求一起飛進「待處理」', ms: 10000,
           end: { hero: ['todo', CARD.todo], others: 'todo', focus: ['todo'] },
           play: function () {
             laneModal.classList.remove('show');
@@ -2432,7 +2432,7 @@
             list.push(wait(300), act(function () { on(appModal.querySelector('.ok-line')); }));
             seq(list);
           } },
-        { who: '我', title: '把卡片拉回「待派工」', desc: '測資好了，還差回覆 Terry，同一張卡片接著用', ms: 4500,
+        { who: '我', title: '把卡片拉回「待派工」', desc: '測資好了，還差回覆 PM，同一張卡片接著用', ms: 4500,
           end: { hero: ['dispatch', CARD.pulled], others: 'todo', focus: ['dispatch'] },
           play: function () {
             seq([wait(300), hide(appModal), wait(500), move(HERO, 'dispatch', CARD.pulled, { who: '我' })]);
@@ -2462,7 +2462,7 @@
           play: function () {
             seq([wait(300), hide(slackModal), wait(400), move(HERO, 'review', CARD.drafted)]);
           } },
-        { who: '我', title: '看過草稿，按下送出', desc: 'Slack 回覆成功，Terry 可以開始驗證', ms: 6000,
+        { who: '我', title: '看過草稿，按下送出', desc: 'Slack 回覆成功，PM 可以開始驗證', ms: 6000,
           end: { hero: ['review', CARD.replied], others: 'todo', focus: ['review'], ui: function () { openSlack('sent'); } },
           play: function () {
             seq([wait(300), click('我', heroCard), act(function () { openSlack('ready'); }), wait(1300),
