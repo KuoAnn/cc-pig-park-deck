@@ -19,8 +19,8 @@
   <div class="abs pills" style="left:76.8px;top:40px"><span class="pl y">工作流</span><span class="pl d">任務交接站</span></div>
   <h2 id="actTitle" class="abs ttl" aria-live="polite" style="left:76.8px;top:80px;width:1126.4px;font-size:36px;line-height:50px">15:00　任務交接站</h2>
   <p id="actSub" class="abs" style="left:76.8px;top:129px;width:1126.4px;margin:0;font-size:20px;line-height:28px;color:var(--body)"></p>
-  <!-- 只在最後一步出現：看板每一輪從 09:00 跑到 18:00（時間由看板動畫送來） -->
-  <div id="boardClock" class="dayclock" style="display:none" aria-hidden="true"><b>18:00</b><span class="dayline"><i style="left:100%"></i></span></div>
+  <!-- 只在最後一步出現：電子鐘，看板每一輪從 09:00 跑到 18:00（時間由看板動畫送來） -->
+  <div id="boardClock" class="ledclock" style="display:none" aria-hidden="true"></div>
   <iframe id="board" class="abs shot" src="../assets/demo/automation-board.html?embed" title="任務交接站動畫：待處理、待派工、執行中、待驗收、已完成五欄看板" tabindex="-1" style="left:40px;top:166px;width:1200px;height:534px;border:0;pointer-events:none"></iframe>
 </section>
 </div></div>
@@ -45,12 +45,29 @@
     document.getElementById("actSub").textContent = desc;
     clock.style.display = index === total - 1 ? "" : "none";
   });
-  // 時鐘：board:clock 送來分鐘數（540＝09:00 … 1080＝18:00）
+  // 電子鐘：四位七段數字＋冒號；board:clock 送來分鐘數（540＝09:00 … 1080＝18:00）
+  // 段落 a 上、b 右上、c 右下、d 下、e 左下、f 左上、g 中；數字 60×100，段寬 10
+  const SEGS = {
+    a: "7,5 12,0 48,0 53,5 48,10 12,10", g: "7,50 12,45 48,45 53,50 48,55 12,55", d: "7,95 12,90 48,90 53,95 48,100 12,100",
+    f: "5,7 10,12 10,43 5,48 0,43 0,12", b: "55,7 60,12 60,43 55,48 50,43 50,12",
+    e: "5,52 10,57 10,88 5,93 0,88 0,57", c: "55,52 60,57 60,88 55,93 50,88 50,57",
+  };
+  const LIT = ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"];
+  const digit = () => `<svg viewBox="-2 -2 64 104"><g transform="skewX(-6) translate(6 0)">${
+    Object.entries(SEGS).map(([k, pts]) => `<polygon class="seg" data-seg="${k}" points="${pts}"/>`).join("")}</g></svg>`;
+  clock.innerHTML = digit() + digit() +
+    `<svg class="colon" viewBox="0 0 16 104"><circle cx="7" cy="32" r="5.5"/><circle cx="5" cy="72" r="5.5"/></svg>` +
+    digit() + digit();
+  const digits = [...clock.querySelectorAll("svg:not(.colon)")];
+  const showTime = (m) => {
+    const s = String(Math.floor(m / 60)).padStart(2, "0") + String(m % 60).padStart(2, "0");
+    digits.forEach((svg, i) => svg.querySelectorAll(".seg").forEach((p) =>
+      p.classList.toggle("on", LIT[+s[i]].includes(p.dataset.seg))));
+  };
+  showTime(18 * 60); // 減少動態時看板不跑，直接停在 18:00
   window.addEventListener("message", (e) => {
     if (e.source !== board.contentWindow || e.data?.type !== "board:clock") return;
-    const m = e.data.minutes;
-    clock.querySelector("b").textContent = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-    clock.querySelector("i").style.left = `${((m - 540) / 540) * 100}%`;
+    showTime(e.data.minutes);
   });
 })();
 </script>
@@ -77,7 +94,7 @@
 16 送驗收：草稿回到「待驗收」等我。
 17 送出：我看一眼，按送出，Slack 回覆成功。
 18 結案：我把卡片拉到「已完成」。
-19 其他十二件：走的是同一條路，快速跑完。頭尾我顧，中間都是豬仔跑的；驗收沒過的就退回重派，跑到通過為止。右上角時鐘從 09:00 走到 18:00，一輪就是一天。（這一步會一直循環播放，講完按 → 才換頁）
+19 其他十二件：走的是同一條路，快速跑完。頭尾我顧，中間都是豬仔跑的；驗收沒過的就退回重派，跑到通過為止。右上角電子鐘從 09:00 走到 18:00，一輪就是一天。（這一步會一直循環播放，講完按 → 才換頁）
 （本頁為 POC 情境示意，非正式系統畫面）
 </script>
 </body>
