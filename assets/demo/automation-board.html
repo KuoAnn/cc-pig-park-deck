@@ -524,6 +524,20 @@
       box-shadow: 0 0 16px rgba(63, 185, 80, 0.24);
     }
 
+    /* 標題前的小標籤：驗收退回／第幾次重跑，精簡模式看不到狀態列時也看得到 */
+    .card-flag {
+      display: inline-block; margin-right: 5px; padding: 0 5px; border-radius: 4px;
+      font-size: 10px; font-weight: 700; line-height: 15px; vertical-align: 1px;
+      color: #ffa198; background: var(--red-soft); border: 1px solid rgba(248, 81, 73, 0.5);
+    }
+    .card-flag.retry { color: #f0c05a; background: var(--amber-soft); border-color: rgba(210, 153, 34, 0.5); }
+    .task-card.rejected { animation: cardReject 0.45s ease; }
+    @keyframes cardReject {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
     .card-top {
       display: flex;
       align-items: center;
@@ -2015,7 +2029,8 @@
         html += '<span class="card-id">' + t.id + '</span>';
         html += '<span class="card-status ' + statusClass + '">' + statusText + '</span>';
         html += '</div>';
-        html += '<div class="card-title">' + t.title + '</div>';
+        var flag = options.flag ? '<span class="card-flag ' + (options.flagClass || '') + '">' + options.flag + '</span>' : '';
+        html += '<div class="card-title">' + flag + t.title + '</div>';
 
         html += '<div class="card-meta">';
         if (t.inhouse) html += '<span class="tag inhouse">行內實例</span>';
@@ -2462,25 +2477,69 @@
         { who: '總結', title: '其他十二件，走同一條路', desc: '補充、派工、執行、驗收、結案；我顧頭尾，豬仔跑中間', ms: 9000,
           end: { hero: ['done', CARD.done], others: 'done', focus: ['done'] },
           play: function () {
-            /* 十二件亂序開跑、每站停留時間也隨機（有的卡在執行中久一點）→ 全部完成停一下 → 回到「待處理」再跑一輪；
-               換步時 renderState 會清掉計時器，循環就停 */
+            /* 十二件亂序開跑、每站停留時間也隨機；每輪抽幾件驗收不過，退回「待派工」重跑到通過為止
+               → 全部完成停一下 → 回到「待處理」再跑一輪；換步時 renderState 會清掉計時器，循環就停 */
             var fast = { ms: 380 };
+            var left = 0;
             function rand(min, max) { return min + Math.random() * (max - min); }
-            function round() {
-              var left = OTHERS.length;
-              OTHERS.forEach(function (k) {
-                var t = TASKS[k];
-                var agent = [{ text: t.agent, cls: t.agent === 'Copilot' ? 'green' : 'purple' }];
-                seq([wait(rand(200, 4200)),
-                  move(k, 'dispatch', { statusText: '已派工', statusClass: 'purple' }, fast), wait(rand(100, 900)),
-                  move(k, 'doing', { statusText: '執行中', statusClass: 'purple', tags: agent, progress: 30 }, fast),
-                  act(function () { setProgress(k, 100); }), wait(rand(300, 2200)),
-                  move(k, 'review', { statusText: '待驗收', statusClass: 'amber' }, fast), wait(rand(100, 900)),
-                  move(k, 'done', CARD.done, fast),
-                  act(function () { if (--left === 0) { focusCols(['done']); scheduleTimeout(again, 1800); } })]);
+            function shuffled(list) {
+              var a = list.slice();
+              for (var i = a.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var x = a[i]; a[i] = a[j]; a[j] = x;
+              }
+              return a;
+            }
+            /* 驗收不過：卡片在「待驗收」抖一下、變紅、標上退回 */
+            function reject(k) {
+              return act(function () {
+                var c = document.getElementById('card-' + k);
+                if (!c) return;
+                var st = c.querySelector('.card-status');
+                st.textContent = '驗收退回';
+                st.className = 'card-status red';
+                c.querySelector('.card-title').insertAdjacentHTML('afterbegin', '<span class="card-flag">↩ 退回</span>');
+                c.classList.remove('highlight-amber');
+                c.classList.add('highlight-red', 'rejected');
               });
             }
-            function again() {
+            /* 從「待派工」跑到「待驗收」；rejects > 0 就退回再跑，tries 是第幾次 */
+            function runFrom(k, rejects, tries) {
+              var t = TASKS[k];
+              var retryFlag = tries > 1 ? { flag: '第 ' + tries + ' 次', flagClass: 'retry' } : {};
+              var agent = [{ text: t.agent, cls: t.agent === 'Copilot' ? 'green' : 'purple' }];
+              seq([
+                move(k, 'doing', Object.assign({ statusText: tries > 1 ? '重新執行' : '執行中', statusClass: 'purple', tags: agent, progress: 30 }, retryFlag), fast),
+                act(function () { setProgress(k, 100); }), wait(rand(300, 2200)),
+                move(k, 'review', Object.assign({ statusText: '待驗收', statusClass: 'amber' }, retryFlag), fast), wait(rand(250, 900)),
+                function () {
+                  if (rejects > 0) {
+                    seq([reject(k), wait(750),
+                      move(k, 'dispatch', { statusText: '退回重派', statusClass: 'red', cardClass: 'highlight-red', flag: '↩ 退回' }, fast),
+                      wait(rand(400, 1000)),
+                      act(function () { runFrom(k, rejects - 1, tries + 1); })]);
+                  } else {
+                    seq([move(k, 'done', CARD.done, fast),
+                      act(function () { if (--left === 0) { focusCols(['done']); scheduleTimeout(restart, 1800); } })]);
+                  }
+                }
+              ]);
+            }
+            function round() {
+              left = OTHERS.length;
+              /* 每輪抽 4 件退回一次，其中一半機率有一件要退兩次 */
+              var bad = shuffled(OTHERS).slice(0, 4);
+              var rejects = {};
+              bad.forEach(function (k) { rejects[k] = 1; });
+              if (Math.random() < 0.5) rejects[bad[0]] = 2;
+              focusCols(['dispatch', 'doing', 'review', 'done']);
+              OTHERS.forEach(function (k) {
+                seq([wait(rand(200, 4200)),
+                  move(k, 'dispatch', { statusText: '已派工', statusClass: 'purple' }, fast), wait(rand(100, 900)),
+                  act(function () { runFrom(k, rejects[k] || 0, 1); })]);
+              });
+            }
+            function restart() {
               OTHERS.forEach(function (k) {
                 var c = document.getElementById('card-' + k);
                 if (c) c.remove();
