@@ -7,6 +7,7 @@
  *   data-states：依頁內步數切換 state（超出長度沿用最後一個）
  *
  * <cc-engineer mood="happy|focus|panic|smug" prop="mug crook zapper bag" size="160" look="chibi" data-moods='["focus","panic"]'>
+ *   look="dev"：第二頁那位工程師（扁平半身像，只有開心臉），prop="laptop" 加筆電
  *
  * <section data-time="08:30" data-day="0.1">：自動在左下角畫時鐘與一天進度條（data-day 0~1）
  */
@@ -186,6 +187,31 @@
 </svg>`;
   }
 
+  // 第二頁「專心開發中」那位工程師（look="dev"）：座標直接沿用第二頁插圖，取頭到肩膀；
+  // 畫布比例跟豬一樣（354×392 ≈ 132×146），四周留白也照豬的比例，同 size 就跟豬同高、腳底對齊。prop="laptop" 在胸前放筆電
+  function devSVG(props) {
+    const ink = "#2B2E33";
+    return `<svg viewBox="73 130 354 392" width="100%" height="100%" aria-hidden="true" overflow="visible">
+  <g class="eng-body">
+    <path d="M138 504 C138 428 178 394 250 394 C322 394 362 428 362 504 Z" fill="#3A3D42"/>
+    <rect x="233" y="352" width="34" height="48" fill="#E8B98E"/>
+    <g class="eng-head">
+      <circle cx="188" cy="306" r="12" fill="#EDBF95"/><circle cx="312" cy="306" r="12" fill="#EDBF95"/>
+      <ellipse cx="250" cy="300" rx="62" ry="68" fill="#F2CBA3"/>
+      <path d="M186 298 C176 228 214 212 250 214 C298 212 328 236 314 298 C306 266 286 252 250 252 C220 252 196 266 186 298 Z" fill="${ink}"/>
+      <path d="M232 214 C240 198 256 196 262 206" stroke="${ink}" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="228" cy="302" rx="5.5" ry="7.5" fill="${ink}"/><ellipse cx="272" cy="302" rx="5.5" ry="7.5" fill="${ink}"/>
+      <path d="M215 283 Q228 276 241 283 M259 283 Q272 276 285 283" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <path d="M234 330 Q250 345 266 330" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="212" cy="324" rx="11" ry="6" fill="#EE9F8E" opacity=".5"/><ellipse cx="288" cy="324" rx="11" ry="6" fill="#EE9F8E" opacity=".5"/>
+    </g>
+    ${props.includes("laptop") ? `<rect x="158" y="410" width="184" height="96" rx="10" fill="#C9C4B8"/>
+    <rect x="238" y="446" width="24" height="24" rx="6" fill="#FFD966"/>
+    <rect x="142" y="497" width="216" height="11" rx="5.5" fill="#B5AFA2"/>` : ""}
+  </g>
+</svg>`;
+  }
+
   class CCEngineer extends HTMLElement {
     connectedCallback() {
       if (this._built) return;
@@ -193,7 +219,8 @@
       if (!this.hasAttribute("mood")) this.setAttribute("mood", "happy");
       this.style.setProperty("--eng", (+this.getAttribute("size") || 160) + "px");
       const props = (this.getAttribute("prop") || "").split(/\s+/);
-      this.innerHTML = this.getAttribute("look") === "chibi" ? chibiSVG(props) : engSVG(props);
+      const look = this.getAttribute("look");
+      this.innerHTML = look === "chibi" ? chibiSVG(props) : look === "dev" ? devSVG(props) : engSVG(props);
       this.setAttribute("role", "img");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "工程師");
     }

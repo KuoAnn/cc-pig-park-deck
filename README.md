@@ -44,6 +44,7 @@ assets/demo/automation-board.html  工作流看板動畫：直接開可獨立播
 - `mood`：`happy` `focus` `panic` `smug`；`data-moods` 依步數切換
 - `prop`（可多個，空白分隔）：`mug` 咖啡、`crook` 牧羊杖、`zapper` 電擊棒、`bag` 公事包
 - `look="chibi"`：Q 版上班族（大頭圓身、襯衫領帶識別證），畫布比例跟豬一樣，同 `size` 就跟豬同高
+- `look="dev"`：第二頁「專心開發中」那位工程師的扁平半身像（只有開心臉），`prop="laptop"` 加筆電；同 `size` 就跟豬同高、腳底對齊
 
 **時鐘**：section 加 `data-time="10:00" data-day="0.2"`，右上角自動出現時間與一天進度條。
 

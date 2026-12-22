@@ -7,4 +7,5 @@ const g=document.getElementById('g');
 for(const b of ['luna','sol','codex','copilot'])for(const s of ['idle','run','done','slack','zap','need'])g.insertAdjacentHTML('beforeend',`<cc-pig breed="${b}" state="${s}" size="130" tag="${b}/${s}"></cc-pig>`);
 for(const m of ['happy','focus','panic','smug'])g.insertAdjacentHTML('beforeend',`<cc-engineer mood="${m}" prop="${m=='happy'?'mug':m=='smug'?'zapper':m=='panic'?'':'crook bag'}" size="120"></cc-engineer>`);
 for(const m of ['happy','focus','panic','smug'])g.insertAdjacentHTML('beforeend',`<cc-engineer look="chibi" mood="${m}" prop="${m=='happy'?'mug':m=='smug'?'zapper':m=='panic'?'':'crook bag'}" size="130"></cc-engineer>`);
+for(const p of ['','laptop'])g.insertAdjacentHTML('beforeend',`<cc-engineer look="dev" prop="${p}" size="130"></cc-engineer>`);
 </script></body></html>
