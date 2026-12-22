@@ -140,6 +140,13 @@ body.dark .todo-shot b{color:#fff}
 .gate .gsign{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--yellow);font-size:34px;font-weight:700;padding:12px 30px;border-radius:12px;border:3px solid #8A6A45;transition:opacity .4s}
 .gate .gsign small{font-size:15px;color:#D6D3CC;font-weight:400}
 .gate.cur .gsign{opacity:0}
+/* 派工頁「一隻豬」：四隻豬疊在同一格輪流登場，每隻 2 秒（轉出縮小、下一隻彈進來） */
+.pigswap{display:grid;place-items:center}
+.pigswap>cc-pig{grid-area:1/1;animation:pigswap 8s infinite both}
+.pigswap>cc-pig:nth-child(2){animation-delay:-6s}
+.pigswap>cc-pig:nth-child(3){animation-delay:-4s}
+.pigswap>cc-pig:nth-child(4){animation-delay:-2s}
+@keyframes pigswap{0%{opacity:0;transform:scale(.4) rotate(-14deg)}4%{opacity:1;transform:scale(1.08) rotate(3deg)}7%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:scale(.4) rotate(14deg)}}
 cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-offset:4px;animation:pulse 1s infinite}
 .dusk{background:linear-gradient(180deg,#FFE3B0 0%,#FCEBD0 45%,#F7F5F0 80%)}
 .sun.setting{animation:sunset 6s ease-in-out forwards}
@@ -148,4 +155,5 @@ cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-o
 @media (prefers-reduced-motion:reduce){
   cc-pig *,cc-engineer *,.f.on.shake,.sun.setting,cc-pig.suspect.cur .pz-art{animation:none!important}
   .gate .door{transition:none}
+  .pigswap>cc-pig:not(:first-child){visibility:hidden}
 }
