@@ -1227,6 +1227,31 @@
     .mock-phone small { color: #57606a; display: block; font-size: 11px; }
     .mock-phone b { display: block; font-size: 15px; margin-top: 4px; }
 
+    /* 行內三條工作線 */
+    .lanes { display: flex; flex-direction: column; gap: 10px; }
+    .lane {
+      display: grid;
+      grid-template-columns: 120px 1fr 250px 180px;
+      gap: 16px;
+      align-items: center;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-left: 4px solid #ffd966;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      opacity: 0.18;
+      transition: opacity 0.35s ease;
+    }
+    .lane.on { opacity: 1; }
+    .lane h3 { font-size: 22px; color: #ffd966; line-height: 1.25; }
+    .lane h3 small { display: block; font-size: 14px; color: var(--text-primary); }
+    .lane ul { padding-left: 18px; }
+    .lane-skill { font-weight: 700; }
+    .lane-skill code { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: #cbb0ff; }
+    .lane-out { color: #9be9a8; font-weight: 700; }
+
     /* =========================================
        內嵌簡報模式（?embed）：只留看板與旁白，由外層頁面控制幕次
        ========================================= */
@@ -1559,18 +1584,18 @@
           <td><span class="tag inhouse">cube-mock-case</span></td>
         </tr>
         <tr>
-          <td>回歸測試失敗查因、產測報</td>
+          <td>PM 查客訴（資產總覽顯示 0 元）</td>
           <td><span class="tag green">Copilot</span></td>
-          <td>品管驗收</td>
+          <td>開發-工程師</td>
           <td><span class="tag green">Medium</span></td>
-          <td><span class="tag inhouse">graylog-test-report</span></td>
+          <td><span class="tag inhouse">cube-customer-compliant-skill</span></td>
         </tr>
         <tr>
-          <td>PRD 影響評估（權益方案頁）</td>
+          <td>盤點 → 開發（證券開戶進度）</td>
           <td><span class="tag purple">Codex</span></td>
           <td>PM 規劃 / 開發-架構師</td>
           <td><span class="tag amber">High</span></td>
-          <td><span class="tag inhouse">cube-prd-impact</span></td>
+          <td><span class="tag inhouse">mmb-knowledge → cube-dev-start</span></td>
         </tr>
         <tr class="extensible">
           <td>未來新增業務模組</td>
@@ -1583,7 +1608,44 @@
     </table>
   </section>
 
-  <!-- 第 4 幕：App 模擬需求 -->
+  <!-- 第 4 幕：行內三條工作線 -->
+  <section class="matrix-modal" id="laneModal">
+    <div class="matrix-header">
+      <div class="matrix-title">行內現況：每天進來的，大多是這三種</div>
+      <span class="matrix-sub">題目不同，豬仔帶的技能不同</span>
+    </div>
+    <div class="lanes">
+      <div class="lane">
+        <h3>PM<small>查客訴</small></h3>
+        <ul>
+          <li>客戶說帳戶有 100 萬，App 資產總覽顯示 0 元，可能原因？</li>
+          <li>帳單應繳 10,000 元，App 顯示 12,000 元，差在哪？</li>
+        </ul>
+        <div class="lane-skill">查問題<code>cube-customer-compliant-skill</code></div>
+        <div class="lane-out">可能原因＋還要補哪些資訊</div>
+      </div>
+      <div class="lane">
+        <h3>QA<small>模擬測資</small></h3>
+        <ul>
+          <li>產出總資產 100 萬元的模擬客戶，測資產總覽</li>
+          <li>產出證券開戶「審核中」的模擬客戶，測進度顯示</li>
+        </ul>
+        <div class="lane-skill">模擬測資<code>cube-mock-case</code></div>
+        <div class="lane-out">測資＋App 畫面確認</div>
+      </div>
+      <div class="lane">
+        <h3>RD<small>盤點 → 開發</small></h3>
+        <ul>
+          <li>證券開戶進度改讀新狀態欄位，盤點取值與畫面邏輯</li>
+          <li>「可用額度」改讀新欄位，評估影響範圍</li>
+        </ul>
+        <div class="lane-skill">查程式 → 開發<code>mmb-knowledge → cube-dev-start</code></div>
+        <div class="lane-out">影響範圍＋開發規劃</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第 5 幕：App 模擬需求 -->
   <section class="matrix-modal" id="mockModal">
     <div class="matrix-header">
       <div class="matrix-title">App 模擬需求：從一句 Slack 到 App 看得到</div>
@@ -1621,7 +1683,7 @@
     </div>
   </section>
 
-  <!-- 第 7 幕：價值總結橫幅 -->
+  <!-- 第 8 幕：價值總結橫幅 -->
   <div class="summary-banner" id="summaryBanner">
     <div class="summary-main">管理者只需專注兩端（待處理與待驗收）｜中間派工、開發與降級重試全由 AI 自動完成</div>
     <div class="summary-sub">從 Slack 自動收件、補充交接到智慧分派與驗收退件閉環，大幅降低溝通與管理成本</div>
@@ -1640,10 +1702,11 @@
         <button type="button" class="act-pill" data-act="0">1. Slack 轉卡</button>
         <button type="button" class="act-pill" data-act="1">2. 管理者補充</button>
         <button type="button" class="act-pill" data-act="2">3. 智慧分派表</button>
-        <button type="button" class="act-pill" data-act="3">4. App 模擬需求</button>
-        <button type="button" class="act-pill" data-act="4">5. 驗收退件</button>
-        <button type="button" class="act-pill" data-act="5">6. 自動降級重派</button>
-        <button type="button" class="act-pill" data-act="6">7. 總結結案</button>
+        <button type="button" class="act-pill" data-act="3">4. 行內三條線</button>
+        <button type="button" class="act-pill" data-act="4">5. App 模擬需求</button>
+        <button type="button" class="act-pill" data-act="5">6. 驗收退件</button>
+        <button type="button" class="act-pill" data-act="6">7. 自動降級重派</button>
+        <button type="button" class="act-pill" data-act="7">8. 總結結案</button>
       </div>
     </div>
     <div class="narration-bar">
@@ -1715,20 +1778,20 @@
         F: {
           id: 'T-81F0B94E2D',
           channel: '#中台',
-          shortMsg: '回歸測試有兩個案例失敗，可以幫忙查嗎？',
-          title: '[測試] 回歸測試 2 案例失敗，查原因並產測報',
-          skill: 'graylog-test-report',
+          shortMsg: '客戶說有 100 萬，App 資產總覽顯示 0 元，幫查原因',
+          title: '[客訴] 帳戶有 100 萬，資產總覽顯示 0 元',
+          skill: 'cube-customer-compliant-skill',
           agent: 'Copilot',
-          model: '品管驗收',
+          model: '開發-工程師',
           effort: 'Medium',
           inhouse: true
         },
         G: {
           id: 'T-C52E7703A9',
           channel: '#cube豬仔集中營',
-          shortMsg: '信用卡權益方案頁，要把權益分級區塊拿掉',
-          title: '[PRD] 信用卡權益方案頁移除權益分級區塊',
-          skill: 'cube-prd-impact',
+          shortMsg: '證券開戶進度要改讀新狀態欄位，請盤點並提開發規劃',
+          title: '[盤點] 證券開戶進度改讀新狀態欄位',
+          skill: 'mmb-knowledge',
           agent: 'Codex',
           model: 'PM 規劃 / 架構師',
           effort: 'High',
@@ -1738,11 +1801,12 @@
 
       var ALL_KEYS = ['A', 'E', 'B', 'F', 'C', 'G', 'D'];
       var DENSE_LIMIT = 3;
-      var ACT_DURATIONS = [10000, 7500, 9000, 9500, 7500, 6500, 6000];
+      var ACT_DURATIONS = [10000, 7500, 9000, 9000, 9500, 7500, 6500, 6000];
       var NARRATION = [
         'Slack 持續湧入 7 則需求，自動轉建卡片飛入「待處理」（黃線為行內實例）。',
         '管理者只需專注「待處理」：補充需求條件後按「派工執行」，送入「待派工」。',
         '依任務類型查分派表，自動配置 Agent + Model + 推理強度 + Skills。',
+        '行內三條線：PM 查客訴、QA 模擬測資、RD 盤點後開發，各配對應技能。',
         'App 模擬需求：AI 建測資、確認 App 畫面、寫好回覆草稿，管理者確認後才送出。',
         '多數任務驗收通過；「轉帳防詐冷靜期」被退回，附上修正意見移回「待派工」。',
         '退件僅屬 UI 微調，自動降級為 Copilot + Low，快速修正後送回「待驗收」。',
@@ -1796,6 +1860,8 @@
       var btnDispatch = document.getElementById('btnDispatch');
       var matrixModal = document.getElementById('matrixModal');
       var mockModal = document.getElementById('mockModal');
+      var laneModal = document.getElementById('laneModal');
+      var lanes = document.querySelectorAll('.lane');
       var mockSteps = document.querySelectorAll('.mock-step');
       var summaryBanner = document.getElementById('summaryBanner');
       var narrationTag = document.getElementById('narrationTag');
@@ -1866,6 +1932,8 @@
         if (drawerBackdrop) drawerBackdrop.classList.remove('open');
         if (btnDispatch) btnDispatch.classList.remove('pulse');
         if (matrixModal) matrixModal.classList.remove('show');
+        if (laneModal) laneModal.classList.remove('show');
+        lanes.forEach(function (el) { el.classList.remove('on'); });
         if (mockModal) mockModal.classList.remove('show');
         mockSteps.forEach(function (el) { el.classList.remove('on'); });
         if (summaryBanner) summaryBanner.classList.remove('show');
@@ -2046,7 +2114,7 @@
       }
 
       /* =========================================
-         七幕完整生命週期腳本
+         八幕完整生命週期腳本
          ========================================= */
       function renderAct(actIdx) {
         clearAllTimers();
@@ -2132,6 +2200,14 @@
           }
         } else if (actIdx === 3) {
           cols.doing.classList.add('focus-active');
+          ALL_KEYS.forEach(function (k) { appendDoing(k, 75); });
+          laneModal.classList.add('show');
+          lanes.forEach(function (el, idx) {
+            if (reduceMotion) el.classList.add('on');
+            else scheduleTimeout(function () { el.classList.add('on'); }, 400 + idx * 1100);
+          });
+        } else if (actIdx === 4) {
+          cols.doing.classList.add('focus-active');
           cols.review.classList.add('focus-active');
           appendAll('done', ['B', 'D'], { statusText: '已完成', statusClass: 'green' });
           ['F', 'G', 'C', 'A'].forEach(function (k) { appendDoing(k, 85); });
@@ -2159,7 +2235,7 @@
               });
             }, 7800);
           }
-        } else if (actIdx === 4) {
+        } else if (actIdx === 5) {
           cols.review.classList.add('focus-active');
           cols.dispatch.classList.add('focus-active');
 
@@ -2188,7 +2264,7 @@
             scheduleTimeout(function () { showRejected('review', '退回修正'); }, 1700);
             scheduleTimeout(function () { showRejected('dispatch', '退件重派'); }, 4300);
           }
-        } else if (actIdx === 5) {
+        } else if (actIdx === 6) {
           cols.dispatch.classList.add('focus-active');
           cols.doing.classList.add('focus-active');
           cols.review.classList.add('focus-active');
@@ -2225,7 +2301,7 @@
             scheduleTimeout(function () { setProgress('C', 100); }, 500);
             scheduleTimeout(showFixed, 3400);
           }
-        } else if (actIdx === 6) {
+        } else if (actIdx === 7) {
           cols.todo.classList.add('focus-active');
           cols.review.classList.add('focus-active');
           appendAll('done', ALL_KEYS, { statusText: '已完成', statusClass: 'green', cardClass: 'highlight-green' });
