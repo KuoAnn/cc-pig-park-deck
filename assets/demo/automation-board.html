@@ -2478,14 +2478,9 @@
           end: { hero: ['done', CARD.done], others: 'done', focus: ['done'] },
           play: function () {
             /* 十二件亂序開跑、每站停留時間也隨機；每輪抽幾件驗收不過，退回「待派工」重跑到通過為止
-               → 全部完成停一下 → 回到「待處理」再跑一輪；換步時 renderState 會清掉計時器，循環就停。
-               每輪開跑前先把所有隨機時間排好，算出整輪多久，右上角時鐘才能剛好在最後一件完成時走到 18:00 */
+               → 全部完成停一下 → 回到「待處理」再跑一輪；換步時 renderState 會清掉計時器，循環就停 */
             var fast = { ms: 380 };
-            var MOVE = fast.ms + 60; /* move() 一次換欄實際花的時間 */
-            var REJECT_WAIT = 750;
-            var DAY_START = 9 * 60, DAY_END = 18 * 60;
             var left = 0;
-            var clockTimer = null;
             function rand(min, max) { return min + Math.random() * (max - min); }
             function shuffled(list) {
               var a = list.slice();
@@ -2494,35 +2489,6 @@
                 var x = a[i]; a[i] = a[j]; a[j] = x;
               }
               return a;
-            }
-            /* 一件任務這一輪的時程：出發、派工後等多久，以及每一次執行（最後一次才通過） */
-            function makePlan(rejects) {
-              var plan = { start: rand(200, 4200), toDoing: rand(100, 900), tries: [] };
-              for (var i = 0; i <= rejects; i++) {
-                plan.tries.push({ run: rand(300, 2200), check: rand(250, 900), back: rand(400, 1000) });
-              }
-              return plan;
-            }
-            function planMs(plan) {
-              var ms = plan.start + MOVE + plan.toDoing;
-              plan.tries.forEach(function (x, i) {
-                ms += MOVE + x.run + MOVE + x.check;
-                ms += i < plan.tries.length - 1 ? REJECT_WAIT + MOVE + x.back : MOVE;
-              });
-              return ms;
-            }
-            /* 時鐘：送到外層投影片顯示（分鐘數，每 5 分鐘跳一格） */
-            function postClock(minutes) {
-              if (isEmbed) window.parent.postMessage({ type: 'board:clock', minutes: minutes }, '*');
-            }
-            function runClock(totalMs) {
-              var t0 = Date.now();
-              postClock(DAY_START);
-              clockTimer = scheduleInterval(function () {
-                var f = Math.min((Date.now() - t0) / totalMs, 1);
-                var m = DAY_START + Math.floor(f * (DAY_END - DAY_START) / 5) * 5;
-                postClock(Math.min(m, DAY_END - 5)); /* 18:00 留給最後一件真的完成那一刻 */
-              }, 50);
             }
             /* 驗收不過：卡片在「待驗收」抖一下、變紅、標上退回 */
             function reject(k) {
@@ -2537,31 +2503,24 @@
                 c.classList.add('highlight-red', 'rejected');
               });
             }
-            /* 從「待派工」跑到「待驗收」；沒到最後一次就退回再跑，n 是第幾次（從 0 起算） */
-            function runFrom(k, plan, n) {
+            /* 從「待派工」跑到「待驗收」；rejects > 0 就退回再跑，tries 是第幾次 */
+            function runFrom(k, rejects, tries) {
               var t = TASKS[k];
-              var x = plan.tries[n];
-              var retryFlag = n > 0 ? { flag: '第 ' + (n + 1) + ' 次', flagClass: 'retry' } : {};
+              var retryFlag = tries > 1 ? { flag: '第 ' + tries + ' 次', flagClass: 'retry' } : {};
               var agent = [{ text: t.agent, cls: t.agent === 'Copilot' ? 'green' : 'purple' }];
               seq([
-                move(k, 'doing', Object.assign({ statusText: n > 0 ? '重新執行' : '執行中', statusClass: 'purple', tags: agent, progress: 30 }, retryFlag), fast),
-                act(function () { setProgress(k, 100); }), wait(x.run),
-                move(k, 'review', Object.assign({ statusText: '待驗收', statusClass: 'amber' }, retryFlag), fast), wait(x.check),
+                move(k, 'doing', Object.assign({ statusText: tries > 1 ? '重新執行' : '執行中', statusClass: 'purple', tags: agent, progress: 30 }, retryFlag), fast),
+                act(function () { setProgress(k, 100); }), wait(rand(300, 2200)),
+                move(k, 'review', Object.assign({ statusText: '待驗收', statusClass: 'amber' }, retryFlag), fast), wait(rand(250, 900)),
                 function () {
-                  if (n < plan.tries.length - 1) {
-                    seq([reject(k), wait(REJECT_WAIT),
+                  if (rejects > 0) {
+                    seq([reject(k), wait(750),
                       move(k, 'dispatch', { statusText: '退回重派', statusClass: 'red', cardClass: 'highlight-red', flag: '↩ 退回' }, fast),
-                      wait(x.back),
-                      act(function () { runFrom(k, plan, n + 1); })]);
+                      wait(rand(400, 1000)),
+                      act(function () { runFrom(k, rejects - 1, tries + 1); })]);
                   } else {
                     seq([move(k, 'done', CARD.done, fast),
-                      act(function () {
-                        if (--left > 0) return;
-                        clearInterval(clockTimer);
-                        postClock(DAY_END);
-                        focusCols(['done']);
-                        scheduleTimeout(restart, 1800);
-                      })]);
+                      act(function () { if (--left === 0) { focusCols(['done']); scheduleTimeout(restart, 1800); } })]);
                   }
                 }
               ]);
@@ -2573,19 +2532,11 @@
               var rejects = {};
               bad.forEach(function (k) { rejects[k] = 1; });
               if (Math.random() < 0.5) rejects[bad[0]] = 2;
-              var plans = {};
-              var totalMs = 0;
-              OTHERS.forEach(function (k) {
-                plans[k] = makePlan(rejects[k] || 0);
-                totalMs = Math.max(totalMs, planMs(plans[k]));
-              });
               focusCols(['dispatch', 'doing', 'review', 'done']);
-              runClock(totalMs);
               OTHERS.forEach(function (k) {
-                var plan = plans[k];
-                seq([wait(plan.start),
-                  move(k, 'dispatch', { statusText: '已派工', statusClass: 'purple' }, fast), wait(plan.toDoing),
-                  act(function () { runFrom(k, plan, 0); })]);
+                seq([wait(rand(200, 4200)),
+                  move(k, 'dispatch', { statusText: '已派工', statusClass: 'purple' }, fast), wait(rand(100, 900)),
+                  act(function () { runFrom(k, rejects[k] || 0, 1); })]);
               });
             }
             function restart() {
@@ -2595,7 +2546,6 @@
               });
               appendAll('todo', OTHERS, { statusText: 'Slack 進件' });
               focusCols(['todo']);
-              postClock(DAY_START);
               scheduleTimeout(round, 900);
             }
             round();
