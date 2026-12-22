@@ -383,11 +383,12 @@ body.dark #counter{color:#77746D}
 .charcap .swapc{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;color:var(--ink)}
 .charcap .num{width:32px;height:32px;font-size:17px}
 .wtoast{z-index:3}
-.wtoast>div{position:relative;height:100%;background:#1F5C58;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.3);padding:10px 14px 8px 70px;transform:rotate(var(--r));color:#fff}
-.wtoast .tav{position:absolute;left:14px;top:14px;width:42px;height:42px;border-radius:50%;background:#E9F1F0 radial-gradient(circle at 50% 38%,#1F5C58 0 7px,transparent 8px) }
-.wtoast b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wtoast p{margin:2px 0 0;font-size:14px;line-height:1.35;color:#D5E5E3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.wtoast small{position:absolute;right:12px;top:10px;font-size:11.5px;color:#A9C6C3}
+/* 訊息通知：頻道名＋時間同一列、下面是「誰：訊息」；頭像與內容垂直置中 */
+.wtoast>div{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;column-gap:12px;row-gap:3px;background:#1F5C58;border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.28);padding:12px 18px 12px 80px;transform:rotate(var(--r));color:#fff}
+.wtoast .tav{position:absolute;left:18px;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;background:#E9F1F0 radial-gradient(circle at 50% 38%,#1F5C58 0 7px,transparent 8px) }
+.wtoast b{grid-area:1/1;font-size:17px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtoast p{grid-area:2/1/3/3;margin:0;font-size:15px;line-height:1.45;color:#D5E5E3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wtoast small{grid-area:1/2;align-self:center;font-size:13px;color:#A9C6C3;white-space:nowrap}
 .stamp{z-index:4;display:grid;place-items:center;background:var(--ink);color:var(--yellow);font-size:40px;font-weight:700;border-radius:14px;border:3px solid var(--yellow);box-shadow:0 16px 40px rgba(0,0,0,.4);transform:rotate(-3deg)}
 .stamp.on{transform:rotate(-3deg)}
 /* 水平：不用切 */
@@ -461,7 +462,7 @@ body.dark #counter{color:#77746D}
 .wtoast.r-pm>div{background:#7A4E14}
 .wtoast.r-qa>div{background:#1F5C58}
 .wtoast.r-rd>div{background:#2F4566}
-.wtoast .tav{background:#fff;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:700}
+.wtoast .tav{background:#fff;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:700}
 .wtoast.r-pm .tav{color:#7A4E14}
 .wtoast.r-qa .tav{color:#1F5C58}
 .wtoast.r-rd .tav{color:#2F4566}
