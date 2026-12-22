@@ -15,33 +15,39 @@
 </head>
 <body>
 <div id="viewport"><div id="stage">
-<section class="slide" data-steps="4" data-time="14:05" data-day="0.56" aria-label="豬仔品種圖鑑：不同模型與代理">
-  <div class="abs pills" style="left:76.8px;top:53.8px"><span class="pl y">派工</span><span class="pl">看題目挑豬</span></div>
+<section class="slide" data-steps="6" data-time="14:05" data-day="0.56" aria-label="豬仔品種圖鑑：看題目挑豬，狀態一眼看">
+  <div class="abs pills" style="left:76.8px;top:53.8px"><span class="pl y">派工</span><span class="pl">看題目挑豬</span><span class="pl">狀態一眼看</span></div>
   <h2 class="abs ttl" style="left:76.8px;top:102.4px;width:1126.4px">豬仔品種圖鑑：<em>看題目挑豬</em></h2>
-  <div class="abs breed f" data-s="1" data-fx="pop" style="left:76.8px;top:205px;width:262px;height:440px">
-    <cc-pig breed="luna" size="150" notag></cc-pig><h3>笨笨豬</h3><span class="mdl">GPT 6 Luna</span>
+  <div class="abs breed f" data-s="1" data-fx="pop" style="left:76.8px;top:205px;width:262px;height:385px">
+    <cc-pig class="suspect" data-cur="5" breed="luna" size="150" notag data-states='["idle","idle","idle","idle","idle","slack","zap"]'></cc-pig><h3>笨笨豬</h3><span class="mdl">GPT 6 Luna</span>
     <p>便宜、快、有點呆<br>偶爾流口水</p><span class="use">適合：查資料、整理訊息、簡單問答</span></div>
-  <div class="abs breed f" data-s="2" data-fx="pop" style="left:364.8px;top:205px;width:262px;height:440px">
-    <cc-pig breed="sol" size="150" notag></cc-pig><h3>學霸豬</h3><span class="mdl">GPT-6.1-Sol</span>
+  <div class="abs breed f" data-s="2" data-fx="pop" style="left:364.8px;top:205px;width:262px;height:385px">
+    <cc-pig breed="sol" size="150" notag data-states='["idle","idle","idle","idle","idle","run"]'></cc-pig><h3>學霸豬</h3><span class="mdl">GPT-6.1-Sol</span>
     <p>推理強、想得深<br>戴眼鏡的那隻</p><span class="use">適合：釐清邏輯、設計、難題</span></div>
-  <div class="abs breed f" data-s="3" data-fx="pop" style="left:652.8px;top:205px;width:262px;height:440px">
-    <cc-pig breed="codex" state="run" size="150" notag></cc-pig><h3>工頭豬</h3><span class="mdl">Codex</span>
+  <div class="abs breed f" data-s="3" data-fx="pop" style="left:652.8px;top:205px;width:262px;height:385px">
+    <cc-pig breed="codex" size="150" notag data-states='["run","run","run","run","run","done"]'></cc-pig><h3>工頭豬</h3><span class="mdl">Codex</span>
     <p>戴工地帽，動手派<br>直接改 code</p><span class="use">適合：開發、改 bug、模擬測資</span></div>
-  <div class="abs breed f" data-s="4" data-fx="pop" style="left:940.8px;top:205px;width:262px;height:440px">
-    <cc-pig breed="copilot" size="150" notag></cc-pig><h3>驗收豬</h3><span class="mdl">Copilot</span>
+  <div class="abs breed f" data-s="4" data-fx="pop" style="left:940.8px;top:205px;width:262px;height:385px">
+    <cc-pig breed="copilot" size="150" notag data-states='["idle","idle","idle","idle","idle","need"]'></cc-pig><h3>驗收豬</h3><span class="mdl">Copilot</span>
     <p>戴耳機巡視<br>第二雙眼睛</p><span class="use">適合：查客訴、Review、測報</span></div>
+  <div class="abs pzlegend f" data-s="5" data-fx="up" style="left:76.8px;top:612px;width:1126.4px;flex-direction:row;justify-content:space-between">
+    <div><b>Zzz 在混</b>卡住了，要處理</div><div><b>⌨ 處理中</b>讓牠跑</div><div><b>✓ 完成</b>可以驗收</div><div><b>! 需要我</b>等我確認</div>
+  </div>
+  <div class="abs zap-hit f" data-s="6" data-fx="pop" style="left:215px;top:215px">電！⚡</div>
 </section>
 </div></div>
 
 <!-- 備忘稿：純文字，換行照原樣顯示（按 N 開啟） -->
 <script type="text/plain" id="speaker-notes">
-【14:05 1:25–1:40】
+【14:05 1:25–1:45】
 園區裡的豬，品種不一樣。
 （→）笨笨豬，GPT 6 Luna：便宜、快、有點呆，查資料、整理訊息交給牠就好。
 （→）學霸豬，GPT-6.1-Sol：推理強，難題、設計、邏輯釐清找牠。
 （→）工頭豬，Codex：直接動手改 code。
 （→）驗收豬，Copilot：當第二雙眼睛，查客訴、做 Review 和驗證。
 看題目挑豬，便宜的豬做簡單的事，聰明的豬做難的事。
+（→ 狀態）派出去之後，狀態一眼看：在跑的讓牠跑、完成的去驗收、等我的我確認。然後——抓到了，笨笨豬在混！
+（→）在混的，就電牠！（實際上是：卡住的分頁切過去，補一句指令讓牠繼續。）
 </script>
 </body>
 </html>

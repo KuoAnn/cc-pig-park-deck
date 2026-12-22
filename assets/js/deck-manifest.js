@@ -33,15 +33,7 @@ window.DECK_PAGES = [
     "title": "15:00 任務交接站：工作流"
   },
   {
-    "file": "09-patrol.html",
-    "title": "16:00 巡園：誰在混？"
-  },
-  {
-    "file": "10-delivery.html",
-    "title": "17:00 豬仔交貨"
-  },
-  {
-    "file": "11-wrapup.html",
+    "file": "09-wrapup.html",
     "title": "18:00 收工"
   }
 ];
