@@ -17,8 +17,8 @@ window.DECK_PAGES = [
     "title": "11:30 爆炸"
   },
   {
-    "file": "05-herdr.html",
-    "title": "還好我有 herdr"
+    "file": "05-workflow.html",
+    "title": "還好我有看板自動化工作流"
   },
   {
     "file": "06-sort.html",
