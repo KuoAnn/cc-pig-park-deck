@@ -130,13 +130,6 @@ body.dark .todo-shot b{color:#fff}
 .gate .gsign{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--yellow);font-size:34px;font-weight:700;padding:12px 30px;border-radius:12px;border:3px solid #8A6A45;transition:opacity .4s}
 .gate .gsign small{font-size:15px;color:#D6D3CC;font-weight:400}
 .gate.cur .gsign{opacity:0}
-.fadeout{transition:opacity .4s,transform .4s}
-.fadeout:not(.cur){opacity:0;transform:scale(.9)}
-.pens{display:flex;gap:26px}
-.pens .fence{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:box-shadow .3s,opacity .3s}
-.pens .cnt{font-size:18px;font-weight:700;color:var(--brown)}
-.pens:has(.pen1.cur) .fence:not(.pen1){opacity:.35}
-.pen1.cur{box-shadow:inset 0 0 0 3px #8A6A45,0 0 0 3px #8A6A45,0 0 0 10px var(--yellow)}
 cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-offset:4px;animation:pulse 1s infinite}
 .dusk{background:linear-gradient(180deg,#FFE3B0 0%,#FCEBD0 45%,#F7F5F0 80%)}
 .sun.setting{animation:sunset 6s ease-in-out forwards}
@@ -144,5 +137,5 @@ cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-o
 
 @media (prefers-reduced-motion:reduce){
   cc-pig *,cc-engineer *,.f.on.shake,.sun.setting,cc-pig.suspect.cur .pz-art{animation:none!important}
-  .gate .door,.fadeout{transition:none}
+  .gate .door{transition:none}
 }

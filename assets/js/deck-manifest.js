@@ -21,31 +21,27 @@ window.DECK_PAGES = [
     "title": "還好我有看板自動化工作流"
   },
   {
-    "file": "06-sort.html",
-    "title": "13:30 分類：依專案分欄"
-  },
-  {
-    "file": "07-dispatch.html",
+    "file": "06-dispatch.html",
     "title": "14:00 派工：一問一豬一技"
   },
   {
-    "file": "08-breeds.html",
+    "file": "07-breeds.html",
     "title": "豬仔品種圖鑑"
   },
   {
-    "file": "09-board.html",
+    "file": "08-board.html",
     "title": "15:00 任務交接站：工作流"
   },
   {
-    "file": "10-patrol.html",
+    "file": "09-patrol.html",
     "title": "16:00 巡園：誰在混？"
   },
   {
-    "file": "11-delivery.html",
+    "file": "10-delivery.html",
     "title": "17:00 豬仔交貨"
   },
   {
-    "file": "12-wrapup.html",
+    "file": "11-wrapup.html",
     "title": "18:00 收工"
   }
 ];
