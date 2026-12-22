@@ -20,7 +20,6 @@
   <div class="abs pills" style="left:76.8px;top:40px"><span class="pl y">工作流</span><span class="pl d">任務交接站</span></div>
   <h2 id="actTitle" class="abs ttl" aria-live="polite" style="left:76.8px;top:80px;width:1126.4px;font-size:36px;line-height:50px">15:00　任務交接站</h2>
   <p id="actSub" class="abs" style="left:76.8px;top:129px;width:1126.4px;margin:0;font-size:20px;line-height:28px;color:var(--body)"></p>
-  <span id="music" class="abs pl y f" data-s="17" data-fx="pop" style="right:76.8px;top:40px">♪ 大黃蜂的飛行・M 靜音</span>
   <iframe id="board" class="abs shot" src="../assets/demo/automation-board.html?embed" title="任務交接站動畫：待處理、待派工、執行中、待驗收、已完成五欄看板" tabindex="-1" style="left:40px;top:166px;width:1200px;height:534px;border:0;pointer-events:none"></iframe>
 </section>
 </div></div>
@@ -43,8 +42,7 @@
   });
   document.addEventListener("keydown", (e) => {
     if ((e.key !== "m" && e.key !== "M") || !window.Bumblebee) return;
-    const muted = Bumblebee.toggleMute();
-    document.getElementById("music").textContent = muted ? "♪ 已靜音・M 開聲" : "♪ 大黃蜂的飛行・M 靜音";
+    Bumblebee.toggleMute();
   });
   window.addEventListener("message", (e) => {
     if (e.source !== board.contentWindow || e.data?.type !== "board:info") return;
