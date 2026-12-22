@@ -1204,30 +1204,7 @@
 
     .matrix-table tr.scan td { background: rgba(163, 113, 247, 0.22); }
     .matrix-table tr.pick td { background: rgba(255, 217, 102, 0.16); }
-    .lane.pick { border-color: #ffd966; box-shadow: 0 0 20px rgba(255, 217, 102, 0.4); }
 
-    /* 工程師一天要接的事 */
-    .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .lane {
-      display: grid;
-      grid-template-columns: 128px 1fr;
-      gap: 14px;
-      align-items: center;
-      background: var(--bg-base);
-      border: 1px solid var(--border);
-      border-left: 4px solid #ffd966;
-      border-radius: var(--radius-md);
-      padding: 9px 14px;
-      font-size: 15px;
-      line-height: 1.45;
-      opacity: 0.18;
-      transition: opacity 0.35s ease;
-    }
-    .lane.on { opacity: 1; }
-    .lane h3 { font-size: 20px; color: #ffd966; line-height: 1.25; }
-    .lane h3 small { display: block; font-size: 15px; color: var(--text-primary); white-space: nowrap; }
-    .lane-ask code { display: block; font-family: var(--font-mono); font-size: 13px; color: #cbb0ff; }
-    .lane-more { grid-column: 1 / -1; display: block; text-align: center; font-weight: 700; border-left-width: 1px; border-style: dashed; }
 
     /* =========================================
        內嵌簡報模式（?embed）：只留看板，幕次與說明由外層頁面控制
@@ -1597,47 +1574,6 @@
   </section>
 
   <!-- 工程師一天要接的事 -->
-  <section class="matrix-modal" id="laneModal">
-    <div class="matrix-header">
-      <div class="matrix-title">行內現況：工程師一天要接的事</div>
-      <span class="matrix-sub">題目不同，豬仔帶的技能不同</span>
-    </div>
-    <div class="lanes">
-      <div class="lane">
-        <h3>PM<small>查客訴</small></h3>
-        <div class="lane-ask">客戶說有 100 萬，App 卻顯示 0 元？<code>cube-customer-compliant-skill</code></div>
-      </div>
-      <div class="lane">
-        <h3>PM<small>看 PRD</small></h3>
-        <div class="lane-ask">權益方案 PRD 今天可以幫看一下嗎？<code>cube-prd-impact</code></div>
-      </div>
-      <div class="lane">
-        <h3>QA<small>模擬測資</small></h3>
-        <div class="lane-ask">理財講堂標題改成「歐印台積電」<code>cube-mock-case</code></div>
-      </div>
-      <div class="lane">
-        <h3>QA<small>產測報</small></h3>
-        <div class="lane-ask">回歸測試要一份測試報告<code>graylog-test-report</code></div>
-      </div>
-      <div class="lane">
-        <h3>RD<small>查業務邏輯</small></h3>
-        <div class="lane-ask">台股申購那支 API 現在回什麼？<code>mmb-knowledge</code></div>
-      </div>
-      <div class="lane">
-        <h3>RD<small>盤點 → 開發</small></h3>
-        <div class="lane-ask">「可用額度」改讀新欄位，影響多大？<code>mmb-knowledge → cube-dev-start</code></div>
-      </div>
-      <div class="lane">
-        <h3>RD<small>Code Review</small></h3>
-        <div class="lane-ask">轉帳流程的 PR 發了，幫看一下<code>驗收豬（Copilot）</code></div>
-      </div>
-      <div class="lane">
-        <h3>PM<small>上線確認・追進度</small></h3>
-        <div class="lane-ask">上線前要再確認，現在到哪了？<code>回覆草稿，我確認後送出</code></div>
-      </div>
-      <div class="lane lane-more">還有自己的 Sprint 開發、臨時會議、同一題的追問……種類可以一直加</div>
-    </div>
-  </section>
 
   <!-- 成功建立模擬測資 -->
   <section class="matrix-modal" id="mockModal">
@@ -1793,7 +1729,7 @@
           effort: 'High',
           inhouse: true
         },
-        /* 以下六件取自前面痛點頁的訊息與第 1 步「工程師一天要接的事」 */
+        /* 以下六件取自前面痛點頁的訊息與第 3 頁「工程師一天要接的事」 */
         H: {
           id: 'T-5F09C3E21B',
           channel: '#中台',
@@ -1915,8 +1851,6 @@
       var btnDispatch = document.getElementById('btnDispatch');
       var matrixModal = document.getElementById('matrixModal');
       var mockModal = document.getElementById('mockModal');
-      var laneModal = document.getElementById('laneModal');
-      var lanes = document.querySelectorAll('.lane');
       var appModal = document.getElementById('appModal');
       var slackModal = document.getElementById('slackModal');
       var heroRow = document.getElementById('heroRow');
@@ -1994,8 +1928,6 @@
         ghosts.forEach(function (g) { g.remove(); });
         if (drawer) drawer.classList.remove('open');
         if (matrixModal) matrixModal.classList.remove('show');
-        if (laneModal) laneModal.classList.remove('show');
-        lanes.forEach(function (el) { el.classList.remove('on', 'pick'); });
         if (mockModal) mockModal.classList.remove('show');
         appModal.classList.remove('show');
         slackModal.classList.remove('show', 'sent');
@@ -2340,21 +2272,9 @@
            ms   ：自動播放時停留多久
          ========================================= */
       var ACTS = [
-        { who: '現況', title: '工程師一天要接的事', desc: '題目很多種，走同一條工作流；這次示範「模擬測資」', ms: 7000,
-          end: { others: 'none', focus: [], ui: function () {
-            lanes.forEach(on);
-            lanes[2].classList.add('pick');
-            laneModal.classList.add('show');
-          } },
-          play: function () {
-            laneModal.classList.add('show');
-            lanes.forEach(function (el, idx) { scheduleTimeout(function () { on(el); }, 300 + idx * 350); });
-            scheduleTimeout(function () { lanes[2].classList.add('pick'); }, 3900);
-          } },
         { who: '需求', title: 'Slack 訊息自動變卡片', desc: 'PM 要一筆模擬測試資料，跟其他需求一起飛進「待處理」', ms: 10000,
           end: { hero: ['todo', CARD.todo], others: 'todo', focus: ['todo'] },
           play: function () {
-            laneModal.classList.remove('show');
             focusCols(['todo']);
             scheduleTimeout(function () { launchSlackToastAndFly(HERO, 0); }, 500);
             OTHERS.forEach(function (k, idx) {
