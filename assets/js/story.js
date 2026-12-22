@@ -6,7 +6,7 @@
  *   breed：luna 笨笨豬 GPT 6 Luna／sol 學霸豬 GPT-6.1-Sol／codex 工頭豬 Codex／copilot 驗收豬 Copilot
  *   data-states：依頁內步數切換 state（超出長度沿用最後一個）
  *
- * <cc-engineer mood="happy|focus|panic|smug" prop="mug crook zapper bag" size="160" data-moods='["focus","panic"]'>
+ * <cc-engineer mood="happy|focus|panic|smug" prop="mug crook zapper bag" size="160" look="chibi" data-moods='["focus","panic"]'>
  *
  * <section data-time="08:30" data-day="0.1">：自動在左下角畫時鐘與一天進度條（data-day 0~1）
  */
@@ -140,13 +140,58 @@
 </svg>`;
   }
 
+  // Q 版工程師（look="chibi"）：大頭圓身，跟豬用同一個畫布比例，同 size 就同高
+  function chibiSVG(props) {
+    const has = (p) => props.includes(p);
+    const leftUp = has("crook") || has("zapper"), rightUp = has("mug");
+    const ink = "#2B2E33", skin = "#F2C9A0", line = "#D8A47F";
+    const arm = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${ink}" stroke-width="12" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="6" fill="${skin}" stroke="${line}" stroke-width="1.8"/>`;
+    return `<svg viewBox="-6 -16 132 146" width="100%" height="100%" aria-hidden="true" overflow="visible">
+  ${has("crook") ? `<path d="M16 122 L16 40 q0 -15 -10 -15 q-9 0 -9 9" fill="none" stroke="#8A6A45" stroke-width="4.5" stroke-linecap="round"/>` : ""}
+  ${has("zapper") ? `<g class="eng-zapper"><rect x="12" y="52" width="8" height="70" rx="3" fill="#3A3E45"/><rect x="9" y="36" width="14" height="19" rx="4" fill="#FFD966" stroke="#B07D00" stroke-width="2"/>
+    <g class="eng-spark" stroke="#E0A63A" stroke-width="3" stroke-linecap="round"><path d="M16 30 v-10 M7 33 l-7 -6 M25 33 l7 -6"/></g></g>` : ""}
+  <g class="eng-body">
+    <rect x="46" y="100" width="12" height="18" rx="5" fill="#3A3D42"/><rect x="62" y="100" width="12" height="18" rx="5" fill="#3A3D42"/>
+    <ellipse cx="51" cy="119" rx="8" ry="4.5" fill="${ink}"/><ellipse cx="69" cy="119" rx="8" ry="4.5" fill="${ink}"/>
+    <path d="M36 106 C36 87 44 75 60 75 C76 75 84 87 84 106 Q84 111 79 111 H41 Q36 111 36 106 Z" fill="${ink}"/>
+    <path d="M53 76 L60 85 L67 76 Z" fill="#fff"/>
+    <path d="M54 78 L58 91 M66 78 L62 91" stroke="#FFD966" stroke-width="1.6"/><rect x="55" y="90" width="10" height="12" rx="2" fill="#FFD966" stroke="#B07D00" stroke-width="1.4"/>
+    ${leftUp ? arm(40, 88, 18, 94) : arm(39, 86, 31, 104)}
+    ${rightUp ? arm(80, 88, 95, 92) : has("bag") ? arm(81, 86, 92, 102) : arm(81, 86, 89, 104)}
+    ${has("mug") ? `<rect x="96" y="80" width="15" height="18" rx="3" fill="#FFD966" stroke="#B07D00" stroke-width="2"/>
+      <path d="M111 84 q6 0 6 5 q0 5 -6 5" fill="none" stroke="#B07D00" stroke-width="2"/>
+      <path class="eng-steam" d="M100 75 q3 -5 0 -9 M106 75 q3 -5 0 -9" fill="none" stroke="#B9B4A8" stroke-width="2" stroke-linecap="round"/>` : ""}
+    ${has("bag") ? `<rect x="80" y="104" width="30" height="20" rx="4" fill="#8A6A45" stroke="#5E4630" stroke-width="2"/><path d="M88 104 v-4 h14 v4" fill="none" stroke="#5E4630" stroke-width="2.2"/>` : ""}
+    <g class="eng-head">
+      <circle cx="31" cy="51" r="6.5" fill="${skin}" stroke="${line}" stroke-width="2"/><circle cx="89" cy="51" r="6.5" fill="${skin}" stroke="${line}" stroke-width="2"/>
+      <circle cx="60" cy="47" r="29" fill="${skin}" stroke="${line}" stroke-width="2.5"/>
+      <path d="M31 49 C29 23 44 14 60 14 C77 14 92 24 89 49 C85 37 77 30 66 29 C62 36 52 40 40 39 C36 42 33 45 31 49 Z" fill="${ink}"/>
+      <path d="M60 15 C58 6 66 2 71 7" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>
+      <g class="m-happy"><path d="M43 52 q5 -6 10 0 M67 52 q5 -6 10 0" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M53 60 q7 9 14 0 z" fill="#B5655A"/></g>
+      <g class="m-focus"><ellipse cx="48" cy="52" rx="3.2" ry="4" fill="${ink}"/><ellipse cx="72" cy="52" rx="3.2" ry="4" fill="${ink}"/>
+        <circle cx="49" cy="50.5" r="1.1" fill="#fff"/><circle cx="73" cy="50.5" r="1.1" fill="#fff"/>
+        <path d="M42 43 l9 2 M78 43 l-9 2" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/><path d="M55 63 h10" stroke="#B5655A" stroke-width="2.6" stroke-linecap="round"/></g>
+      <g class="m-panic"><circle cx="48" cy="52" r="5.5" fill="#fff" stroke="${ink}" stroke-width="1.8"/><circle cx="48" cy="52" r="2" fill="${ink}"/>
+        <circle cx="72" cy="52" r="5.5" fill="#fff" stroke="${ink}" stroke-width="1.8"/><circle cx="72" cy="52" r="2" fill="${ink}"/>
+        <ellipse cx="60" cy="65" rx="4" ry="5" fill="#8C3B3B"/>
+        <path class="eng-sweat" d="M86 26 q-5 8 0 11 q5 -3 0 -11z" fill="#A8D8FF" stroke="#6FA8D6" stroke-width="1.2"/></g>
+      <g class="m-smug"><path d="M43 52 h10 M67 52 h10" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M54 61 q8 5 13 -2" fill="none" stroke="#B5655A" stroke-width="2.6" stroke-linecap="round"/></g>
+      <ellipse cx="41" cy="59" rx="6" ry="3.5" fill="#F29A8C" opacity=".6"/><ellipse cx="79" cy="59" rx="6" ry="3.5" fill="#F29A8C" opacity=".6"/>
+    </g>
+  </g>
+</svg>`;
+  }
+
   class CCEngineer extends HTMLElement {
     connectedCallback() {
       if (this._built) return;
       this._built = true;
       if (!this.hasAttribute("mood")) this.setAttribute("mood", "happy");
       this.style.setProperty("--eng", (+this.getAttribute("size") || 160) + "px");
-      this.innerHTML = engSVG((this.getAttribute("prop") || "").split(/\s+/));
+      const props = (this.getAttribute("prop") || "").split(/\s+/);
+      this.innerHTML = this.getAttribute("look") === "chibi" ? chibiSVG(props) : engSVG(props);
       this.setAttribute("role", "img");
       if (!this.hasAttribute("aria-label")) this.setAttribute("aria-label", "工程師");
     }
