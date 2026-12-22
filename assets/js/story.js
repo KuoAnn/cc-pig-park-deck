@@ -140,12 +140,12 @@
 </svg>`;
   }
 
-  // Q 版工程師（look="chibi"）：大頭圓身，跟豬用同一個畫布比例，同 size 就同高
+  // Q 版上班族（look="chibi"）：大頭圓身、襯衫領帶識別證，跟豬用同一個畫布比例，同 size 就同高
   function chibiSVG(props) {
     const has = (p) => props.includes(p);
     const leftUp = has("crook") || has("zapper"), rightUp = has("mug");
-    const ink = "#2B2E33", skin = "#F2C9A0", line = "#D8A47F";
-    const arm = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${ink}" stroke-width="12" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="6" fill="${skin}" stroke="${line}" stroke-width="1.8"/>`;
+    const ink = "#2B2E33", skin = "#F2C9A0", line = "#D8A47F", shirt = "#DCE9FA", seam = "#8FA9CC";
+    const arm = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${seam}" stroke-width="13.5" stroke-linecap="round"/><path d="M${x1} ${y1} L${x2} ${y2}" stroke="${shirt}" stroke-width="10" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="6" fill="${skin}" stroke="${line}" stroke-width="1.8"/>`;
     return `<svg viewBox="-6 -16 132 146" width="100%" height="100%" aria-hidden="true" overflow="visible">
   ${has("crook") ? `<path d="M16 122 L16 40 q0 -15 -10 -15 q-9 0 -9 9" fill="none" stroke="#8A6A45" stroke-width="4.5" stroke-linecap="round"/>` : ""}
   ${has("zapper") ? `<g class="eng-zapper"><rect x="12" y="52" width="8" height="70" rx="3" fill="#3A3E45"/><rect x="9" y="36" width="14" height="19" rx="4" fill="#FFD966" stroke="#B07D00" stroke-width="2"/>
@@ -153,9 +153,11 @@
   <g class="eng-body">
     <rect x="46" y="100" width="12" height="18" rx="5" fill="#3A3D42"/><rect x="62" y="100" width="12" height="18" rx="5" fill="#3A3D42"/>
     <ellipse cx="51" cy="119" rx="8" ry="4.5" fill="${ink}"/><ellipse cx="69" cy="119" rx="8" ry="4.5" fill="${ink}"/>
-    <path d="M36 106 C36 87 44 75 60 75 C76 75 84 87 84 106 Q84 111 79 111 H41 Q36 111 36 106 Z" fill="${ink}"/>
-    <path d="M53 76 L60 85 L67 76 Z" fill="#fff"/>
-    <path d="M54 78 L58 91 M66 78 L62 91" stroke="#FFD966" stroke-width="1.6"/><rect x="55" y="90" width="10" height="12" rx="2" fill="#FFD966" stroke="#B07D00" stroke-width="1.4"/>
+    <path d="M36 106 C36 87 44 75 60 75 C76 75 84 87 84 106 Q84 111 79 111 H41 Q36 111 36 106 Z" fill="${shirt}" stroke="${seam}" stroke-width="2"/>
+    <path d="M37.5 104 H82.5 V106 Q82.5 110 78.5 110 H41.5 Q37.5 110 37.5 106 Z" fill="#3A3D42"/>
+    <path d="M50 76.5 L60 84 L70 76.5 L65 75 L60 79 L55 75 Z" fill="#fff" stroke="${seam}" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M58 83 h4 l1 3 l2.5 12 l-4.5 5 l-4.5 -5 l2.5 -12 z" fill="#2F4566"/>
+    <rect x="68" y="90" width="9" height="11" rx="2" fill="#FFD966" stroke="#B07D00" stroke-width="1.3"/><rect x="70" y="93" width="5" height="1.6" rx=".8" fill="#B07D00"/>
     ${leftUp ? arm(40, 88, 18, 94) : arm(39, 86, 31, 104)}
     ${rightUp ? arm(80, 88, 95, 92) : has("bag") ? arm(81, 86, 92, 102) : arm(81, 86, 89, 104)}
     ${has("mug") ? `<rect x="96" y="80" width="15" height="18" rx="3" fill="#FFD966" stroke="#B07D00" stroke-width="2"/>
