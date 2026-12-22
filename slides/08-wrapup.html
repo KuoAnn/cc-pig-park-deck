@@ -15,35 +15,51 @@
 </head>
 <body>
 <div id="viewport"><div id="stage">
-<section class="slide" data-steps="2" aria-label="18:00 收工：一天又平安的過去了">
-  <div class="abs dusk" style="inset:0"></div>
-  <div class="abs sun setting" style="left:860px;top:120px;width:260px;height:260px"></div>
-  <div class="abs pills" style="left:76.8px;top:53.8px"><span class="pl y">收工</span><span class="pl w">準時下班</span></div>
-  <p class="abs big f" data-s="0" data-fx="up" style="left:76.8px;top:130px;width:760px">一天又平安的過去了</p>
-  <p class="abs lead f" data-s="1" data-fx="up" style="left:76.8px;top:225px;width:760px;font-size:32px"><b>感謝 CC豬仔的努力</b> 🐷</p>
-  <div class="abs fence" style="left:560px;top:350px;width:640px;height:270px"><span class="sign">CC豬仔園區・今日 7 隻全數完工</span>
-    <div class="pigrow" style="margin-top:56px">
-      <cc-pig breed="luna" state="done" size="112" notag></cc-pig><cc-pig breed="sol" state="done" size="112" notag></cc-pig>
-      <cc-pig breed="codex" state="done" size="112" notag></cc-pig><cc-pig breed="copilot" state="done" size="112" notag></cc-pig>
-    </div>
-  </div>
-  <cc-engineer class="abs" prop="bag" mood="happy" size="150" style="left:380px;top:380px" aria-label="工程師提著公事包下班"></cc-engineer>
-  <div class="abs card f" data-s="2" data-fx="up" style="left:76.8px;top:330px;width:280px;padding:20px 22px">
-    <div style="font-size:15px;color:var(--brown);font-weight:700">今天學到的園規</div>
-    <div style="font-size:20px;line-height:1.7;color:var(--ink);margin-top:6px">① 事情進來先變卡片<br>② 一問一豬一技<br>③ 我顧頭尾，豬跑中間<br>④ 狀態一眼看<br>⑤ 在混的，電它</div>
-  </div>
-  <div class="abs say d f" data-s="2" data-fx="pop" data-d="3" style="left:76.8px;top:600px">看板自動化｜我顧頭尾，豬仔跑中間　Q&amp;A</div>
-  <button type="button" data-home class="abs homebtn f" data-s="2" data-fx="up" data-d="4" style="left:1062px;top:640px">↺ 回到首頁</button>
+<section class="slide" data-steps="1" aria-label="18:00 收工：一天又平安的過去了，感謝 CC豬仔的努力">
+  <!-- 片尾卡：一圈圈黃色星星往外擴散，三隻豬（笨笨豬、工頭豬、驗收豬）飛進來，再打上那句話 -->
+  <svg class="abs starburst" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="inset:0;width:1280px;height:720px">
+    <rect width="1280" height="720" class="b"/>
+    <g class="zoom">
+      <path class="a" d="M640.0,-2270.0 L1495.8,-847.9 L3112.7,-473.4 L2024.7,779.9 L2168.2,2433.4 L640.0,1786.0 L-888.2,2433.4 L-744.7,779.9 L-1832.7,-473.4 L-215.8,-847.9Z" stroke-width="260.0"/>
+      <path class="b" d="M640.0,-1620.0 L1281.9,-553.4 L2494.6,-272.6 L1678.6,667.4 L1786.2,1907.6 L640.0,1422.0 L-506.2,1907.6 L-398.6,667.4 L-1214.6,-272.6 L-1.9,-553.4Z" stroke-width="195.0"/>
+      <path class="a" d="M640.0,-1132.5 L1121.4,-332.6 L2030.9,-121.9 L1418.9,583.1 L1499.6,1513.2 L640.0,1149.0 L-219.6,1513.2 L-138.9,583.1 L-750.9,-121.9 L158.6,-332.6Z" stroke-width="146.2"/>
+      <path class="b" d="M640.0,-766.9 L1001.0,-166.9 L1683.2,-9.0 L1224.2,519.8 L1284.7,1217.4 L640.0,944.3 L-4.7,1217.4 L55.8,519.8 L-403.2,-9.0 L279.0,-166.9Z" stroke-width="109.7"/>
+      <path class="a" d="M640.0,-492.7 L910.8,-42.7 L1422.4,75.8 L1078.1,472.4 L1123.5,995.5 L640.0,790.7 L156.5,995.5 L201.9,472.4 L-142.4,75.8 L369.2,-42.7Z" stroke-width="82.3"/>
+      <path class="b" d="M640.0,-287.0 L843.1,50.5 L1226.8,139.3 L968.6,436.8 L1002.7,829.2 L640.0,675.5 L277.3,829.2 L311.4,436.8 L53.2,139.3 L436.9,50.5Z" stroke-width="61.7"/>
+      <path class="a" d="M640.0,-132.7 L792.3,120.4 L1080.1,187.0 L886.5,410.1 L912.0,704.4 L640.0,589.1 L368.0,704.4 L393.5,410.1 L199.9,187.0 L487.7,120.4Z" stroke-width="46.3"/>
+      <path class="b" d="M640.0,-17.1 L754.2,172.8 L970.1,222.8 L824.8,390.1 L844.0,610.8 L640.0,524.4 L436.0,610.8 L455.2,390.1 L309.9,222.8 L525.8,172.8Z" stroke-width="34.7"/>
+      <path class="a" d="M640.0,69.7 L725.7,212.1 L887.6,249.6 L778.6,375.0 L793.0,540.6 L640.0,475.8 L487.0,540.6 L501.4,375.0 L392.4,249.6 L554.3,212.1Z" stroke-width="26.0"/>
+      <path class="b" d="M640.0,134.8 L704.3,241.6 L825.7,269.7 L744.0,363.8 L754.7,487.9 L640.0,439.3 L525.3,487.9 L536.0,363.8 L454.3,269.7 L575.7,241.6Z" stroke-width="19.5"/>
+      <path class="a" d="M640.0,183.6 L688.2,263.7 L779.2,284.8 L718.0,355.3 L726.1,448.5 L640.0,412.0 L553.9,448.5 L562.0,355.3 L500.8,284.8 L591.8,263.7Z" stroke-width="14.6"/>
+      <path class="b" d="M640.0,220.2 L676.1,280.3 L744.4,296.1 L698.5,349.0 L704.5,418.8 L640.0,391.5 L575.5,418.8 L581.5,349.0 L535.6,296.1 L603.9,280.3Z" stroke-width="11.0"/>
+      <path class="a" d="M640.0,247.6 L667.1,292.7 L718.3,304.5 L683.9,344.3 L688.4,396.6 L640.0,376.1 L591.6,396.6 L596.1,344.3 L561.7,304.5 L612.9,292.7Z" stroke-width="8.2"/>
+      <path class="b" d="M640.0,268.2 L660.3,302.0 L698.7,310.9 L672.9,340.7 L676.3,380.0 L640.0,364.6 L603.7,380.0 L607.1,340.7 L581.3,310.9 L619.7,302.0Z" stroke-width="6.2"/>
+      <path class="a" d="M640.0,283.7 L655.2,309.0 L684.1,315.7 L664.7,338.0 L667.2,367.5 L640.0,355.9 L612.8,367.5 L615.3,338.0 L595.9,315.7 L624.8,309.0Z" stroke-width="4.6"/>
+      <path class="b" d="M640.0,295.3 L651.4,314.3 L673.0,319.3 L658.5,336.0 L660.4,358.1 L640.0,349.5 L619.6,358.1 L621.5,336.0 L607.0,319.3 L628.6,314.3Z" stroke-width="3.5"/>
+      <path class="a" d="M640.0,303.9 L648.6,318.2 L664.8,321.9 L653.9,334.5 L655.3,351.1 L640.0,344.6 L624.7,351.1 L626.1,334.5 L615.2,321.9 L631.4,318.2Z" stroke-width="2.6"/>
+      <path class="b" d="M640.0,310.5 L646.4,321.1 L658.6,324.0 L650.4,333.4 L651.5,345.8 L640.0,340.9 L628.5,345.8 L629.6,333.4 L621.4,324.0 L633.6,321.1Z" stroke-width="2.0"/>
+      <path class="a" d="M640.0,315.3 L644.8,323.4 L653.9,325.5 L647.8,332.5 L648.6,341.9 L640.0,338.2 L631.4,341.9 L632.2,332.5 L626.1,325.5 L635.2,323.4Z" stroke-width="1.5"/>
+      <path class="b" d="M640.0,319.0 L643.6,325.0 L650.5,326.6 L645.9,331.9 L646.5,338.9 L640.0,336.2 L633.5,338.9 L634.1,331.9 L629.5,326.6 L636.4,325.0Z" stroke-width="1.1"/>
+      <path class="a" d="M640.0,321.8 L642.7,326.3 L647.8,327.5 L644.4,331.4 L644.8,336.7 L640.0,334.6 L635.2,336.7 L635.6,331.4 L632.2,327.5 L637.3,326.3Z" stroke-width="0.8"/>
+      <path class="b" d="M640.0,323.8 L642.0,327.2 L645.9,328.1 L643.3,331.1 L643.6,335.0 L640.0,333.5 L636.4,335.0 L636.7,331.1 L634.1,328.1 L638.0,327.2Z" stroke-width="0.6"/>
+      <path class="a" d="M640.0,325.4 L641.5,327.9 L644.4,328.6 L642.5,330.8 L642.7,333.8 L640.0,332.6 L637.3,333.8 L637.5,330.8 L635.6,328.6 L638.5,327.9Z" stroke-width="0.5"/>
+      <path class="b" d="M640.0,326.5 L641.1,328.4 L643.3,328.9 L641.9,330.6 L642.0,332.8 L640.0,331.9 L638.0,332.8 L638.1,330.6 L636.7,328.9 L638.9,328.4Z" stroke-width="0.3"/>
+    </g>
+  </svg>
+  <div class="abs starglow" style="inset:0" aria-hidden="true"></div>
+  <div class="abs f" data-s="0" data-fx="pop" data-d="2" style="left:150px;top:200px"><div class="fly" style="--tilt:-11deg;animation-delay:-0.0s"><cc-pig breed="luna" state="done" size="310" notag aria-hidden="true"></cc-pig></div></div>
+  <div class="abs f" data-s="0" data-fx="pop" data-d="3" style="left:820px;top:200px"><div class="fly" style="--tilt:11deg;animation-delay:-0.7s"><cc-pig breed="copilot" state="done" size="310" notag aria-hidden="true"></cc-pig></div></div>
+  <div class="abs f" data-s="0" data-fx="pop" data-d="1" style="left:460px;top:62px"><div class="fly" style="--tilt:0deg;animation-delay:-1.4s"><cc-pig breed="codex" state="done" size="360" notag aria-hidden="true"></cc-pig></div></div>
+  <p class="abs outro f" data-s="1" data-fx="up" style="left:0;top:512px;width:1280px">「一天又平安的過去了，<br>感謝 CC豬仔的努力！」</p>
 </section>
 </div></div>
 
 <!-- 備忘稿：純文字，換行照原樣顯示（按 N 開啟） -->
 <script type="text/plain" id="speaker-notes">
 【18:00 最後 15 秒】
-六點，一天又平安的過去了。
-（→）感謝 CC豬仔們的努力——今天七隻全數完工，我也準時下班。
-（→）最後幫大家整理今天的園規：事情進來先變卡片、一問一豬一技、我顧頭尾豬跑中間、狀態一眼看、在混的就電它。
-一套看板自動化工作流，管好所有 AI 豬仔。謝謝大家！
+六點了，豬仔們飛回來報到。
+（→）一天又平安的過去了，感謝 CC豬仔的努力！我也準時下班。
+謝謝大家，歡迎提問。
 </script>
 </body>
 </html>

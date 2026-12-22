@@ -156,6 +156,17 @@ cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-o
 .sun.setting{animation:sunset 6s ease-in-out forwards}
 @keyframes sunset{from{transform:translateY(-40px)}to{transform:translateY(120px)}}
 
+/* 片尾卡（08-wrapup）：黃色星星一圈圈往外擴散；色帶兩色交替，縮放 1/0.75² 剛好接回同色，所以能無縫循環 */
+.starburst .a{fill:#FFD54F;stroke:#FFD54F;stroke-linejoin:round}
+.starburst .b{fill:#F6A800;stroke:#F6A800;stroke-linejoin:round}
+.starburst .zoom{transform-origin:640px 330px;animation:star-zoom 7s linear infinite}
+@keyframes star-zoom{from{transform:none}to{transform:scale(1.7778)}}
+.starglow{background:radial-gradient(ellipse 62% 70% at 50% 46%,rgba(255,252,225,.85) 0%,rgba(255,240,170,.35) 32%,rgba(255,214,90,0) 55%,rgba(214,120,0,.35) 100%);pointer-events:none}
+.fly{transform:rotate(var(--tilt,0deg));animation:pig-fly 2.4s ease-in-out infinite}
+@keyframes pig-fly{0%,100%{transform:rotate(var(--tilt,0deg)) translateY(0)}50%{transform:rotate(var(--tilt,0deg)) translateY(-14px)}}
+.outro{margin:0;text-align:center;font-size:58px;line-height:1.32;font-weight:700;color:#fff;letter-spacing:2px;z-index:3;
+  text-shadow:6.0px 0.0px 0 #5A3600,5.5px 2.3px 0 #5A3600,4.2px 4.2px 0 #5A3600,2.3px 5.5px 0 #5A3600,0.0px 6.0px 0 #5A3600,-2.3px 5.5px 0 #5A3600,-4.2px 4.2px 0 #5A3600,-5.5px 2.3px 0 #5A3600,-6.0px 0.0px 0 #5A3600,-5.5px -2.3px 0 #5A3600,-4.2px -4.2px 0 #5A3600,-2.3px -5.5px 0 #5A3600,-0.0px -6.0px 0 #5A3600,2.3px -5.5px 0 #5A3600,4.2px -4.2px 0 #5A3600,5.5px -2.3px 0 #5A3600,0 8px 0 #5A3600,0 14px 24px rgba(90,54,0,.35)}
+
 @media (prefers-reduced-motion:reduce){
   cc-pig *,cc-engineer *,.f.on.shake,.sun.setting,cc-pig.suspect.cur .pz-art{animation:none!important}
   .gate .door{transition:none}
