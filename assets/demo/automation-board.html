@@ -1159,6 +1159,114 @@
       flex-shrink: 0;
     }
 
+    /* 行內實例：左側黃線標示，與原有模擬任務區隔 */
+    .task-card.inhouse { border-left: 3px solid #ffd966; }
+    .tag.inhouse { color: #ffd966; border-color: rgba(255, 217, 102, 0.5); background: rgba(255, 217, 102, 0.12); }
+
+    /* 一欄超過 3 張卡時改精簡顯示，避免捲動 */
+    .col-body.dense { gap: 5px; }
+    .col-body.dense .task-card { padding: 6px 9px; gap: 4px; }
+    .col-body.dense .card-top,
+    .col-body.dense .card-meta,
+    .col-body.dense .card-note,
+    .col-body.dense .progress-label { display: none; }
+    .col-body.dense .card-title {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      line-height: 1.35;
+    }
+
+    /* =========================================
+       App 模擬需求流程
+       ========================================= */
+    .mock-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .mock-step {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 232px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+      opacity: 0.18;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .mock-step.on { opacity: 1; transform: none; border-color: #ffd966; }
+    .mock-step h3 { font-size: 14px; color: #ffd966; }
+    .mock-step .who { font-size: 12px; color: var(--text-secondary); }
+    .mock-step .quote { border-left: 3px solid var(--slack); padding-left: 8px; }
+    .mock-step code { font-family: var(--font-mono); font-size: 12px; color: #9be9a8; word-break: break-all; }
+    .mock-step .foot { margin-top: auto; align-self: flex-start; }
+
+    .mock-switch { display: flex; align-items: center; gap: 8px; }
+    .mock-switch i {
+      width: 34px; height: 18px; border-radius: 999px; background: var(--green);
+      position: relative; flex-shrink: 0;
+    }
+    .mock-switch i::after {
+      content: ''; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px;
+      border-radius: 50%; background: #fff;
+    }
+
+    .mock-phone {
+      background: #f6f8fa; color: #1f2328; border-radius: 12px; padding: 10px;
+      border: 3px solid #444c56;
+    }
+    .mock-phone small { color: #57606a; display: block; font-size: 11px; }
+    .mock-phone b { display: block; font-size: 15px; margin-top: 4px; }
+
+    /* =========================================
+       內嵌簡報模式（?embed）：只留看板與旁白，由外層頁面控制幕次
+       ========================================= */
+    .embed .sidebar, .embed .topbar, .embed .control-top { display: none; }
+    .embed .app-shell, .embed .drawer { height: calc(100vh - 42px); }
+    .embed .control-bar { height: 42px; padding: 0 16px; }
+    .embed .narration-bar { font-size: 15px; }
+    .embed .narration-tag { font-size: 13px; }
+    .embed .board-wrapper { padding: 10px; }
+    .embed .board-grid { gap: 9px; }
+    .embed .zone-badge { font-size: 11px; margin-top: 7px; }
+    .embed .col-header { padding: 5px 11px 7px; }
+    .embed .col-title { font-size: 16px; }
+    .embed .col-sub { font-size: 11.5px; }
+    .embed .col-count { font-size: 13px; }
+    .embed .col-body { padding: 8px; overflow: hidden; }
+    .embed .card-title { font-size: 13px; overflow-wrap: anywhere; }
+    .embed .col-body.dense .task-card:has(.progress-wrap) { padding: 4px 9px; gap: 2px; }
+    .embed .col-body.dense .progress-track { height: 4px; }
+    .embed .drawer-close { white-space: nowrap; }
+    .embed .card-status, .embed .card-id, .embed .tag { font-size: 11px; }
+    .embed .card-note { font-size: 12px; }
+    .embed .slack-stack { bottom: 54px; }
+    .embed .slack-head, .embed .slack-status-pill { font-size: 12px; }
+    .embed .slack-body { font-size: 14px; }
+    .embed .drawer-body { padding: 10px 18px; gap: 9px; }
+    .embed .drawer-box { font-size: 13px; padding: 7px 11px; }
+    .embed .drawer-textarea { font-size: 14px; min-height: 80px; }
+    .embed .matrix-modal { width: 1000px; top: calc(50% - 21px); padding: 14px 18px; }
+    .embed .matrix-title { font-size: 17px; }
+    .embed .matrix-table { font-size: 13px; }
+    .embed .matrix-table th, .embed .matrix-table td { padding: 6px 10px; }
+    .embed .summary-banner { top: 40%; left: 40%; }
+    .embed .summary-main { font-size: 17px; white-space: nowrap; }
+    .embed .summary-sub { font-size: 14px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
     @media (max-width: 960px) {
       .sidebar {
         display: none;
@@ -1443,6 +1551,27 @@
           <td><span class="tag green">Low / Medium</span></td>
           <td><span class="tag blue">bank-ui-kit</span></td>
         </tr>
+        <tr>
+          <td>App 模擬需求（理財講堂測資）</td>
+          <td><span class="tag purple">Codex</span></td>
+          <td>開發-工程師</td>
+          <td><span class="tag green">Medium</span></td>
+          <td><span class="tag inhouse">cube-mock-case</span></td>
+        </tr>
+        <tr>
+          <td>回歸測試失敗查因、產測報</td>
+          <td><span class="tag green">Copilot</span></td>
+          <td>品管驗收</td>
+          <td><span class="tag green">Medium</span></td>
+          <td><span class="tag inhouse">graylog-test-report</span></td>
+        </tr>
+        <tr>
+          <td>PRD 影響評估（權益方案頁）</td>
+          <td><span class="tag purple">Codex</span></td>
+          <td>PM 規劃 / 開發-架構師</td>
+          <td><span class="tag amber">High</span></td>
+          <td><span class="tag inhouse">cube-prd-impact</span></td>
+        </tr>
         <tr class="extensible">
           <td>未來新增業務模組</td>
           <td>+ 可擴充 Agent</td>
@@ -1454,7 +1583,45 @@
     </table>
   </section>
 
-  <!-- 第 6 幕：價值總結橫幅 -->
+  <!-- 第 4 幕：App 模擬需求 -->
+  <section class="matrix-modal" id="mockModal">
+    <div class="matrix-header">
+      <div class="matrix-title">App 模擬需求：從一句 Slack 到 App 看得到</div>
+      <span class="matrix-sub">cube-mock-case</span>
+    </div>
+    <div class="mock-flow">
+      <div class="mock-step">
+        <h3>① Slack 需求</h3>
+        <span class="who">QA｜#cube豬仔集中營</span>
+        <div class="quote">可以幫我建立模擬資料嗎？投研報告-理財講堂，標題改成「歐印台積電」，內容寫「買就對了」</div>
+        <span class="who foot">自動轉卡，帶入標題與內容</span>
+      </div>
+      <div class="mock-step">
+        <h3>② AI 建立測資</h3>
+        <code>AppFinancialContent01</code>
+        <div class="mock-switch"><i></i><span>測試歐印台積電</span></div>
+        <span>觸發條件：全部</span>
+        <span><span class="tag green">200</span> 查詢成功</span>
+        <span class="who foot">套用 cube-mock-case 技能</span>
+      </div>
+      <div class="mock-step">
+        <h3>③ App 畫面確認</h3>
+        <div class="mock-phone">
+          <small>投研報告・理財講堂</small>
+          <b>歐印台積電</b>
+          <span>買就對了</span>
+        </div>
+        <span class="who foot">確認新文章有出現在 App</span>
+      </div>
+      <div class="mock-step">
+        <h3>④ 回覆草稿</h3>
+        <div class="quote">模擬資料「歐印台積電」已建立，App 投研報告-理財講堂已可看到，麻煩協助驗證～</div>
+        <span class="tag amber foot">待管理者確認後送出</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第 7 幕：價值總結橫幅 -->
   <div class="summary-banner" id="summaryBanner">
     <div class="summary-main">管理者只需專注兩端（待處理與待驗收）｜中間派工、開發與降級重試全由 AI 自動完成</div>
     <div class="summary-sub">從 Slack 自動收件、補充交接到智慧分派與驗收退件閉環，大幅降低溝通與管理成本</div>
@@ -1473,9 +1640,10 @@
         <button type="button" class="act-pill" data-act="0">1. Slack 轉卡</button>
         <button type="button" class="act-pill" data-act="1">2. 管理者補充</button>
         <button type="button" class="act-pill" data-act="2">3. 智慧分派表</button>
-        <button type="button" class="act-pill" data-act="3">4. 驗收退件</button>
-        <button type="button" class="act-pill" data-act="4">5. 自動降級重派</button>
-        <button type="button" class="act-pill" data-act="5">6. 總結結案</button>
+        <button type="button" class="act-pill" data-act="3">4. App 模擬需求</button>
+        <button type="button" class="act-pill" data-act="4">5. 驗收退件</button>
+        <button type="button" class="act-pill" data-act="5">6. 自動降級重派</button>
+        <button type="button" class="act-pill" data-act="6">7. 總結結案</button>
       </div>
     </div>
     <div class="narration-bar">
@@ -1531,12 +1699,63 @@
           agent: 'Copilot',
           model: 'UI 產圖 / 工程師',
           effort: 'Medium'
+        },
+        /* 以下為行內實際會遇到的情境（inhouse） */
+        E: {
+          id: 'T-3D7A52C0B6',
+          channel: '#cube豬仔集中營',
+          shortMsg: 'App 模擬需求：理財講堂標題改「歐印台積電」',
+          title: '[App 模擬] 理財講堂標題改「歐印台積電」',
+          skill: 'cube-mock-case',
+          agent: 'Codex',
+          model: '開發-工程師',
+          effort: 'Medium',
+          inhouse: true
+        },
+        F: {
+          id: 'T-81F0B94E2D',
+          channel: '#中台',
+          shortMsg: '回歸測試有兩個案例失敗，可以幫忙查嗎？',
+          title: '[測試] 回歸測試 2 案例失敗，查原因並產測報',
+          skill: 'graylog-test-report',
+          agent: 'Copilot',
+          model: '品管驗收',
+          effort: 'Medium',
+          inhouse: true
+        },
+        G: {
+          id: 'T-C52E7703A9',
+          channel: '#cube豬仔集中營',
+          shortMsg: '信用卡權益方案頁，要把權益分級區塊拿掉',
+          title: '[PRD] 信用卡權益方案頁移除權益分級區塊',
+          skill: 'cube-prd-impact',
+          agent: 'Codex',
+          model: 'PM 規劃 / 架構師',
+          effort: 'High',
+          inhouse: true
         }
       };
 
-      var ACT_DURATIONS = [9500, 7500, 7500, 7500, 6500, 6000];
+      var ALL_KEYS = ['A', 'E', 'B', 'F', 'C', 'G', 'D'];
+      var DENSE_LIMIT = 3;
+      var ACT_DURATIONS = [10000, 7500, 9000, 9500, 7500, 6500, 6000];
+      var NARRATION = [
+        'Slack 持續湧入 7 則需求，自動轉建卡片飛入「待處理」（黃線為行內實例）。',
+        '管理者只需專注「待處理」：補充需求條件後按「派工執行」，送入「待派工」。',
+        '依任務類型查分派表，自動配置 Agent + Model + 推理強度 + Skills。',
+        'App 模擬需求：AI 建測資、確認 App 畫面、寫好回覆草稿，管理者確認後才送出。',
+        '多數任務驗收通過；「轉帳防詐冷靜期」被退回，附上修正意見移回「待派工」。',
+        '退件僅屬 UI 微調，自動降級為 Copilot + Low，快速修正後送回「待驗收」。',
+        '全部結案：人專注頭尾，AI 負責中間的調度與執行。'
+      ];
+      var DRAWER_TEXT = '補充：對應網銀 App 信用卡可用額度頁，新舊欄位預設值以 0 處理，請產出影響清單與驗證案例。';
+      var REJECT_NOTE = '退回修正：超過 5 萬元時防詐警語字體太小，且缺少一鍵返回按鈕。';
+
+      var isEmbed = /[?&]embed\b/.test(location.search);
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isEmbed) document.documentElement.classList.add('embed');
       var currentAct = 0;
-      var isPlaying = true;
+      var isPlaying = !isEmbed && !reduceMotion;
       var timers = [];
       var intervals = [];
 
@@ -1576,6 +1795,8 @@
       var drawerTextarea = document.getElementById('drawerTextarea');
       var btnDispatch = document.getElementById('btnDispatch');
       var matrixModal = document.getElementById('matrixModal');
+      var mockModal = document.getElementById('mockModal');
+      var mockSteps = document.querySelectorAll('.mock-step');
       var summaryBanner = document.getElementById('summaryBanner');
       var narrationTag = document.getElementById('narrationTag');
       var narrationText = document.getElementById('narrationText');
@@ -1621,6 +1842,7 @@
           if (!body || !countEl) return;
           var cardCount = body.querySelectorAll('.task-card').length;
           countEl.textContent = String(cardCount);
+          body.classList.toggle('dense', cardCount > DENSE_LIMIT);
           var emptyEl = body.querySelector('.col-empty');
           if (cardCount === 0 && !emptyEl) {
             var div = document.createElement('div');
@@ -1644,6 +1866,8 @@
         if (drawerBackdrop) drawerBackdrop.classList.remove('open');
         if (btnDispatch) btnDispatch.classList.remove('pulse');
         if (matrixModal) matrixModal.classList.remove('show');
+        if (mockModal) mockModal.classList.remove('show');
+        mockSteps.forEach(function (el) { el.classList.remove('on'); });
         if (summaryBanner) summaryBanner.classList.remove('show');
       }
 
@@ -1658,7 +1882,7 @@
         var t = TASKS[key];
         var options = opts || {};
         var card = document.createElement('div');
-        card.className = 'task-card' + (options.cardClass ? ' ' + options.cardClass : '');
+        card.className = 'task-card' + (t.inhouse ? ' inhouse' : '') + (options.cardClass ? ' ' + options.cardClass : '');
         card.id = 'card-' + key;
 
         var statusClass = options.statusClass || '';
@@ -1672,6 +1896,7 @@
         html += '<div class="card-title">' + t.title + '</div>';
 
         html += '<div class="card-meta">';
+        if (t.inhouse) html += '<span class="tag inhouse">行內實例</span>';
         html += '<span class="tag blue">' + t.skill + '</span>';
         if (options.tags && options.tags.length > 0) {
           options.tags.forEach(function (tg) {
@@ -1703,6 +1928,32 @@
         var el = createCardElement(cardKey, opts);
         body.appendChild(el);
         updateCounts();
+      }
+
+      function appendAll(colKey, keys, opts) {
+        keys.forEach(function (k) { appendCard(colKey, k, opts); });
+      }
+
+      /* 執行中卡片：Agent、推理強度取自任務資料 */
+      function appendDoing(key, progress, cardClass) {
+        var t = TASKS[key];
+        appendCard('doing', key, {
+          statusText: '執行中',
+          statusClass: 'purple',
+          cardClass: cardClass,
+          tags: [
+            { text: t.agent, cls: t.agent === 'Copilot' ? 'green' : 'purple' },
+            { text: t.effort, cls: 'amber' }
+          ],
+          progress: progress
+        });
+      }
+
+      function setProgress(key, value) {
+        var bar = document.getElementById('bar-' + key);
+        var pct = document.getElementById('pct-' + key);
+        if (bar) bar.style.width = value + '%';
+        if (pct) pct.textContent = value + '%';
       }
 
       function setNarration(actIdx, text) {
@@ -1795,7 +2046,7 @@
       }
 
       /* =========================================
-         六幕完整生命週期腳本
+         七幕完整生命週期腳本
          ========================================= */
       function renderAct(actIdx) {
         clearAllTimers();
@@ -1803,174 +2054,148 @@
         clearBoard();
         currentAct = actIdx;
 
+        setNarration(actIdx, NARRATION[actIdx]);
+
         if (actIdx === 0) {
-          setNarration(0, 'Slack 持續湧入 4 則銀行業務需求，系統自動轉建卡片並飛入「待處理」欄位。');
           cols.todo.classList.add('focus-active');
           if (scanRead) scanRead.textContent = '0';
           if (scanAdded) scanAdded.textContent = '0';
           if (scanNote) scanNote.textContent = '監聽 Slack 頻道中...';
 
-          ['A', 'B', 'C', 'D'].forEach(function (k, idx) {
-            scheduleTimeout(function () {
-              launchSlackToastAndFly(k, idx);
-            }, idx * 1800 + 250);
-          });
+          if (reduceMotion) {
+            appendAll('todo', ALL_KEYS, { statusText: 'Slack 進件' });
+          } else {
+            ALL_KEYS.forEach(function (k, idx) {
+              scheduleTimeout(function () {
+                launchSlackToastAndFly(k, idx);
+              }, idx * 1150 + 250);
+            });
+          }
         } else if (actIdx === 1) {
-          setNarration(1, '管理者僅需專注「待處理」：打開抽屜補充需求條件，點擊「派工執行」送入「待派工」。');
           cols.todo.classList.add('focus-active');
-          if (scanRead) scanRead.textContent = '4';
-          if (scanAdded) scanAdded.textContent = '4';
-          if (scanNote) scanNote.textContent = '共 4 張待處理卡片';
+          if (scanRead) scanRead.textContent = String(ALL_KEYS.length);
+          if (scanAdded) scanAdded.textContent = String(ALL_KEYS.length);
+          if (scanNote) scanNote.textContent = '共 ' + ALL_KEYS.length + ' 張待處理卡片';
 
-          appendCard('todo', 'A', { statusText: '待補資料', statusClass: 'amber', cardClass: 'highlight-amber' });
-          appendCard('todo', 'B', { statusText: 'Slack 進件' });
-          appendCard('todo', 'C', { statusText: 'Slack 進件' });
-          appendCard('todo', 'D', { statusText: 'Slack 進件' });
+          appendAll('todo', ALL_KEYS, { statusText: 'Slack 進件' });
+          document.getElementById('card-A').classList.add('highlight-amber');
 
-          scheduleTimeout(function () {
-            if (drawer) drawer.classList.add('open');
-            if (drawerBackdrop) drawerBackdrop.classList.add('open');
-            typeText(
-              drawerTextarea,
-              '補充：對應網銀 App 信用卡可用額度頁，新舊欄位預設值以 0 處理，請產出影響清單與驗證案例。',
-              42
-            );
-          }, 600);
-
-          scheduleTimeout(function () {
-            if (btnDispatch) btnDispatch.classList.add('pulse');
-          }, 4700);
-
-          scheduleTimeout(function () {
-            if (drawer) drawer.classList.remove('open');
-            if (drawerBackdrop) drawerBackdrop.classList.remove('open');
-            if (btnDispatch) btnDispatch.classList.remove('pulse');
-            appendCard('dispatch', 'A', {
-              statusText: '已補充說明',
-              statusClass: 'purple',
-              cardClass: 'highlight-purple',
-              note: '已補充：網銀 App 信用卡可用額度頁，缺值預設以 0 處理。'
-            });
-          }, 5900);
-        } else if (actIdx === 2) {
-          setNarration(2, '進入 AI 自動化調度區：依任務類型查閱分派劃分表，自動配置 Agent + Model + 推理強度 + Skills。');
-          cols.dispatch.classList.add('focus-active');
-          cols.doing.classList.add('focus-active');
-
-          appendCard('dispatch', 'A', { statusText: '待分派', statusClass: 'purple' });
-          appendCard('dispatch', 'B', { statusText: '待分派', statusClass: 'purple' });
-          appendCard('dispatch', 'C', { statusText: '待分派', statusClass: 'purple' });
-          appendCard('dispatch', 'D', { statusText: '待分派', statusClass: 'purple' });
-
-          scheduleTimeout(function () {
-            if (matrixModal) matrixModal.classList.add('show');
-          }, 400);
-
-          scheduleTimeout(function () {
-            if (matrixModal) matrixModal.classList.remove('show');
-            clearBoard();
-
-            appendCard('doing', 'A', {
-              statusText: '執行中',
-              statusClass: 'purple',
-              cardClass: 'highlight-purple',
-              tags: [{ text: 'Codex', cls: 'purple' }, { text: 'High', cls: 'amber' }],
-              progress: 35
-            });
-            appendCard('doing', 'B', {
-              statusText: '執行中',
-              statusClass: 'purple',
-              tags: [{ text: 'Codex', cls: 'purple' }, { text: 'High', cls: 'amber' }],
-              progress: 50
-            });
-            appendCard('doing', 'C', {
-              statusText: '執行中',
-              statusClass: 'purple',
-              tags: [{ text: 'Codex', cls: 'purple' }, { text: 'High', cls: 'amber' }],
-              progress: 40
-            });
-            appendCard('doing', 'D', {
-              statusText: '執行中',
-              statusClass: 'purple',
-              tags: [{ text: 'Copilot', cls: 'green' }, { text: 'Medium', cls: 'amber' }],
-              progress: 60
-            });
+          if (reduceMotion) {
+            drawer.classList.add('open');
+            drawerBackdrop.classList.add('open');
+            drawerTextarea.value = DRAWER_TEXT;
+          } else {
+            scheduleTimeout(function () {
+              drawer.classList.add('open');
+              drawerBackdrop.classList.add('open');
+              typeText(drawerTextarea, DRAWER_TEXT, 42);
+            }, 600);
 
             scheduleTimeout(function () {
-              [['A', 82], ['B', 96], ['C', 88], ['D', 100]].forEach(function (pair) {
-                var bar = document.getElementById('bar-' + pair[0]);
-                var pct = document.getElementById('pct-' + pair[0]);
-                if (bar) bar.style.width = pair[1] + '%';
-                if (pct) pct.textContent = pair[1] + '%';
+              btnDispatch.classList.add('pulse');
+            }, 4700);
+
+            scheduleTimeout(function () {
+              drawer.classList.remove('open');
+              drawerBackdrop.classList.remove('open');
+              btnDispatch.classList.remove('pulse');
+              appendCard('dispatch', 'A', {
+                statusText: '已補充說明',
+                statusClass: 'purple',
+                cardClass: 'highlight-purple',
+                note: '已補充：網銀 App 信用卡可用額度頁，缺值預設以 0 處理。'
               });
-            }, 350);
-          }, 4300);
+            }, 5900);
+          }
+        } else if (actIdx === 2) {
+          cols.dispatch.classList.add('focus-active');
+          cols.doing.classList.add('focus-active');
+          appendAll('dispatch', ALL_KEYS, { statusText: '待分派', statusClass: 'purple' });
+
+          if (reduceMotion) {
+            matrixModal.classList.add('show');
+          } else {
+            scheduleTimeout(function () {
+              matrixModal.classList.add('show');
+            }, 400);
+
+            scheduleTimeout(function () {
+              matrixModal.classList.remove('show');
+              clearBoard();
+              ALL_KEYS.forEach(function (k) { appendDoing(k, 35); });
+              scheduleTimeout(function () {
+                [['A', 82], ['B', 96], ['C', 88], ['D', 100], ['E', 72], ['F', 78], ['G', 64]].forEach(function (pair) {
+                  setProgress(pair[0], pair[1]);
+                });
+              }, 350);
+            }, 6500);
+          }
         } else if (actIdx === 3) {
-          setNarration(3, '信用卡等任務驗收通過；「轉帳防詐冷靜期」經管理者檢視退回，補充修正意見並移回「待派工」。');
+          cols.doing.classList.add('focus-active');
+          cols.review.classList.add('focus-active');
+          appendAll('done', ['B', 'D'], { statusText: '已完成', statusClass: 'green' });
+          ['F', 'G', 'C', 'A'].forEach(function (k) { appendDoing(k, 85); });
+          appendDoing('E', 72, 'highlight-amber');
+
+          if (reduceMotion) {
+            mockSteps.forEach(function (el) { el.classList.add('on'); });
+            mockModal.classList.add('show');
+          } else {
+            scheduleTimeout(function () {
+              mockModal.classList.add('show');
+            }, 300);
+            mockSteps.forEach(function (el, idx) {
+              scheduleTimeout(function () {
+                el.classList.add('on');
+              }, 700 + idx * 1300);
+            });
+            scheduleTimeout(function () {
+              mockModal.classList.remove('show');
+              appendCard('review', 'E', {
+                statusText: '草稿待確認',
+                statusClass: 'amber',
+                cardClass: 'highlight-amber',
+                note: '測資 200、App 畫面已確認；回覆草稿待管理者送出。'
+              });
+            }, 7800);
+          }
+        } else if (actIdx === 4) {
           cols.review.classList.add('focus-active');
           cols.dispatch.classList.add('focus-active');
 
-          appendCard('done', 'B', { statusText: '已完成', statusClass: 'green', note: 'Log 查詢完成並已歸檔', noteClass: 'pass' });
-          appendCard('done', 'D', { statusText: '已完成', statusClass: 'green', note: '信用卡 UI 改版已驗收通過', noteClass: 'pass' });
+          appendAll('done', ['B', 'D', 'E', 'F', 'G'], { statusText: '已完成', statusClass: 'green' });
           appendCard('review', 'A', { statusText: '待驗收', statusClass: 'amber', note: '影響清單與驗證案例已產出' });
-          appendCard('review', 'C', {
-            statusText: '待驗收',
-            statusClass: 'amber',
-            cardClass: 'highlight-amber',
-            note: '待管理者確認防詐警語與操作流程'
-          });
 
-          scheduleTimeout(function () {
+          var showRejected = function (colKey, statusText) {
+            appendCard(colKey, 'C', {
+              statusText: statusText,
+              statusClass: 'red',
+              cardClass: 'highlight-red',
+              note: REJECT_NOTE,
+              noteClass: 'reject'
+            });
+          };
+
+          if (reduceMotion) {
+            showRejected('dispatch', '退件重派');
+          } else {
             appendCard('review', 'C', {
-              statusText: '退回修正',
-              statusClass: 'red',
-              cardClass: 'highlight-red',
-              note: '退回修正：超過 5 萬元時防詐警語字體太小，且缺少一鍵返回按鈕。',
-              noteClass: 'reject'
+              statusText: '待驗收',
+              statusClass: 'amber',
+              cardClass: 'highlight-amber',
+              note: '待管理者確認防詐警語與操作流程'
             });
-          }, 1700);
-
-          scheduleTimeout(function () {
-            appendCard('dispatch', 'C', {
-              statusText: '退件重派',
-              statusClass: 'red',
-              cardClass: 'highlight-red',
-              note: '退回修正：超過 5 萬元時防詐警語字體太小，且缺少一鍵返回按鈕。',
-              noteClass: 'reject'
-            });
-          }, 4300);
-        } else if (actIdx === 4) {
-          setNarration(4, 'AI 判斷退件僅屬 UI 微調，自動降級為 Copilot + Low 推理強度，快速修正後再次送回「待驗收」。');
+            scheduleTimeout(function () { showRejected('review', '退回修正'); }, 1700);
+            scheduleTimeout(function () { showRejected('dispatch', '退件重派'); }, 4300);
+          }
+        } else if (actIdx === 5) {
           cols.dispatch.classList.add('focus-active');
           cols.doing.classList.add('focus-active');
           cols.review.classList.add('focus-active');
 
-          appendCard('done', 'A', { statusText: '已完成', statusClass: 'green', note: '影響評估報告結案', noteClass: 'pass' });
-          appendCard('done', 'B', { statusText: '已完成', statusClass: 'green', note: 'Log 查詢完成', noteClass: 'pass' });
-          appendCard('done', 'D', { statusText: '已完成', statusClass: 'green', note: '信用卡 UI 改版結案', noteClass: 'pass' });
+          appendAll('done', ['A', 'B', 'D', 'E', 'F', 'G'], { statusText: '已完成', statusClass: 'green' });
 
-          appendCard('doing', 'C', {
-            statusText: '自動降級執行',
-            statusClass: 'green',
-            cardClass: 'highlight-green',
-            tags: [
-              { text: 'Copilot', cls: 'green' },
-              { text: 'UI 產圖 / 工程師', cls: 'blue' },
-              { text: '推理強度: Low', cls: 'green' }
-            ],
-            progress: 25,
-            progressLabel: 'Copilot UI 快速微調中',
-            fastBar: true
-          });
-
-          scheduleTimeout(function () {
-            var bar = document.getElementById('bar-C');
-            var pct = document.getElementById('pct-C');
-            if (bar) bar.style.width = '100%';
-            if (pct) pct.textContent = '100%';
-          }, 500);
-
-          scheduleTimeout(function () {
+          var showFixed = function () {
             appendCard('review', 'C', {
               statusText: '待複檢',
               statusClass: 'green',
@@ -1979,24 +2204,33 @@
               note: '已放大防詐警語字體並補上一鍵返回按鈕，請確認。',
               noteClass: 'pass'
             });
-          }, 3400);
-        } else if (actIdx === 5) {
-          setNarration(5, '管理者確認通過！所有任務完成閉環：人類專注頭尾，AI 全自動負責中間調度與執行。');
-          cols.todo.classList.add('focus-active');
-          cols.review.classList.add('focus-active');
+          };
 
-          ['A', 'B', 'C', 'D'].forEach(function (k) {
-            appendCard('done', k, {
-              statusText: '已完成',
+          if (reduceMotion) {
+            showFixed();
+          } else {
+            appendCard('doing', 'C', {
+              statusText: '自動降級執行',
               statusClass: 'green',
               cardClass: 'highlight-green',
-              note: '驗收通過，正式結案',
-              noteClass: 'pass'
+              tags: [
+                { text: 'Copilot', cls: 'green' },
+                { text: 'UI 產圖 / 工程師', cls: 'blue' },
+                { text: '推理強度: Low', cls: 'green' }
+              ],
+              progress: 25,
+              progressLabel: 'Copilot UI 快速微調中',
+              fastBar: true
             });
-          });
-
+            scheduleTimeout(function () { setProgress('C', 100); }, 500);
+            scheduleTimeout(showFixed, 3400);
+          }
+        } else if (actIdx === 6) {
+          cols.todo.classList.add('focus-active');
+          cols.review.classList.add('focus-active');
+          appendAll('done', ALL_KEYS, { statusText: '已完成', statusClass: 'green', cardClass: 'highlight-green' });
           scheduleTimeout(function () {
-            if (summaryBanner) summaryBanner.classList.add('show');
+            summaryBanner.classList.add('show');
           }, 400);
         }
 
@@ -2057,10 +2291,21 @@
         });
       });
 
-      /* 確保 DOM 載入完成後再啟動 */
-      window.addEventListener('DOMContentLoaded', function () {
-        renderAct(0);
-      });
+      if (isEmbed) {
+        /* 內嵌：由簡報頁以 { type: 'board:act', act: n } 指定幕次 */
+        window.addEventListener('message', function (e) {
+          if (e.source !== window.parent || !e.data || e.data.type !== 'board:act') return;
+          var act = e.data.act;
+          if (Number.isInteger(act) && act >= 0 && act < ACT_DURATIONS.length) renderAct(act);
+        });
+        clearBoard();
+      } else {
+        if (btnPlayPause && !isPlaying) btnPlayPause.textContent = '播放';
+        /* 確保 DOM 載入完成後再啟動 */
+        window.addEventListener('DOMContentLoaded', function () {
+          renderAct(0);
+        });
+      }
     })();
   </script>
 </body>
