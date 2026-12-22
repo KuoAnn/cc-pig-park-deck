@@ -2,12 +2,12 @@
  * deck.js — 每頁共用的簡報 runtime
  *  - 注入共用元件：HUD（回首頁／備忘稿／全螢幕按鈕）、頁碼、備忘稿面板
  *  - 頁內分步（data-steps / .f[data-s] / [data-cur] / demo 狀態）
- *  - 跨頁導航：依 deck-manifest.js 的 DECK_PAGES 決定上下頁
+ *  - 跨頁導航：依 deck-manifest.js 的 DECK_PAGES 決定上下頁（標 hidden: true 的頁面播放時跳過）
  *  - 網址 hash：#2 = 本頁第 2 步；#end = 本頁最後一步
  *  - 計時器與備忘稿開關以 sessionStorage 跨頁保留
  */
 (() => {
-  const PAGES = window.DECK_PAGES || [];
+  const PAGES = (window.DECK_PAGES || []).filter((p) => !p.hidden);
   const ss = {
     get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },

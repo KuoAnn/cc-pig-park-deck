@@ -53,6 +53,7 @@ assets/demo/automation-board.html  工作流看板動畫：直接開可獨立播
 - 深色頁：section 加 `data-dark`。
 - 備忘稿：頁尾 `<script type="text/plain" id="speaker-notes">`，含講稿與時間配速。
 - 新增一頁：複製相近頁面，再到 `deck-manifest.js` 加一行。
+- 暫時隱藏一頁：在 `deck-manifest.js` 那一頁加 `"hidden": true`，播放與頁碼都會跳過它（檔案保留，拿掉這行就恢復）。
 
 ## 導航
 →／空白／Enter 下一步（最後一步換頁），←／Backspace 上一步，H／Home 回首頁（右上角按鈕、末頁按鈕也可），End 末頁，N 備忘稿，F 全螢幕。
