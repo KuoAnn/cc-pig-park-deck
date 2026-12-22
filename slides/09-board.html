@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. 15:00 任務交接站｜CC豬仔園區</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/deck.css">
+<link rel="stylesheet" href="../assets/css/story.css">
+<script src="../assets/js/deck-manifest.js" defer></script>
+<script src="../assets/js/story.js" defer></script>
+<script src="../assets/js/deck.js" defer></script>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section class="slide" data-steps="6" data-time="15:00" data-day="0.65" aria-label="15:00 任務交接站：從 Slack 進件到驗收結案的工作流">
+  <div class="abs pills" style="left:76.8px;top:40px"><span class="pl y">工作流</span><span class="pl d">任務交接站</span><span class="pl">POC 情境示意</span></div>
+  <h2 class="abs ttl" style="left:76.8px;top:86px;width:1126.4px;font-size:36px">15:00　任務交接站：<em>我顧頭尾，豬仔跑中間</em></h2>
+  <iframe id="board" class="abs shot" src="../assets/demo/automation-board.html?embed" title="任務交接站動畫：待處理、待派工、執行中、待驗收、已完成五欄看板" tabindex="-1" style="left:40px;top:150px;width:1200px;height:550px;border:0;pointer-events:none"></iframe>
+</section>
+</div></div>
+
+<script>
+// 每一步對應看板動畫的一幕；iframe 不收滑鼠與鍵盤，導航仍由 deck.js 處理
+(() => {
+  const board = document.getElementById("board");
+  let act = 0;
+  // 載入順序不固定：load 與 deck:step 都送一次，先到的若 iframe 未就緒會被忽略
+  const send = () => board.contentWindow.postMessage({ type: "board:act", act }, "*");
+  board.addEventListener("load", send);
+  document.addEventListener("deck:step", (e) => { act = e.detail.step; send(); });
+})();
+</script>
+
+<!-- 備忘稿：純文字，換行照原樣顯示（按 N 開啟） -->
+<script type="text/plain" id="speaker-notes">
+【15:00 約 +50 秒，趕時間可直接連按 → 帶過】
+派完工，整條工作流長這樣。左右兩端黃色虛線是我顧的，中間紫色是豬仔跑的；卡片左邊有黃線的，是行內實際會遇到的情境。
+（一進頁）Slack 訊息自動變成卡片，飛進「待處理」。
+（→）我打開卡片補充條件，按派工。
+（→）系統查分派表：什麼任務、配哪隻豬、哪個技能。模擬測資用 cube-mock-case、產測報用 graylog-test-report、PRD 用 cube-prd-impact。
+（→）以 App 模擬需求為例：QA 要理財講堂標題改成「歐印台積電」——豬仔建測資、確認 App 畫面、寫好回覆草稿，我確認才送出。
+（→）驗收不過就退件，附上修正意見。
+（→）只是 UI 微調，自動換便宜的豬快速修完。
+（→）全部結案，我只顧頭尾。
+（本頁為 POC 情境示意，非正式系統畫面）
+</script>
+</body>
+</html>

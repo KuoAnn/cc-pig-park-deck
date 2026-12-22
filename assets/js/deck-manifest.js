@@ -33,6 +33,10 @@ window.DECK_PAGES = [
     "title": "豬仔品種圖鑑"
   },
   {
+    "file": "09-board.html",
+    "title": "15:00 任務交接站：工作流"
+  },
+  {
     "file": "10-patrol.html",
     "title": "16:00 巡園：誰在混？"
   },
