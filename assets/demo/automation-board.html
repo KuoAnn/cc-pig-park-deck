@@ -1242,8 +1242,14 @@
     .embed .drawer-textarea { font-size: 14px; min-height: 80px; }
     .embed .matrix-modal { width: 1000px; top: 50%; padding: 14px 18px; }
     .embed .matrix-title { font-size: 17px; }
-    .embed .matrix-table { font-size: 13px; }
-    .embed .matrix-table th, .embed .matrix-table td { padding: 6px 10px; }
+    .embed #matrixModal { width: 1170px; padding: 12px 20px; }
+    .embed #matrixModal .matrix-header { margin-bottom: 8px; }
+    .embed #matrixModal .matrix-title { font-size: 21px; }
+    .embed #matrixModal .matrix-sub { font-size: 14px; }
+    .embed .matrix-table { font-size: 17px; }
+    .embed .matrix-table th { font-size: 15px; }
+    .embed .matrix-table th, .embed .matrix-table td { padding: 6px 12px; }
+    .embed .matrix-table .tag { font-size: 15px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1804,7 +1810,7 @@
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (isEmbed) document.documentElement.classList.add('embed');
       var currentAct = 0;
-      var isPlaying = !isEmbed && !reduceMotion;
+      var isPlaying = false; /* 預設由點擊換幕；獨立開啟時可按「播放」自動輪播 */
       var timers = [];
       var intervals = [];
 
@@ -2165,40 +2171,13 @@
               typeText(drawerTextarea, DRAWER_TEXT, 42);
             }, 600);
             scheduleTimeout(function () { btnDispatch.classList.add('pulse'); }, 3400);
-            scheduleTimeout(function () {
-              drawer.classList.remove('open');
-              drawerBackdrop.classList.remove('open');
-              btnDispatch.classList.remove('pulse');
-              cols.dispatch.classList.add('focus-active');
-              appendCard('dispatch', HERO, {
-                statusText: '已派工',
-                statusClass: 'purple',
-                cardClass: 'highlight-purple',
-                note: '已補充：投研報告-理財講堂，觸發條件全部。'
-              });
-            }, 4800);
           }
         } else if (actIdx === 3) {
           /* 分派表：配豬、配技能 */
           cols.dispatch.classList.add('focus-active');
           appendAll('dispatch', ALL_KEYS, { statusText: '待分派', statusClass: 'purple' });
-          if (reduceMotion) {
-            matrixModal.classList.add('show');
-          } else {
-            scheduleTimeout(function () { matrixModal.classList.add('show'); }, 400);
-            scheduleTimeout(function () {
-              matrixModal.classList.remove('show');
-              clearBoard();
-              cols.doing.classList.add('focus-active');
-              appendDoing(HERO, 10, 'highlight-amber');
-              OTHERS.forEach(function (k) { appendDoing(k, 20); });
-              scheduleTimeout(function () {
-                [['E', 45], ['A', 52], ['B', 80], ['C', 48], ['D', 85], ['F', 60], ['G', 40]].forEach(function (pair) {
-                  setProgress(pair[0], pair[1]);
-                });
-              }, 350);
-            }, 6500);
-          }
+          /* 停在分派表，等下一次點擊才換幕，留時間解說 */
+          later(function () { matrixModal.classList.add('show'); }, 900);
         } else if (actIdx === 4) {
           /* 成功建立模擬測資 */
           cols.doing.classList.add('focus-active');
