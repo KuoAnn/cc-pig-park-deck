@@ -47,7 +47,7 @@ assets/demo/automation-board.html  工作流看板動畫：直接開可獨立播
 
 **時鐘**：section 加 `data-time="10:00" data-day="0.2"`，右上角自動出現時間與一天進度條。
 
-**積木 class**：`.fence`（豬圈，`.sign` 招牌）、`.say`（對白，`.y` 黃／`.d` 深）、`.toast2`（訊息通知）、`.todo-shot`（待補畫面框）、`.gate`（開門動畫）、`.breed`（品種卡）。
+**積木 class**：`.fence`（豬圈，`.sign` 招牌）、`.say`（對白，`.y` 黃／`.d` 深）、`.toast2`（訊息通知）、`.todo-shot`（待補畫面框）、`.gate`（開門動畫）、`.breed`（品種卡）、`<button data-home class="homebtn">`（回首頁按鈕）。
 
 ## 編輯單頁
 - 分步：`data-steps="N"`；元素加 `class="f" data-s="k"` 第 k 步出現，`data-fx` 選效果（up／pop／drop／left）；`data-cur="k"` 在第 k 步加 `.cur`，加 `data-hold` 之後保持。
@@ -56,4 +56,4 @@ assets/demo/automation-board.html  工作流看板動畫：直接開可獨立播
 - 新增一頁：複製相近頁面，再到 `deck-manifest.js` 加一行。
 
 ## 導航
-→／空白／Enter 下一步（最後一步換頁），←／Backspace 上一步，Home／End 首末頁，N 備忘稿，F 全螢幕。
+→／空白／Enter 下一步（最後一步換頁），←／Backspace 上一步，H／Home 回首頁（右上角按鈕、末頁按鈕也可），End 末頁，N 備忘稿，F 全螢幕。

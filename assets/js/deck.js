@@ -1,6 +1,6 @@
 /*
  * deck.js — 每頁共用的簡報 runtime
- *  - 注入共用元件：HUD（備忘稿／全螢幕按鈕）、頁碼、備忘稿面板
+ *  - 注入共用元件：HUD（回首頁／備忘稿／全螢幕按鈕）、頁碼、備忘稿面板
  *  - 頁內分步（data-steps / .f[data-s] / [data-cur] / demo 狀態）
  *  - 跨頁導航：依 deck-manifest.js 的 DECK_PAGES 決定上下頁
  *  - 網址 hash：#2 = 本頁第 2 步；#end = 本頁最後一步
@@ -16,6 +16,7 @@
   /* ---------- 共用元件：注入 chrome ---------- */
   document.body.insertAdjacentHTML("beforeend", `
 <div id="hud">
+  <button id="bHome" title="回到首頁 (H)">回首頁</button>
   <button id="bNotes" title="備忘稿 (N)">備忘稿</button>
   <button id="bFull" title="全螢幕 (F)">全螢幕</button>
 </div>
@@ -93,6 +94,10 @@
     if (i < 0 || i >= PAGES.length || i === pageIdx) return;
     location.href = encodeURIComponent(PAGES[i].file) + hash;
   }
+  function goHome() {
+    if (pageIdx === 0) { step = 0; render(true); }
+    else goPage(0);
+  }
   function startTimer() { if (!t0) { t0 = Date.now(); ss.set("herdr-t0", t0); } }
   function next() {
     startTimer();
@@ -120,7 +125,7 @@
     const k = e.key;
     if (["ArrowRight", "ArrowDown", " ", "PageDown", "Enter"].includes(k)) { e.preventDefault(); next(); }
     else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
-    else if (k === "Home") goPage(0);
+    else if (k === "Home" || k === "h" || k === "H") goHome();
     else if (k === "End") goPage(PAGES.length - 1);
     else if (k === "n" || k === "N") toggleNotes();
     else if (k === "f" || k === "F") full();
@@ -138,6 +143,9 @@
     tx = null;
   });
 
+  document.getElementById("bHome").addEventListener("click", goHome);
+  // 頁面內的回首頁按鈕（data-home）：不觸發舞台的上一步／下一步
+  document.querySelectorAll("[data-home]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); goHome(); }));
   document.getElementById("bNotes").addEventListener("click", toggleNotes);
   document.getElementById("bFull").addEventListener("click", full);
   timerBtn.addEventListener("click", () => { t0 = Date.now(); ss.set("herdr-t0", t0); });

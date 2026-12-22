@@ -109,6 +109,8 @@ body.dark .todo-shot b{color:#fff}
 .pzlegend{display:flex;flex-direction:column;gap:12px}
 .pzlegend div{display:flex;align-items:center;gap:12px;font-size:19px;color:var(--body)}
 .pzlegend b{min-width:84px;color:var(--ink)}
+.homebtn{font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--yLine);border-radius:20px;padding:7px 20px;cursor:pointer}
+.homebtn:hover,.homebtn:focus-visible{background:var(--yellow);outline:none}
 .zap-hit{font-size:46px;font-weight:700;color:#B3261E;letter-spacing:2px;transform:rotate(-6deg)}
 .sun{border-radius:50%;background:radial-gradient(circle,#FFD966 0 55%,rgba(255,217,102,0) 70%)}
 
