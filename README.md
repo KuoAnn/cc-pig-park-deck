@@ -16,7 +16,7 @@
 | 5 | 11:35 | `05-workflow` | 園區大門打開，五站看板工作流登場 | 概念圖 |
 | 6 | 14:00 | `06-dispatch` | 派工：一問一豬一技（技能＝裝備） | 待補技能選單截圖 |
 | 7 | 14:05 | `07-breeds` | 豬仔品種圖鑑：看題目挑豬 → 狀態一眼看，在混的電它 | 概念圖 |
-| 8 | 15:00 | `08-board` | 任務交接站：以「模擬測試資料」走完需求 → 派工 → 建立測資 → 確認 App 畫面 → 拉回待派工補充 → 寫 Slack 草稿 → 送出回覆 → 拉到已完成 | POC 動畫（情境示意，沿用 v1 結果截圖） |
+| 8 | 15:00 | `08-board` | 任務交接站（19 步）：以「模擬測試資料」走完需求 → 補充派工 → 建立測資 → 確認 App 畫面 → 拉回再派工 → 送出 Slack 回覆 → 結案，最後其他六件快速過場 | POC 動畫（情境示意，沿用 v1 結果截圖） |
 | 9 | 18:00 | `09-wrapup` | 一天又平安的過去了，感謝 CC豬仔 | 概念圖 |
 
 未用到的 v1 截圖仍在 `assets/img/`（herdr 官網、水平分割、狀態側欄、技能選單、mod、客製 UI），補畫面時可直接引用。
@@ -32,7 +32,7 @@ assets/js/story.js         <cc-pig>、<cc-engineer>、時鐘進度條
 assets/js/deck-manifest.js 頁序清單
 archive/v1-herdr-intro/    舊版備份（git tag v1-herdr-intro），只供取用
 docs/components.html       元件圖鑑
-assets/demo/automation-board.html  工作流看板動畫：直接開可獨立播放；08-board 以 ?embed 內嵌，一步一幕
+assets/demo/automation-board.html  工作流看板動畫：直接開可獨立播放；08-board 以 ?embed 內嵌，一步一幕；步驟、標題與說明都在檔內 `ACTS`，增減時同步改 08-board 的 `data-steps`
 ```
 
 ## 共用元件

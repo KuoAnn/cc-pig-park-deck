@@ -15,8 +15,8 @@
 </head>
 <body>
 <div id="viewport"><div id="stage">
-<section class="slide" data-steps="9" data-time="15:00" data-day="0.65" aria-label="15:00 任務交接站：從 Slack 進件到驗收結案的工作流">
-  <div class="abs pills" style="left:76.8px;top:40px"><span class="pl y">工作流</span><span class="pl d">任務交接站</span><span class="pl">POC 情境示意</span></div>
+<section class="slide" data-steps="18" data-time="15:00" data-day="0.65" aria-label="15:00 任務交接站：從 Slack 進件到驗收結案的工作流">
+  <div class="abs pills" style="left:76.8px;top:40px"><span class="pl y">工作流</span><span class="pl d">任務交接站</span></div>
   <h2 id="actTitle" class="abs ttl" aria-live="polite" style="left:76.8px;top:80px;width:1126.4px;font-size:36px;line-height:50px">15:00　任務交接站</h2>
   <p id="actSub" class="abs" style="left:76.8px;top:129px;width:1126.4px;margin:0;font-size:20px;line-height:28px;color:var(--body)"></p>
   <iframe id="board" class="abs shot" src="../assets/demo/automation-board.html?embed" title="任務交接站動畫：待處理、待派工、執行中、待驗收、已完成五欄看板" tabindex="-1" style="left:40px;top:166px;width:1200px;height:534px;border:0;pointer-events:none"></iframe>
@@ -24,52 +24,49 @@
 </div></div>
 
 <script>
-// 每一步對應看板動畫的一幕；iframe 不收滑鼠與鍵盤，導航仍由 deck.js 處理
+// 每一步對應看板動畫的一步；iframe 不收滑鼠與鍵盤，導航仍由 deck.js 處理
+// 標題與說明由看板動畫的 ACTS 回傳，文字只維護那一份；ACTS 增減時 data-steps 要跟著改（步數 - 1）
 (() => {
   const board = document.getElementById("board");
-  const title = document.getElementById("actTitle"), sub = document.getElementById("actSub");
-  // 每一幕的 [誰負責, 標題, 說明]，與 automation-board.html 的十幕順序一致
-  const ACTS = [
-    ["現況", "工程師一天要接的事", "題目很多種，走同一條工作流；這次示範「模擬測資」"],
-    ["需求", "Slack 訊息自動變卡片", "Terry 要一筆模擬測試資料，卡片飛進「待處理」"],
-    ["我", "補充條件，按下派工", "補上 App 位置與觸發條件，卡片送進「待派工」"],
-    ["自動", "查分派表，配豬配技能", "模擬測試資料交給 Codex，帶上 cube-mock-case"],
-    ["豬仔", "成功建立模擬測資", "測資已開啟，API 回 200、查詢成功"],
-    ["我", "確認 App 畫面，模擬成功", "標題、內容都對上需求，測資沒問題"],
-    ["我", "拉回待派工，補充「要回覆 Slack」", "同一張卡片接著用，補一句話就能再派工"],
-    ["豬仔", "寫好 Slack 回覆草稿", "便宜的豬來寫就好，草稿停在「待驗收」等我確認"],
-    ["我", "按下送出，Slack 回覆成功", "回覆貼回原討論串，Terry 可以開始驗證"],
-    ["我", "確認完成，把卡片拉到「已完成」", "任務結案：我顧頭尾，豬仔跑中間"]
-  ];
-  const showAct = (i) => {
-    const [who, name, desc] = ACTS[i];
-    const em = document.createElement("em");
-    em.textContent = name;
-    title.replaceChildren(`${i + 1}/${ACTS.length}　${who}｜`, em);
-    sub.textContent = desc;
-  };
   let act = 0;
   // 載入順序不固定：load 與 deck:step 都送一次，先到的若 iframe 未就緒會被忽略
   const send = () => board.contentWindow.postMessage({ type: "board:act", act }, "*");
   board.addEventListener("load", send);
-  document.addEventListener("deck:step", (e) => { act = e.detail.step; showAct(act); send(); });
+  document.addEventListener("deck:step", (e) => { act = e.detail.step; send(); });
+  window.addEventListener("message", (e) => {
+    if (e.source !== board.contentWindow || e.data?.type !== "board:info") return;
+    const { index, total, who, title, desc } = e.data;
+    const em = document.createElement("em");
+    em.textContent = title;
+    document.getElementById("actTitle").replaceChildren(`${index + 1}/${total}　${who}｜`, em);
+    document.getElementById("actSub").textContent = desc;
+  });
 })();
 </script>
 
 <!-- 備忘稿：純文字，換行照原樣顯示（按 N 開啟） -->
 <script type="text/plain" id="speaker-notes">
-【15:00 1:45–2:45；本場重點，十幕每幕約 6 秒】
-派完工，整條工作流長這樣。左右兩端黃色虛線是我顧的，中間紫色是豬仔跑的；卡片左邊有黃線的，是行內實際會遇到的情境。
-（一進頁）早上那些訊息，攤開來就是這些：PM 查客訴、問 PRD、追上線進度；QA 要測資、要測報；RD 問業務邏輯、要盤點、找 Code Review。種類很多，但走同一條工作流。這次用「模擬測資」走一遍。
-（→ 需求）Terry 在 Slack 說：幫我建模擬資料，標題「歐印台積電」、內容「買就對了」。訊息自動變成卡片，飛進「待處理」。
-（→ 派工）我打開卡片，補上位置和觸發條件，按派工。
-（→ 分派表）系統查表：模擬測試資料交給 Codex，帶 cube-mock-case 技能。其他像產圖用 gpt-6.2-sol；查客訴交給 Copilot，用 Claude Sonnet 5.6、推理強度 High。
-（→ 建立測資）工頭豬建好測資，打 API 回 200，查詢成功。
-（→ 確認畫面）App 上真的看到「歐印台積電、買就對了」，跟需求一致，模擬成功。
-（→ 再派工）還差回覆 Terry。我把同一張卡片拉回「待派工」，補一句「請回覆 Slack」，再按派工。
-（→ 草稿）這種簡單的事交給笨笨豬，寫好回覆草稿，停下來等我。
-（→ 送出）我看一眼，按送出，Slack 回覆成功。
-（→ 結案）測資、畫面、回覆都做完了，我把卡片拉到「已完成」。頭尾我顧，中間都是豬仔跑的。
+【15:00 1:45 起；本場重點，共 19 步，每按一次 → 走一步。動畫本身約 1 分 50 秒，邊講邊按約 2–3 分鐘】
+黃色虛線的欄位是我顧的，紫色是豬仔跑的。游標也一樣：黃色「我」是我在操作，紫色「豬仔」是豬仔在操作。
+1 現況：早上那些訊息，攤開來就是這些：查客訴、問 PRD、要測資、要測報、問業務邏輯、盤點、Code Review。這次用「模擬測資」走一遍。
+2 需求：Terry 說，幫我建模擬資料，標題「歐印台積電」、內容「買就對了」。訊息自動變成卡片，飛進「待處理」。
+3 打開卡片：其他六件先放著，先看這張。
+4 補充：需求沒講清楚的，我補一句位置和觸發條件。
+5 派工：按下去，卡片移到「待派工」。
+6 分派表：系統查表，模擬測試資料交給 Codex，帶 cube-mock-case。其他像產圖用 gpt-6.2-sol；查客訴交給 Copilot，用 Claude Sonnet 5.6、推理強度 High。
+7 開工：工頭豬接手，卡片移到「執行中」。
+8 填測資：豬仔照需求把欄位填好。
+9 建立成功：API 回 200，查詢成功。
+10 送驗收：卡片移到「待驗收」，換我看。
+11 確認畫面：App 上真的看到「歐印台積電、買就對了」，逐項對過，模擬成功。
+12 拉回：還差回覆 Terry，同一張卡片拉回「待派工」。
+13 補充：補一句「請回覆 Slack」。
+14 再派工：寫回覆很簡單，換便宜的笨笨豬。
+15 寫草稿：豬仔寫好，但不會自己送出。
+16 送驗收：草稿回到「待驗收」等我。
+17 送出：我看一眼，按送出，Slack 回覆成功。
+18 結案：我把卡片拉到「已完成」。
+19 其他六件：走的是同一條路，快速跑完。頭尾我顧，中間都是豬仔跑的。
 （本頁為 POC 情境示意，非正式系統畫面）
 </script>
 </body>
