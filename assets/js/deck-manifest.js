@@ -33,15 +33,15 @@ window.DECK_PAGES = [
     "title": "豬仔品種圖鑑"
   },
   {
-    "file": "09-patrol.html",
+    "file": "10-patrol.html",
     "title": "16:00 巡園：誰在混？"
   },
   {
-    "file": "10-delivery.html",
+    "file": "11-delivery.html",
     "title": "17:00 豬仔交貨"
   },
   {
-    "file": "11-wrapup.html",
+    "file": "12-wrapup.html",
     "title": "18:00 收工"
   }
 ];
