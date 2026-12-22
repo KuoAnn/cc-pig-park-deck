@@ -5,16 +5,8 @@ window.DECK_PAGES = [
     "title": "cube 豬仔園區"
   },
   {
-    "file": "02-coffee.html",
-    "title": "08:30 咖啡，開工"
-  },
-  {
-    "file": "03-messages.html",
-    "title": "10:00 訊息一直來"
-  },
-  {
-    "file": "04-boom.html",
-    "title": "11:30 爆炸"
+    "file": "02-pain-messages.html",
+    "title": "我正在開發，訊息卻一直跳進來"
   },
   {
     "file": "05-workflow.html",
