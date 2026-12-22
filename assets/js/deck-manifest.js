@@ -18,7 +18,8 @@ window.DECK_PAGES = [
   },
   {
     "file": "05-breeds.html",
-    "title": "豬仔品種圖鑑"
+    "title": "豬仔品種圖鑑",
+    "hidden": true
   },
   {
     "file": "06-board.html",
