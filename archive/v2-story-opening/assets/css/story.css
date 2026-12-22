@@ -1,0 +1,143 @@
+/* story.css — CC豬仔園區故事線元件（載入於 deck.css 之後） */
+
+/* ---------- <cc-pig> ---------- */
+cc-pig{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:var(--pz,120px)}
+cc-pig .pz-art{display:block;width:100%;aspect-ratio:132/146}
+cc-pig .pz-tag{font-size:max(13px,calc(var(--pz,120px)*.12));font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--border);border-radius:999px;padding:2px 10px;white-space:nowrap}
+cc-pig svg *{transform-box:fill-box}
+.pz-body{transform-origin:center bottom;animation:pz-hop 2.4s ease-in-out infinite}
+.pz-bolt,.pz-laptop,.pz-zzz,.pz-done,.pz-need,.ec,.ex,.pz-q{display:none}
+cc-pig[breed=luna] .pz-q{display:inline}
+
+/* 品種個性 */
+cc-pig[breed=luna] .pz-body{animation:pz-derp 2.2s ease-in-out infinite}
+cc-pig[breed=luna] .pz-q{transform-origin:center;animation:pz-float 1.8s ease-in-out infinite}
+.pz-drool{transform-origin:center top;animation:pz-drip 2.2s ease-in infinite}
+.pz-sun{transform-origin:center;animation:spin 8s linear infinite}
+cc-pig[breed=sol] .pz-body{animation:pz-nod 2.6s ease-in-out infinite}
+cc-pig[breed=codex] .pz-body{animation:pz-hop 1.6s ease-in-out infinite}
+cc-pig[breed=copilot] .pz-head{transform-origin:center bottom;animation:pz-scan 3s ease-in-out infinite}
+
+/* 狀態 */
+cc-pig[state=run] .pz-laptop{display:inline}
+cc-pig[state=run] .pz-body{animation:pz-busy .45s ease-in-out infinite}
+.pz-type{transform-origin:left center;animation:pz-typing 1s steps(5) infinite}
+cc-pig[state=done] .pz-done{display:inline}
+cc-pig[state=done] .pz-body{animation:pz-joy 1.2s ease-in-out infinite}
+cc-pig[state=need] .pz-need{display:inline}
+cc-pig[state=need] .pz-pop{transform-origin:center;animation:needp 1s ease-in-out infinite}
+.pz-done .pz-pop{transform-origin:center;animation:pop .5s both}
+cc-pig[state=slack] .eo,cc-pig[state=zap] .eo{display:none}
+cc-pig[state=slack] .ec{display:inline}
+cc-pig[state=slack] .pz-zzz{display:inline}
+cc-pig[state=slack] .pz-q{display:none}
+cc-pig[state=slack] .pz-body{animation:pz-breathe 3s ease-in-out infinite}
+.pz-zzz text{transform-origin:center;animation:pz-z 2.4s ease-in-out infinite}
+.pz-zzz text:nth-child(2){animation-delay:.4s}.pz-zzz text:nth-child(3){animation-delay:.8s}
+cc-pig[state=zap] .ex,cc-pig[state=zap] .pz-bolt{display:inline}
+cc-pig[state=zap] .pz-q{display:none}
+cc-pig[state=zap] .pz-body{animation:pz-shock .12s linear infinite}
+cc-pig[state=zap] .pz-skin,cc-pig[state=zap] .pz-skin2{animation:pz-flash .24s steps(2) infinite}
+cc-pig[state=zap] .pz-bolt{animation:pz-flicker .3s steps(2) infinite}
+cc-pig[state=idle] .pz-tag,cc-pig[state=run] .pz-tag{opacity:1}
+cc-pig[state=slack] .pz-tag{opacity:.75}
+
+@keyframes pz-hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes pz-derp{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-2px)}}
+@keyframes pz-nod{0%,70%,100%{transform:none}80%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
+@keyframes pz-scan{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes pz-busy{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pz-typing{0%{transform:scaleX(.2)}100%{transform:scaleX(1)}}
+@keyframes pz-joy{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes pz-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.95)}}
+@keyframes pz-z{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes pz-shock{0%{transform:translate(-3px,0) rotate(-2deg)}50%{transform:translate(3px,-2px) rotate(2deg)}100%{transform:translate(-3px,0)}}
+@keyframes pz-flash{0%{fill:#FFF3A0}100%{fill:#F9C9BF}}
+@keyframes pz-flicker{0%{opacity:1}100%{opacity:.35}}
+@keyframes pz-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+@keyframes pz-drip{0%,50%{transform:scaleY(.4);opacity:1}90%{transform:scaleY(1.4) translateY(4px);opacity:1}100%{opacity:0}}
+
+/* ---------- <cc-engineer> ---------- */
+cc-engineer{display:inline-block;width:var(--eng,160px);aspect-ratio:124/206}
+cc-engineer svg *{transform-box:fill-box}
+cc-engineer [class^=m-]{display:none}
+cc-engineer[mood=happy] .m-happy,cc-engineer[mood=focus] .m-focus,cc-engineer[mood=panic] .m-panic,cc-engineer[mood=smug] .m-smug{display:inline}
+.eng-steam{animation:eng-steam 2s ease-in-out infinite}
+cc-engineer[mood=panic] .eng-body{transform-origin:center bottom;animation:pz-shock .18s linear infinite}
+.eng-sweat{transform-origin:center top;animation:pz-drip 1.2s ease-in infinite}
+.eng-spark{transform-origin:center bottom;animation:pz-flicker .25s steps(2) infinite}
+@keyframes eng-steam{0%{opacity:0;transform:translateY(4px)}50%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+
+/* ---------- 一天時鐘 ---------- */
+.dayclock{position:absolute;right:76.8px;top:60px;display:flex;align-items:center;gap:14px;z-index:3}
+.dayclock b{background:var(--ink);color:var(--yellow);font-size:17px;padding:3px 12px;border-radius:8px;font-variant-numeric:tabular-nums}
+.dayline{position:relative;width:220px;height:4px;border-radius:2px;background:linear-gradient(90deg,#FFD966,#E0A63A 60%,#8A5A00)}
+.dayline i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#FFD966;border:2.5px solid var(--ink)}
+body.dark .dayclock b{background:var(--yellow);color:var(--yTxt)}
+
+/* ---------- 常用積木 ---------- */
+.todo-shot{display:grid;place-items:center;align-content:center;gap:6px;border:2.5px dashed #A9A59D;border-radius:12px;background:repeating-linear-gradient(135deg,#fff 0 14px,#F4F2EC 14px 28px);color:var(--muted);text-align:center;font-size:17px;padding:12px}
+.todo-shot b{font-size:20px;color:var(--ink)}
+body.dark .todo-shot{background:repeating-linear-gradient(135deg,#33373E 0 14px,#2D3036 14px 28px);border-color:#77746D;color:#C9C5BD}
+body.dark .todo-shot b{color:#fff}
+.say{background:#fff;border:2px solid var(--border);border-radius:18px;padding:10px 18px;font-size:22px;font-weight:700;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.say.y{background:var(--yellow);border-color:var(--yLine);color:var(--yTxt)}
+.say.d{background:var(--ink);border-color:var(--ink);color:#fff}
+.lead{margin:0;font-size:24px;line-height:1.6;color:var(--body)}
+.lead b{color:var(--ink)}
+.big{font-size:64px;font-weight:700;line-height:1.1;color:var(--ink);margin:0}
+.toast2{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--border);border-left:6px solid var(--orange);border-radius:10px;padding:10px 14px;box-shadow:0 6px 16px rgba(0,0,0,.1);font-size:17px;color:var(--body)}
+.toast2 b{color:var(--ink);white-space:nowrap}
+.toast2 .msrc{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.msrc.sl{background:#4A154B}.msrc.tm{background:#4B53BC}.msrc.ml{background:#B8650A}.msrc.pn{background:#2F7D4F}
+.badge-count{display:grid;place-items:center;min-width:78px;height:78px;padding:0 14px;border-radius:39px;background:#B3261E;color:#fff;font-size:36px;font-weight:700;box-shadow:0 0 0 6px var(--bg)}
+.boom{display:grid;place-items:center;text-align:center;font-weight:700;color:#fff}
+.f.on.shake{animation:shake .5s 2}
+.fence{position:absolute;border:8px solid #D8B48A;border-radius:22px;background:#FFF6DA;box-shadow:inset 0 0 0 3px #8A6A45,0 0 0 3px #8A6A45}
+.fence .sign{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:var(--ink);color:var(--yellow);font-weight:700;font-size:18px;padding:4px 16px;border-radius:8px;white-space:nowrap}
+.pigrow{display:flex;align-items:flex-end;justify-content:space-around}
+.eqn{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;color:var(--ink)}
+.eqn i{font-style:normal;color:var(--orange);font-size:34px}
+.eqbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:200px;height:220px;background:#fff;border:2px solid var(--border);border-radius:16px;padding:12px}
+.eqbox small{font-size:16px;color:var(--muted2);font-weight:400}
+.breed{background:#fff;border:2px solid var(--border);border-radius:16px;padding:14px 14px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.breed h3{margin:0;font-size:24px;color:var(--ink)}
+.breed .mdl{font-size:15px;font-weight:700;color:var(--brown);background:var(--cream);border-radius:999px;padding:2px 12px}
+.breed p{margin:0;font-size:16px;line-height:1.5;color:var(--muted2)}
+.breed .use{font-size:16px;color:var(--ink);font-weight:700}
+.tagline{font-size:20px;color:var(--muted)}
+.pzlegend{display:flex;flex-direction:column;gap:12px}
+.pzlegend div{display:flex;align-items:center;gap:12px;font-size:19px;color:var(--body)}
+.pzlegend b{min-width:84px;color:var(--ink)}
+.homebtn{font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--yLine);border-radius:20px;padding:7px 20px;cursor:pointer}
+.homebtn:hover,.homebtn:focus-visible{background:var(--yellow);outline:none}
+.zap-hit{font-size:46px;font-weight:700;color:#B3261E;letter-spacing:2px;transform:rotate(-6deg)}
+.sun{border-radius:50%;background:radial-gradient(circle,#FFD966 0 55%,rgba(255,217,102,0) 70%)}
+
+/* ---------- 頁面積木 ---------- */
+.gate{overflow:hidden;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.gate img{display:block;width:100%;height:100%;object-fit:cover}
+.flow{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:22px 18px 66px;background:var(--bg)}
+.fcol{display:flex;flex-direction:column;align-items:center;padding:18px 4px;border-radius:10px;background:#fff;border:2px solid var(--border);text-align:center}
+.fcol b{font-size:22px;color:var(--ink)}
+.fcol p{margin:6px 0 auto;font-size:16px;color:var(--muted)}
+.fcol.me{border:2px dashed var(--yLine);background:var(--cream)}
+.fcol.ai{border-color:#8E7CC3;background:#F1EDFA}
+.flegend{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:center;gap:16px;font-size:17px;font-weight:700}
+.flegend span{padding:3px 16px;border-radius:16px}
+.flegend .me{background:var(--yellow);color:var(--yTxt)}.flegend .ai{background:#8E7CC3;color:#fff}
+.gate .door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#8A6A45 0 10px,#D8B48A 10px 46px);transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+.gate .door.l{left:0;border-right:3px solid #5E4630}.gate .door.r{right:0;border-left:3px solid #5E4630}
+.gate.cur .door.l{transform:translateX(-101%)}.gate.cur .door.r{transform:translateX(101%)}
+.gate .gsign{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--yellow);font-size:34px;font-weight:700;padding:12px 30px;border-radius:12px;border:3px solid #8A6A45;transition:opacity .4s}
+.gate .gsign small{font-size:15px;color:#D6D3CC;font-weight:400}
+.gate.cur .gsign{opacity:0}
+cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-offset:4px;animation:pulse 1s infinite}
+.dusk{background:linear-gradient(180deg,#FFE3B0 0%,#FCEBD0 45%,#F7F5F0 80%)}
+.sun.setting{animation:sunset 6s ease-in-out forwards}
+@keyframes sunset{from{transform:translateY(-40px)}to{transform:translateY(120px)}}
+
+@media (prefers-reduced-motion:reduce){
+  cc-pig *,cc-engineer *,.f.on.shake,.sun.setting,cc-pig.suspect.cur .pz-art{animation:none!important}
+  .gate .door{transition:none}
+}
