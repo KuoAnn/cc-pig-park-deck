@@ -9,6 +9,10 @@ window.DECK_PAGES = [
     "title": "我正在開發，訊息卻一直跳進來"
   },
   {
+    "file": "03-daily-asks.html",
+    "title": "工程師一天要接的事"
+  },
+  {
     "file": "04-workflow.html",
     "title": "還好我有看板自動化工作流"
   },
