@@ -17,8 +17,9 @@
 <div id="viewport"><div id="stage">
 <section class="slide" data-steps="7" data-time="15:00" data-day="0.65" aria-label="15:00 任務交接站：從 Slack 進件到驗收結案的工作流">
   <div class="abs pills" style="left:76.8px;top:40px"><span class="pl y">工作流</span><span class="pl d">任務交接站</span><span class="pl">POC 情境示意</span></div>
-  <h2 class="abs ttl" style="left:76.8px;top:86px;width:1126.4px;font-size:36px">15:00　任務交接站：<em>我顧頭尾，豬仔跑中間</em></h2>
-  <iframe id="board" class="abs shot" src="../assets/demo/automation-board.html?embed" title="任務交接站動畫：待處理、待派工、執行中、待驗收、已完成五欄看板" tabindex="-1" style="left:40px;top:150px;width:1200px;height:550px;border:0;pointer-events:none"></iframe>
+  <h2 id="actTitle" class="abs ttl" aria-live="polite" style="left:76.8px;top:80px;width:1126.4px;font-size:36px;line-height:50px">15:00　任務交接站</h2>
+  <p id="actSub" class="abs" style="left:76.8px;top:129px;width:1126.4px;margin:0;font-size:20px;line-height:28px;color:var(--body)"></p>
+  <iframe id="board" class="abs shot" src="../assets/demo/automation-board.html?embed" title="任務交接站動畫：待處理、待派工、執行中、待驗收、已完成五欄看板" tabindex="-1" style="left:40px;top:166px;width:1200px;height:534px;border:0;pointer-events:none"></iframe>
 </section>
 </div></div>
 
@@ -26,11 +27,30 @@
 // 每一步對應看板動畫的一幕；iframe 不收滑鼠與鍵盤，導航仍由 deck.js 處理
 (() => {
   const board = document.getElementById("board");
+  const title = document.getElementById("actTitle"), sub = document.getElementById("actSub");
+  // 每一幕的 [誰負責, 標題, 說明]，與 automation-board.html 的八幕順序一致
+  const ACTS = [
+    ["自動", "Slack 訊息變成卡片", "七則需求自動建卡，飛進「待處理」；黃線是行內實例"],
+    ["我", "補充條件，按下派工", "我只補需求細節，卡片就送進「待派工」"],
+    ["自動", "查分派表，配豬配技能", "依任務類型決定 Agent、模型、推理強度與技能"],
+    ["現況", "工程師一天要接的事", "題目很多種，走同一條工作流，只是配不同的豬和技能"],
+    ["豬仔", "App 模擬需求，一路做到回覆草稿", "建測資、確認 App 畫面、寫好草稿，我確認才送出"],
+    ["我", "驗收：通過，或退件", "「轉帳防詐冷靜期」不過，附上修正意見退回「待派工」"],
+    ["自動", "小修改，換便宜的豬重做", "只是 UI 微調，自動降級快速修完，送回「待驗收」"],
+    ["總結", "全部結案：我顧頭尾，豬仔跑中間", "人專注在待處理與待驗收，中間的調度與執行自動完成"]
+  ];
+  const showAct = (i) => {
+    const [who, name, desc] = ACTS[i];
+    const em = document.createElement("em");
+    em.textContent = name;
+    title.replaceChildren(`${i + 1}/${ACTS.length}　${who}｜`, em);
+    sub.textContent = desc;
+  };
   let act = 0;
   // 載入順序不固定：load 與 deck:step 都送一次，先到的若 iframe 未就緒會被忽略
   const send = () => board.contentWindow.postMessage({ type: "board:act", act }, "*");
   board.addEventListener("load", send);
-  document.addEventListener("deck:step", (e) => { act = e.detail.step; send(); });
+  document.addEventListener("deck:step", (e) => { act = e.detail.step; showAct(act); send(); });
 })();
 </script>
 
