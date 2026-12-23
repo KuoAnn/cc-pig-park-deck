@@ -469,7 +469,7 @@ body.dark #counter{color:#77746D}
 .wtoast p .who{color:#fff;font-weight:700}
 .wtoast.r-pm p{color:#F1DFC2}.wtoast.r-pm small{color:#D9BE93}
 .wtoast.r-rd p{color:#D3DDEB}.wtoast.r-rd small{color:#A9BAD3}
-/* 一天要接的事：右上一隻豬、第三列一個技能（一問一豬一技）；被選中的那張加黃框；最後一格是虛線的「還有…」；標題右邊是公式 */
+/* 一天要接的雜事：右上一隻豬、第三列一個技能（一問一豬一技）；被選中的那張加黃框；最後一格是虛線的「還有…」；標題右邊是公式 */
 .wtoast.ask p{-webkit-line-clamp:2}
 .wtoast .askpig{position:absolute;right:10px;top:-30px;line-height:0}
 .askeq{display:flex;align-items:center;justify-content:flex-end;gap:8px}
