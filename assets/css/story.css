@@ -127,9 +127,9 @@ body.dark .todo-shot b{color:#fff}
 .gate{overflow:hidden;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .gate img{display:block;width:100%;height:100%;object-fit:cover}
 .flow{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:22px 18px 66px;background:var(--bg)}
-.fcol{display:flex;flex-direction:column;align-items:center;padding:18px 4px;border-radius:10px;background:#fff;border:2px solid var(--border);text-align:center}
+.fcol{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 4px;border-radius:10px;background:#fff;border:2px solid var(--border);text-align:center}
 .fcol b{font-size:22px;color:var(--ink)}
-.fcol p{margin:6px 0 auto;font-size:16px;color:var(--muted)}
+.fcol p{margin:6px 0 26px;font-size:16px;color:var(--muted)}
 .fcol.me{border:2px dashed var(--yLine);background:var(--cream)}
 .fcol.ai{border-color:#8E7CC3;background:#F1EDFA}
 .flegend{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:center;gap:16px;font-size:17px;font-weight:700}
