@@ -469,8 +469,11 @@ body.dark #counter{color:#77746D}
 .wtoast p .who{color:#fff;font-weight:700}
 .wtoast.r-pm p{color:#F1DFC2}.wtoast.r-pm small{color:#D9BE93}
 .wtoast.r-rd p{color:#D3DDEB}.wtoast.r-rd small{color:#A9BAD3}
-/* 一天要接的事：訊息卡第三列放會用到的技能；被選中的那張加黃框；最後一格是虛線的「還有…」 */
-.wtoast.ask p{-webkit-line-clamp:1}
+/* 一天要接的事：右上一隻豬、第三列一個技能（一問一豬一技）；被選中的那張加黃框；最後一格是虛線的「還有…」；標題右邊是公式 */
+.wtoast.ask p{-webkit-line-clamp:2}
+.wtoast .askpig{position:absolute;right:10px;top:-30px;line-height:0}
+.askeq{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.askeq i{font-style:normal;font-weight:700;font-size:26px;color:var(--orange)}
 .wtoast.ask code{grid-area:3/1/4/3;justify-self:start;margin-top:5px;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .wtoast.cur>div{box-shadow:0 0 0 4px var(--yellow),0 12px 28px rgba(0,0,0,.28)}
 .askmore{display:grid;place-items:center;text-align:center;border:2px dashed #B9B3A6;border-radius:12px;color:var(--muted);font-size:17px;font-weight:700;line-height:1.6}

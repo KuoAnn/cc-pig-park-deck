@@ -15,29 +15,31 @@
 </head>
 <body>
 <div id="viewport"><div id="stage">
-<section class="slide" data-steps="2" aria-label="工程師一天要接的事：題目很多種，豬仔帶的技能不同">
-  <div class="abs pills" style="left:76.8px;top:53.8px"><span class="pl y">現況</span><span class="pl">題目不同・技能不同</span></div>
+<section class="slide" data-steps="3" aria-label="工程師一天要接的事：一問一豬一技，每則問題配一隻豬和一個技能，交付回覆草稿">
+  <div class="abs pills" style="left:76.8px;top:53.8px"><span class="pl y">現況</span><span class="pl">派工：一問一豬一技</span></div>
   <h2 class="abs ttl" style="left:76.8px;top:102.4px;width:1126.4px">工程師<em>一天要接的事</em></h2>
-  <!-- 原本是任務交接站動畫的第 1 步；卡片沿用第二頁訊息的配色（PM 棕、QA 綠、RD 藍），下面一行是會用到的技能 -->
-  <div class="abs wtoast ask r-pm f" data-s="1" data-fx="right" data-d="0.0" style="left:76.8px;top:196px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">PM</i><b>查客訴</b><p>客戶說有 100 萬，App 卻顯示 0 元？</p><code>cube-customer-compliant-skill</code></div></div>
-  <div class="abs wtoast ask r-pm f" data-s="1" data-fx="right" data-d="1.2" style="left:459.6px;top:196px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">PM</i><b>看 PRD</b><p>權益方案 PRD 今天可以幫看一下嗎？</p><code>cube-prd-impact</code></div></div>
-  <div class="abs wtoast ask r-qa f" data-s="1" data-fx="right" data-d="2.4" data-cur="2" data-hold="1" style="left:842.4px;top:196px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">QA</i><b>模擬測資</b><p>理財講堂標題改成「歐印台積電」</p><code>cube-mock-case</code></div></div>
-  <div class="abs wtoast ask r-qa f" data-s="1" data-fx="right" data-d="3.6" style="left:76.8px;top:342px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">QA</i><b>產測報</b><p>回歸測試要一份測試報告</p><code>graylog-test-report</code></div></div>
-  <div class="abs wtoast ask r-rd f" data-s="1" data-fx="right" data-d="4.8" style="left:459.6px;top:342px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">RD</i><b>查業務邏輯</b><p>台股申購那支 API 現在回什麼？</p><code>mmb-knowledge</code></div></div>
-  <div class="abs wtoast ask r-rd f" data-s="1" data-fx="right" data-d="6.0" style="left:842.4px;top:342px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">RD</i><b>盤點 → 開發</b><p>「可用額度」改讀新欄位，影響多大？</p><code>mmb-knowledge → cube-dev-start</code></div></div>
-  <div class="abs wtoast ask r-rd f" data-s="1" data-fx="right" data-d="7.2" style="left:76.8px;top:488px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">RD</i><b>Code Review</b><p>轉帳流程的 PR 發了，幫看一下</p><code>驗收豬（Copilot）</code></div></div>
-  <div class="abs wtoast ask r-pm f" data-s="1" data-fx="right" data-d="8.4" style="left:459.6px;top:488px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">PM</i><b>上線確認・追進度</b><p>上線前要再確認，現在到哪了？</p><code>回覆草稿，我確認後送出</code></div></div>
-  <div class="abs askmore f" data-s="2" data-fx="up" style="left:842.4px;top:488px;width:360.8px;height:128px">還有自己的 Sprint 開發、臨時會議、<br>同一題的追問……種類可以一直加</div>
-  <span class="abs pl y f" data-s="2" data-fx="pop" style="left:1053.2px;top:179px;z-index:4">這次示範這題</span>
+  <!-- 卡片沿用第二頁訊息的配色（PM 棕、QA 綠、RD 藍）；第 2 步每張配上一隻豬（右上）和一個技能（下面一行），第 3 步豬做完、交付回覆草稿（原「派工：一問一豬一技」頁濃縮進來） -->
+  <div class="abs askeq" role="img" aria-label="一問加一豬加一技，等於回覆草稿，我確認送出" style="left:560px;top:119.5px;width:643.2px"><span class="pl cr f" data-s="2" data-fx="pop" data-d="0">一問</span><i class="f" data-s="2" data-d="1">＋</i><span class="pl cr f" data-s="2" data-fx="pop" data-d="2">一豬</span><i class="f" data-s="2" data-d="3">＋</i><span class="pl cr f" data-s="2" data-fx="pop" data-d="4">一技</span><i class="f" data-s="3">＝</i><span class="pl y f" data-s="3" data-fx="pop" data-d="1">回覆草稿，我確認送出</span></div>
+  <div class="abs wtoast ask r-pm f" data-s="1" data-fx="right" data-d="0.0" style="left:76.8px;top:196px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">PM</i><span class="askpig f" data-s="2" data-fx="pop" data-d="0.0"><cc-pig breed="copilot" state="idle" size="62" notag aria-hidden="true" data-states='["idle","idle","run","done"]'></cc-pig></span><b>查客訴</b><p>客戶說有 100 萬，App 卻顯示 0 元？</p><code class="f" data-s="2" data-fx="pop" data-d="0.0">cube-customer-compliant-skill</code></div></div>
+  <div class="abs wtoast ask r-pm f" data-s="1" data-fx="right" data-d="1.2" style="left:459.6px;top:196px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">PM</i><span class="askpig f" data-s="2" data-fx="pop" data-d="0.6"><cc-pig breed="sol" state="idle" size="62" notag aria-hidden="true" data-states='["idle","idle","run","done"]'></cc-pig></span><b>看 PRD</b><p>權益方案 PRD 今天可以幫看一下嗎？</p><code class="f" data-s="2" data-fx="pop" data-d="0.6">cube-prd-impact</code></div></div>
+  <div class="abs wtoast ask r-qa f" data-s="1" data-fx="right" data-d="2.4" data-cur="3" data-hold="1" style="left:842.4px;top:196px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">QA</i><span class="askpig f" data-s="2" data-fx="pop" data-d="1.2"><cc-pig breed="codex" state="idle" size="62" notag aria-hidden="true" data-states='["idle","idle","run","done"]'></cc-pig></span><b>模擬測資</b><p>理財講堂標題改成「歐印台積電」</p><code class="f" data-s="2" data-fx="pop" data-d="1.2">cube-mock-case</code></div></div>
+  <div class="abs wtoast ask r-qa f" data-s="1" data-fx="right" data-d="3.6" style="left:76.8px;top:354px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">QA</i><span class="askpig f" data-s="2" data-fx="pop" data-d="1.8"><cc-pig breed="codex" state="idle" size="62" notag aria-hidden="true" data-states='["idle","idle","run","done"]'></cc-pig></span><b>產測報</b><p>回歸測試要一份測試報告</p><code class="f" data-s="2" data-fx="pop" data-d="1.8">graylog-test-report</code></div></div>
+  <div class="abs wtoast ask r-rd f" data-s="1" data-fx="right" data-d="4.8" style="left:459.6px;top:354px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">RD</i><span class="askpig f" data-s="2" data-fx="pop" data-d="2.4"><cc-pig breed="luna" state="idle" size="62" notag aria-hidden="true" data-states='["idle","idle","run","done"]'></cc-pig></span><b>查業務邏輯</b><p>台股申購那支 API 現在回什麼？</p><code class="f" data-s="2" data-fx="pop" data-d="2.4">mmb-knowledge</code></div></div>
+  <div class="abs wtoast ask r-rd f" data-s="1" data-fx="right" data-d="6.0" style="left:842.4px;top:354px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">RD</i><span class="askpig f" data-s="2" data-fx="pop" data-d="3.0"><cc-pig breed="sol" state="idle" size="62" notag aria-hidden="true" data-states='["idle","idle","run","done"]'></cc-pig></span><b>盤點 → 開發</b><p>「可用額度」改讀新欄位，影響多大？</p><code class="f" data-s="2" data-fx="pop" data-d="3.0">mmb-knowledge → cube-dev-start</code></div></div>
+  <div class="abs wtoast ask r-rd f" data-s="1" data-fx="right" data-d="7.2" style="left:76.8px;top:512px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">RD</i><span class="askpig f" data-s="2" data-fx="pop" data-d="3.6"><cc-pig breed="copilot" state="idle" size="62" notag aria-hidden="true" data-states='["idle","idle","run","done"]'></cc-pig></span><b>Code Review</b><p>轉帳流程的 PR 發了，幫看一下</p><code class="f" data-s="2" data-fx="pop" data-d="3.6">驗收豬（Copilot）</code></div></div>
+  <div class="abs wtoast ask r-pm f" data-s="1" data-fx="right" data-d="8.4" style="left:459.6px;top:512px;width:360.8px;height:128px"><div style="--r:0deg"><i class="tav">PM</i><span class="askpig f" data-s="2" data-fx="pop" data-d="4.2"><cc-pig breed="luna" state="idle" size="62" notag aria-hidden="true" data-states='["idle","idle","run","done"]'></cc-pig></span><b>上線確認・追進度</b><p>上線前要再確認，現在到哪了？</p><code class="f" data-s="2" data-fx="pop" data-d="4.2">回覆草稿，我確認後送出</code></div></div>
+  <div class="abs askmore f" data-s="3" data-fx="up" style="left:842.4px;top:512px;width:360.8px;height:128px">還有自己的 Sprint 開發、臨時會議、<br>同一題的追問……種類可以一直加</div>
+  <span class="abs pl y f" data-s="3" data-fx="pop" data-d="2" style="left:906px;top:172px;z-index:4">這次示範這題</span>
 </section>
 </div></div>
 
 <!-- 備忘稿：純文字，換行照原樣顯示（按 N 開啟） -->
 <script type="text/plain" id="speaker-notes">
-【0:20–0:35】
+【0:20–0:50】
 早上那些訊息，攤開來就是這些。
-（→）查客訴、看 PRD、要測資、要測報、問業務邏輯、盤點開發、Code Review、追上線進度——題目不同，豬仔要帶的技能也不同。
-（→）還有自己的 Sprint 開發、臨時會議、同一題的追問，種類可以一直加。等一下用「模擬測資」這題，走一遍看板工作流。
+（→）查客訴、看 PRD、要測資、要測報、問業務邏輯、盤點開發、Code Review、追上線進度——題目每則都不一樣。
+（→）派工原則很簡單：一問、一豬、一技。一則問題開一個分頁，指定一隻豬，再配一個技能當裝備。像台股申購 API 給笨笨豬配查業務邏輯、模擬資料給工頭豬配模擬測資、PRD 給學霸豬、Code Review 給驗收豬。技能都是科內知識整理成的 skill，持續累積中。
+（→）豬做完，我拿到的是回覆草稿，只要確認送出。種類還可以一直加；等一下用「模擬測資」這題，走一遍看板工作流。
 </script>
 </body>
 </html>
