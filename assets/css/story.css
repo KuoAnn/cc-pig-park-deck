@@ -60,6 +60,13 @@ cc-pig[state=slack] .pz-tag{opacity:.75}
 /* ---------- <cc-engineer> ---------- */
 cc-engineer{display:inline-block;width:var(--eng,160px);aspect-ratio:124/206}
 cc-engineer[look=chibi],cc-engineer[look=dev]{aspect-ratio:132/146}
+/* look="dev" 的小動作：預設打字（頭跟著敲鍵盤輕點、偶爾歪頭，筆電燈閃）；act="check" 左右看、檢查 */
+cc-engineer[look=dev] .eng-head{transform-origin:center bottom;animation:eng-type 2.7s ease-in-out infinite}
+cc-engineer[look=dev] .eng-led{animation:pz-flicker .45s steps(2) infinite}
+cc-engineer[look=dev][act=check] .eng-head{animation:eng-check 3s ease-in-out infinite}
+cc-engineer[look=dev][act=check] .eng-led{animation:none}
+@keyframes eng-type{0%,30%,60%,100%{transform:none}15%,45%{transform:translateY(3px)}75%{transform:rotate(5deg)}90%{transform:rotate(-3deg)}}
+@keyframes eng-check{0%,100%{transform:rotate(-8deg)}40%,60%{transform:rotate(8deg)}}
 cc-engineer svg *{transform-box:fill-box}
 cc-face{display:inline-block;width:var(--face,80px);aspect-ratio:200/210}
 cc-engineer [class^=m-]{display:none}

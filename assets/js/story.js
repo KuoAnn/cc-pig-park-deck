@@ -7,7 +7,7 @@
  *   data-states：依頁內步數切換 state（超出長度沿用最後一個）
  *
  * <cc-engineer mood="happy|focus|panic|smug" prop="mug crook zapper bag" size="160" look="chibi" data-moods='["focus","panic"]'>
- *   look="dev"：第二頁那位工程師（扁平半身像，只有開心臉），prop="laptop" 加筆電
+ *   look="dev"：第二頁那位工程師（扁平半身像，只有開心臉），prop="laptop" 加筆電；預設在打字（點頭、筆電燈閃），act="check" 改成左右看、檢查
  *
  * <cc-face hair="short|spiky|crew|messy|sweep|quiff|tall|high|part|bowl|fringe|curly|slick|long|middle" color="#2B2E33"
  *          glasses="round|rect" mask beard="goatee|full" mouth="smile|grin|calm" chubby size="80">：成員頭像，只有頭
@@ -209,7 +209,7 @@
       <ellipse cx="212" cy="324" rx="11" ry="6" fill="#EE9F8E" opacity=".5"/><ellipse cx="288" cy="324" rx="11" ry="6" fill="#EE9F8E" opacity=".5"/>
     </g>
     ${props.includes("laptop") ? `<rect x="158" y="410" width="184" height="96" rx="10" fill="#C9C4B8"/>
-    <rect x="238" y="446" width="24" height="24" rx="6" fill="#FFD966"/>
+    <rect class="eng-led" x="238" y="446" width="24" height="24" rx="6" fill="#FFD966"/>
     <rect x="142" y="497" width="216" height="11" rx="5.5" fill="#B5AFA2"/>` : ""}
   </g>
 </svg>`;
