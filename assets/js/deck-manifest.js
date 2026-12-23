@@ -17,20 +17,16 @@ window.DECK_PAGES = [
     "title": "還好我有看板自動化工作流"
   },
   {
-    "file": "05-dispatch.html",
-    "title": "14:00 派工：一問一豬一技"
-  },
-  {
-    "file": "06-breeds.html",
+    "file": "05-breeds.html",
     "title": "豬仔品種圖鑑",
     "hidden": true
   },
   {
-    "file": "07-board.html",
+    "file": "06-board.html",
     "title": "15:00 任務交接站：工作流"
   },
   {
-    "file": "08-wrapup.html",
+    "file": "07-wrapup.html",
     "title": "18:00 收工"
   }
 ];

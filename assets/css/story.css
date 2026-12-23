@@ -156,7 +156,7 @@ cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-o
 .sun.setting{animation:sunset 6s ease-in-out forwards}
 @keyframes sunset{from{transform:translateY(-40px)}to{transform:translateY(120px)}}
 
-/* 片尾卡（08-wrapup）：黃色星星一圈圈往外擴散；色帶兩色交替，縮放 1/0.75² 剛好接回同色，所以能無縫循環 */
+/* 片尾卡（07-wrapup）：黃色星星一圈圈往外擴散；色帶兩色交替，縮放 1/0.75² 剛好接回同色，所以能無縫循環 */
 .starburst .a{fill:#FFD54F;stroke:#FFD54F;stroke-linejoin:round}
 .starburst .b{fill:#F6A800;stroke:#F6A800;stroke-linejoin:round}
 .starburst .zoom{transform-origin:640px 330px;animation:star-zoom 7s linear infinite}
