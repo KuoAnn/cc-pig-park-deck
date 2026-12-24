@@ -15,7 +15,7 @@
 </head>
 <body>
 <div id="viewport"><div id="stage">
-<section class="slide" data-steps="1" aria-label="18:00 收工：一天又平安的過去了，感謝 CC豬仔的努力">
+<section class="slide" data-steps="2" aria-label="18:00 收工：一天又平安的過去了，感謝 CC豬仔的努力">
   <!-- 片尾卡：一圈圈黃色星星往外擴散，三隻豬（笨笨豬、工頭豬、驗收豬）飛進來，再打上那句話 -->
   <svg class="abs starburst" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="inset:0;width:1280px;height:720px">
     <rect width="1280" height="720" class="b"/>
@@ -51,6 +51,26 @@
   <div class="abs f" data-s="0" data-fx="pop" data-d="3" style="left:820px;top:200px"><div class="fly" style="--tilt:11deg;animation-delay:-0.7s"><cc-pig breed="copilot" state="done" size="310" notag aria-hidden="true"></cc-pig></div></div>
   <div class="abs f" data-s="0" data-fx="pop" data-d="1" style="left:460px;top:62px"><div class="fly" style="--tilt:0deg;animation-delay:-1.4s"><cc-pig breed="codex" state="done" size="360" notag aria-hidden="true"></cc-pig></div></div>
   <p class="abs outro f" data-s="1" data-fx="up" style="left:0;top:512px;width:1280px">「一天又平安的過去了，<br>感謝 CC豬仔的努力！」</p>
+  <!-- 準時下班：從上面那句話圓形展開；時鐘跳到 18:00 → 工程師走出公司大門 → 打上標題；定格畫面就是各元素的原始位置 -->
+  <div class="abs f offwork" data-s="2" role="img" aria-label="時鐘跳到 18:00，工程師提著公事包走出公司，豬仔在門口揮別：準時下班！">
+    <svg class="abs" viewBox="0 0 1280 720" width="1280" height="720" style="inset:0" aria-hidden="true">
+      <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2F5B"/><stop offset=".5" stop-color="#8A4A78"/><stop offset=".82" stop-color="#F08A4B"/></linearGradient></defs>
+      <rect width="1280" height="720" fill="url(#dusk)"/>
+      <circle class="sun" cx="985" cy="500" r="92" fill="#FFD966"/>
+      <g fill="#4A3560"><rect x="430" y="440" width="90" height="150"/><rect x="530" y="370" width="70" height="220"/><rect x="610" y="470" width="110" height="120"/><rect x="730" y="400" width="80" height="190"/><rect x="820" y="460" width="60" height="130"/><rect x="1090" y="420" width="80" height="170"/><rect x="1180" y="350" width="100" height="240"/></g>
+      <rect y="590" width="1280" height="130" fill="#3A3D42"/><rect y="590" width="1280" height="12" fill="#5E5C57"/>
+      <path d="M20 664 H1270" stroke="#FFD966" stroke-width="6" stroke-dasharray="54 36"/>
+      <rect x="60" y="150" width="342" height="440" rx="10" fill="#F1E6D2" stroke="#5E4630" stroke-width="4"/>
+      <rect x="82" y="168" width="298" height="70" rx="10" fill="#2B2E33"/>
+      <g><rect x="92" y="262" width="38" height="44" rx="4" class="w" style="--n:0"/><rect x="152" y="262" width="38" height="44" rx="4" class="w" style="--n:5"/><rect x="212" y="262" width="38" height="44" rx="4" class="w" style="--n:1"/><rect x="272" y="262" width="38" height="44" rx="4" class="w" style="--n:6"/><rect x="332" y="262" width="38" height="44" rx="4" class="w" style="--n:2"/><rect x="92" y="326" width="38" height="44" rx="4" class="w" style="--n:3"/><rect x="152" y="326" width="38" height="44" rx="4" class="w" style="--n:8"/><rect x="212" y="326" width="38" height="44" rx="4" class="w" style="--n:4"/><rect x="272" y="326" width="38" height="44" rx="4" class="w" style="--n:0"/><rect x="332" y="326" width="38" height="44" rx="4" class="w" style="--n:5"/><rect x="92" y="390" width="38" height="44" rx="4" class="w" style="--n:6"/><rect x="152" y="390" width="38" height="44" rx="4" class="w" style="--n:2"/><rect x="212" y="390" width="38" height="44" rx="4" class="w" style="--n:7"/><rect x="272" y="390" width="38" height="44" rx="4" class="w" style="--n:3"/><rect x="332" y="390" width="38" height="44" rx="4" class="w" style="--n:8"/></g>
+      <rect x="196" y="456" width="96" height="134" rx="6" fill="#FFE7A3" stroke="#5E4630" stroke-width="5"/><path d="M244 456 V590" stroke="#5E4630" stroke-width="4"/>
+    </svg>
+    <div class="abs offclock" aria-hidden="true"><span class="t0">17:59</span><span class="t1">18:00</span></div>
+    <div class="abs offpig" style="left:84px;top:478px"><cc-pig breed="luna" state="done" size="104" notag aria-hidden="true"></cc-pig></div>
+    <div class="abs offpig" style="left:304px;top:478px"><cc-pig breed="copilot" state="done" size="104" notag aria-hidden="true"></cc-pig></div>
+    <div class="abs offwalk"><cc-engineer look="chibi" mood="happy" prop="bag" size="230" aria-hidden="true"></cc-engineer></div>
+    <p class="abs offttl">準時下班！</p>
+  </div>
 </section>
 </div></div>
 </body>

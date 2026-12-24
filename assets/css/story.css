@@ -140,6 +140,32 @@ cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-o
 .outro{margin:0;text-align:center;font-size:58px;line-height:1.32;font-weight:700;color:#fff;letter-spacing:2px;z-index:3;
   text-shadow:6.0px 0.0px 0 #5A3600,5.5px 2.3px 0 #5A3600,4.2px 4.2px 0 #5A3600,2.3px 5.5px 0 #5A3600,0.0px 6.0px 0 #5A3600,-2.3px 5.5px 0 #5A3600,-4.2px 4.2px 0 #5A3600,-5.5px 2.3px 0 #5A3600,-6.0px 0.0px 0 #5A3600,-5.5px -2.3px 0 #5A3600,-4.2px -4.2px 0 #5A3600,-2.3px -5.5px 0 #5A3600,-0.0px -6.0px 0 #5A3600,2.3px -5.5px 0 #5A3600,4.2px -4.2px 0 #5A3600,5.5px -2.3px 0 #5A3600,0 8px 0 #5A3600,0 14px 24px rgba(90,54,0,.35)}
 
+/* 準時下班（07-wrapup 最後一步）：圓形展開 → 17:59 跳 18:00 → 工程師走出大門 → 標題；動畫都是「從別處回到原位」，關掉動畫就是定格 */
+.f.offwork{inset:0;z-index:4;overflow:hidden;opacity:1;transform:none;visibility:hidden;clip-path:circle(0 at 50% 82%);transition:clip-path .8s ease-in}
+.f.offwork.on{visibility:visible;clip-path:circle(110% at 50% 82%)}
+.offwork .w{fill:#5B5F78}
+.offwork .sun{transform-box:fill-box}
+.offclock{left:82px;top:168px;width:298px;height:70px;font-size:52px;line-height:70px;font-weight:700;text-align:center;color:var(--yellow);font-variant-numeric:tabular-nums;letter-spacing:3px}
+.offclock span{position:absolute;inset:0}
+.offclock .t0{opacity:0}
+.offwalk{left:660px;top:368px;line-height:0}
+.offttl{left:430px;top:96px;width:800px;margin:0;text-align:center;font-size:120px;line-height:1.25;font-weight:700;letter-spacing:6px;color:var(--yellow);text-shadow:0 6px 0 #2B2100,0 14px 28px rgba(0,0,0,.45)}
+.offwork.on .sun{animation:off-sun 5s ease-out both}
+.offwork.on .w{animation:off-light .3s calc(1.9s + var(--n)*.18s) both}
+.offwork.on .t0{animation:off-t0 1.7s step-end both}
+.offwork.on .t1{animation:off-t1 .5s 1.7s both}
+.offwork.on .offwalk{animation:off-walk 3.2s 2.2s linear both}
+.offwork.on .eng-body>:is(rect,ellipse):nth-child(odd){animation:off-step .4s 2.2s ease-in-out 8}
+.offwork.on .eng-body>:is(rect,ellipse):nth-child(even){animation:off-step .4s 2.4s ease-in-out 7}
+.offwork.on .offttl{animation:off-ttl .6s 5.3s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes off-sun{from{transform:translateY(-130px)}to{transform:none}}
+@keyframes off-light{from{fill:#FFE7A3}to{fill:#5B5F78}}
+@keyframes off-t0{from{opacity:1}to{opacity:0}}
+@keyframes off-t1{0%{opacity:0;transform:scale(1)}40%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:none}}
+@keyframes off-walk{0%{transform:translateX(-530px) scale(.6);opacity:0}8%{opacity:1}25%{transform:translateX(-400px)}100%{transform:none;opacity:1}}
+@keyframes off-step{0%,100%{transform:none}50%{transform:translateY(-9px)}}
+@keyframes off-ttl{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+
 @media (prefers-reduced-motion:reduce){
   cc-pig *,cc-engineer *,cc-pig.suspect.cur .pz-art{animation:none!important}
   .gate .door{transition:none}
