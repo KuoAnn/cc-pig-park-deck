@@ -159,27 +159,29 @@ body.dark #counter{color:#77746D}
 .wtoast p .who{color:#fff;font-weight:700}
 .wtoast.r-pm p{color:#F1DFC2}.wtoast.r-pm small{color:#D9BE93}
 .wtoast.r-rd p{color:#D3DDEB}.wtoast.r-rd small{color:#A9BAD3}
-/* 一天要接的雜事：九張卡先排 3×3（--x/--y），第 3 步（.cur）移到聰明豬／笨笨豬的分流區（--x2/--y2/--h2），分類標籤換成技能 */
+/* 一天要接的雜事：九張卡先排 3×3（--x/--y），第 3 步（.cur）移到聰明豬／笨笨豬／驗收豬的分流區（--x2/--y2/--h2），分類標籤換成技能 */
 .trittl span{position:absolute;inset:0;white-space:nowrap;visibility:hidden}
 .trittl span.cur{visibility:visible}
 .trittl .mess{display:inline-block;margin-left:10px;padding:0 10px;border-radius:10px;background:var(--yellow);color:var(--yTxt);font-size:60px;line-height:70px;transform:rotate(-6deg)}
 .wtoast.ask{left:var(--x);top:var(--y);width:360.8px;height:128px;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),left .7s ease,top .7s ease,width .7s ease,height .7s ease}
-.wtoast.ask.cur{left:var(--x2);top:var(--y2);width:527px;height:var(--h2)}
-.wtoast.ask.cur>div{padding-top:6px;padding-bottom:6px;box-shadow:none}
+.wtoast.ask.cur{left:var(--x2);top:var(--y2);width:344px;height:var(--h2)}
+.wtoast.ask.cur>div{padding:6px 6px 6px 80px;box-shadow:none}
 .wtoast.ask b{font-size:19px}
 .wtoast.ask p{font-size:16px}
+.wtoast.ask.cur p{font-size:15px}
 .tri{padding:2px 12px;border-radius:14px;font-size:16px;font-weight:700;white-space:nowrap}
 .tri.hard{background:var(--yellow);color:var(--yTxt)}
 .tri.easy{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--muted2)}
+.tri.gate{background:#DCE9FA;color:#1F3A5F;box-shadow:inset 0 0 0 1.5px #2F4566}
 .wtoast.ask .tri{grid-area:1/2}
 .wtoast.ask.cur .tri,.wtoast.ask code{display:none}
-.wtoast.ask.cur code{display:block;grid-area:1/2;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;font-size:14px;white-space:nowrap;animation:pop .5s .5s both}
+.wtoast.ask.cur code{display:block;grid-area:3/1/4/3;justify-self:start;margin-top:6px;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;font-size:14px;white-space:nowrap;animation:pop .5s .5s both}
 .wtoast .ok{position:absolute;left:52px;top:calc(50% + 5px);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1E7B34;border:2px solid #fff;color:#fff;font-size:14px;font-weight:700;line-height:1}
-.lane{top:200px;width:551px;height:482px;padding:8px 18px;display:flex;align-items:flex-start;gap:16px;background:#fff;border:2px solid var(--border);border-radius:16px}
+.lane{top:200px;width:360.8px;height:482px;padding:8px 12px;display:flex;align-items:flex-start;gap:10px;background:#fff;border:2px solid var(--border);border-radius:16px}
 .lane>div{flex:1;padding-top:12px}
-.lane h3{margin:0;font-size:28px;line-height:1.3;color:var(--ink)}
-.lane p{margin:0;font-size:20px;line-height:1.5;font-weight:700;color:var(--brown)}
-.lane .tri{margin-top:18px;font-size:18px}
+.lane h3{display:flex;align-items:center;justify-content:space-between;margin:0;font-size:25px;line-height:1.3;white-space:nowrap;color:var(--ink)}
+.lane p{margin:0;font-size:18px;line-height:1.5;font-weight:700;color:var(--brown)}
+.lane .tri{font-size:16px;line-height:1.5}
 .say{left:772px;top:74px;width:306px;padding:14px 20px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;font-size:20px;line-height:1.5;font-weight:700;color:var(--ink);visibility:hidden}
 .say.cur{visibility:visible;animation:mood-in .4s cubic-bezier(.2,.9,.3,1.3);transform-origin:right center}
 .say::after{content:"";position:absolute;right:-10px;top:50%;width:15px;height:15px;margin-top:-9px;background:#fff;border:solid var(--ink);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
