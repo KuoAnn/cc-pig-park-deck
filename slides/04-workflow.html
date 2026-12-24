@@ -15,22 +15,29 @@
 </head>
 <body>
 <div id="viewport"><div id="stage">
-<section class="slide" data-steps="3" data-dark aria-label="整合導入看板自動化工作流：打開園區大門，工程師只專注待處理與待驗收，其他由 AI Agent 負責">
+<section class="slide" data-steps="3" data-dark aria-label="整合導入看板自動化工作流：園區開園、豬仔上工，工程師只專注待處理與待驗收，AI Agent 負責待派工與執行中">
   <h2 class="abs ttl cvttl" style="left:76.8px;top:92.2px;width:1126.4px">整合導入 <span>看板自動化工作流</span></h2>
   <div class="abs gate" data-cur="1" data-hold style="left:76.8px;top:200px;width:700px;height:437.5px">
-    <div class="flow" role="img" aria-label="五站工作流：待處理、待派工、執行中、待驗收、已完成；工程師只負責待處理與待驗收，待派工、執行中、已完成由 AI Agent 負責">
+    <div class="flow" role="img" aria-label="五站工作流：待處理、待派工、執行中、待驗收、已完成；工程師只負責待處理與待驗收，待派工、執行中由 AI Agent 負責；已完成只存放成果，沒有負責人">
       <div class="fcol me" data-cur="2" data-hold><span class="who">工程師</span><b>待處理</b><p>補齊需求</p><cc-engineer look="dev" prop="laptop" size="104" aria-label="工程師"></cc-engineer></div>
-      <div class="fcol ai"><span class="who">AI Agent</span><b>待派工</b><p>配豬、配技能</p><cc-pig breed="codex" state="idle" size="104" notag></cc-pig></div>
-      <div class="fcol ai"><span class="who">AI Agent</span><b>執行中</b><p>豬仔自動跑</p><cc-pig breed="sol" state="run" size="104" notag></cc-pig></div>
+      <div class="fcol ai"><span class="who">AI Agent</span><b>待派工</b><p>配豬、配技能</p></div>
+      <div class="fcol ai"><span class="who">AI Agent</span><b>執行中</b><p>豬仔自動跑</p></div>
       <div class="fcol me" data-cur="2" data-hold><span class="who">工程師</span><b>待驗收</b><p>確認或退件</p><cc-engineer look="dev" prop="laptop" act="check" size="104" aria-label="工程師"></cc-engineer></div>
-      <div class="fcol ai"><span class="who">AI Agent</span><b>已完成</b><p>成果留紀錄</p><cc-pig breed="copilot" state="done" size="104" notag></cc-pig></div>
-      <div class="flegend"><span class="me">工程師：只專注 2 區</span><span class="ai">AI Agent：其他全包</span></div>
+      <div class="fcol store"><b>已完成</b><p>成果存放區</p><svg viewBox="0 0 64 56" width="58" height="51" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h56v14H4zM8 18v34h48V18M25 28h14"/></svg></div>
+      <div class="flegend"><span class="me">工程師：只專注 2 區</span><span class="ai">AI Agent：待派工、執行中</span></div>
     </div>
     <div class="door l"></div><div class="door r"></div>
-    <div class="gsign">CC豬仔園區<small>按 → 開門</small></div>
+    <div class="gsign">CC豬仔園區<small>按 → 開園</small></div>
+    <!-- 豬仔在門口排隊（--x0），開園後走進各自的崗位（--x1），到位才打開筆電 -->
+    <div class="crew" aria-hidden="true">
+      <div style="--x0:160px;--x1:180px;--s1:1.15;--d:.5s"><cc-pig breed="codex" state="idle" size="70" notag></cc-pig></div>
+      <div style="--x0:315px;--x1:288px;--s1:.95;--d:.75s"><cc-pig breed="sol" state="run" size="70" notag></cc-pig></div>
+      <div style="--x0:470px;--x1:342px;--s1:.95;--d:1s"><cc-pig breed="luna" state="run" size="70" notag></cc-pig></div>
+      <span class="shout">準備上工！</span>
+    </div>
   </div>
   <div class="abs cvrow me f" data-s="2" data-fx="left" style="left:820px;top:200px;width:383px;height:195px"><cc-engineer look="dev" prop="laptop" act="check" size="92" aria-label="工程師"></cc-engineer><div><b>工程師只專注 2 區</b><p><strong>待處理</strong>把需求補齊</p><p><strong>待驗收</strong>確認送出，或退件</p></div></div>
-  <div class="abs cvrow ai f" data-s="3" data-fx="left" style="left:820px;top:415px;width:383px;height:222.5px"><cc-pig breed="sol" state="run" size="92" notag></cc-pig><div><b>其他交給 AI Agent</b><p><strong>待派工</strong>自動配豬、配技能</p><p><strong>執行中</strong>多豬並行，不用排隊</p><p><strong>已完成</strong>成果自動留紀錄</p></div></div>
+  <div class="abs cvrow ai f" data-s="3" data-fx="left" style="left:820px;top:415px;width:383px;height:222.5px"><cc-pig breed="sol" state="run" size="92" notag></cc-pig><div><b>中間交給 AI Agent</b><p><strong>待派工</strong>自動配豬、配技能</p><p><strong>執行中</strong>多豬並行，不用排隊</p></div></div>
 </section>
 </div></div>
 </body>

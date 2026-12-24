@@ -105,7 +105,11 @@ body.dark .dayclock b{background:var(--yellow);color:var(--yTxt)}
 .fcol b{font-size:22px;color:var(--ink)}
 .fcol p{margin:6px 0 26px;font-size:16px;color:var(--muted)}
 .fcol.me{border:2px dashed var(--yLine);background:var(--cream)}
-.fcol.ai{border-color:#8E7CC3;background:#F1EDFA}
+.fcol.ai{align-self:end;height:240px;justify-content:flex-start;border-color:#8E7CC3;background:#F1EDFA}
+.fcol.ai .who{margin-bottom:10px}
+.fcol.store{align-self:end;height:180px;border-color:var(--border);background:transparent;color:#A5A199}
+.fcol.store b,.fcol.store p{color:var(--muted2);font-weight:400}
+.fcol.store p{margin-bottom:14px}
 .flegend{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:center;gap:16px;font-size:17px;font-weight:700}
 .flegend span{padding:3px 16px;border-radius:16px}
 .flegend .me,.fcol.me .who{background:var(--yellow);color:var(--yTxt)}.flegend .ai,.fcol.ai .who{background:#6B56A8;color:#fff}
@@ -122,9 +126,15 @@ body.dark .dayclock b{background:var(--yellow);color:var(--yTxt)}
 .gate .door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#8A6A45 0 10px,#D8B48A 10px 46px);transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
 .gate .door.l{left:0;border-right:3px solid #5E4630}.gate .door.r{right:0;border-left:3px solid #5E4630}
 .gate.cur .door.l{transform:translateX(-101%)}.gate.cur .door.r{transform:translateX(101%)}
-.gate .gsign{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--yellow);font-size:34px;font-weight:700;padding:12px 30px;border-radius:12px;border:3px solid #8A6A45;transition:opacity .4s}
+.gate .gsign{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--ink);color:var(--yellow);font-size:34px;font-weight:700;padding:12px 30px;border-radius:12px;border:3px solid #8A6A45;transition:opacity .4s}
 .gate .gsign small{font-size:15px;color:#D6D3CC;font-weight:400}
-.gate.cur .gsign{opacity:0}
+.gate.cur .gsign,.gate.cur .shout{opacity:0}
+.crew>div{position:absolute;left:0;bottom:76px;width:70px;transform-origin:center bottom;transform:translate(var(--x0),52px) scale(1.7);transition:transform 1.5s cubic-bezier(.4,0,.3,1)}
+.gate.cur .crew>div{transform:translate(var(--x1),0) scale(var(--s1));transition-delay:var(--d)}
+.gate.cur .crew cc-pig{animation:off-step .3s var(--d) 5 ease-in-out}
+.crew .pz-laptop{opacity:0;transition:opacity .2s}
+.gate.cur .crew .pz-laptop{opacity:1;transition-delay:calc(var(--d) + 1.5s)}
+.crew .shout{position:absolute;left:556px;top:212px;padding:6px 14px;border-radius:16px 16px 16px 2px;background:#fff;color:var(--ink);font-size:19px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:opacity .3s}
 /* 派工頁：問題、豬、技能四組同步輪流，一組 2 秒、一輪 8 秒；四個疊在同一格，格子不會跳動。
    文字往上滑進滑出，豬轉出縮小、下一隻彈進來 */
 cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-offset:4px;animation:pulse 1s infinite}
@@ -168,5 +178,6 @@ cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-o
 
 @media (prefers-reduced-motion:reduce){
   cc-pig *,cc-engineer *,cc-pig.suspect.cur .pz-art{animation:none!important}
-  .gate .door{transition:none}
+  .gate .door,.gate .crew>div,.crew .pz-laptop{transition:none!important}
+  .gate.cur .crew cc-pig{animation:none}
 }
