@@ -2231,7 +2231,7 @@
         el.classList.remove('pull');
         el.classList.add('flee');
         el.getBoundingClientRect();
-        var ms = el.classList.contains('mini') ? 420 : 750;
+        var ms = el.classList.contains('mini') ? 300 : 480;
         el.style.transition = 'transform ' + ms + 'ms cubic-bezier(0.5, 0, 0.9, 0.6)';
         el.style.transform = translate(window.innerWidth + 90, y);
         scheduleTimeout(function () { el.remove(); }, ms + 50);
