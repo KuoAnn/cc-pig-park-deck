@@ -915,6 +915,10 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
+    .btn-primary.done { background-color: #3fb950; }
+    .quick-label { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+    .drawer-footer .btn-secondary { margin-left: auto; }
+
     .btn-secondary {
       background-color: var(--bg-card);
       color: var(--text-secondary);
@@ -1141,7 +1145,7 @@
        ========================================= */
     /* 待驗收時的卡片詳情：AI Agent 以留言回報，下方輸入框可再留言 */
     .drawer.review { width: 880px; }
-    .drawer .thread, .drawer.review .only-new, .drawer:not(.review) .only-review { display: none; }
+    .drawer .thread, .drawer.review .only-new { display: none; }
     .drawer.review .thread { display: grid; gap: 9px; }
     .cmt { display: grid; grid-template-columns: 44px 1fr; gap: 11px; align-items: start; font-size: 15px; line-height: 1.5; }
     .cmt .ava { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: #f1edfa; color: #2b2100; font-weight: 700; }
@@ -1252,7 +1256,7 @@
     .embed .drawer-box { font-size: 13px; padding: 7px 11px; }
     .embed .drawer-textarea { font-size: 14px; min-height: 80px; }
     .embed .drawer.review .drawer-textarea { min-height: 56px; font-size: 15px; }
-    .embed .drawer.review .btn-primary, .embed .drawer.review .btn-secondary { font-size: 15px; }
+    .embed .drawer-footer .btn-primary, .embed .drawer-footer .btn-secondary { font-size: 15px; }
     .embed .matrix-modal { width: 1000px; top: 50%; padding: 14px 18px; }
     .embed .matrix-title { font-size: 17px; }
     .embed #matrixModal { width: 1170px; padding: 12px 20px; }
@@ -1517,14 +1521,12 @@
       </div>
     </div>
 
-    <div class="drawer-footer only-review">
-      <button type="button" class="btn-primary" id="btnReview" tabindex="-1"></button>
-      <button type="button" class="btn-secondary" id="btnReview2" tabindex="-1"></button>
-    </div>
-    <div class="drawer-footer only-new">
-      <button type="button" class="btn-primary" id="btnDispatch">派工執行</button>
-      <button type="button" class="btn-secondary" id="btnSaveDraft">儲存分工</button>
-      <button type="button" class="btn-secondary" id="btnCancelTask">取消任務</button>
+    <!-- 固定快捷鍵：卡片在哪一欄打開都一樣，不用拖曳也能移動任務 -->
+    <div class="drawer-footer">
+      <span class="quick-label">快捷鍵</span>
+      <button type="button" class="btn-primary" id="btnDispatch" tabindex="-1">→ 派工</button>
+      <button type="button" class="btn-primary done" id="btnDone" tabindex="-1">✓ 完成</button>
+      <button type="button" class="btn-secondary" id="btnSave" tabindex="-1">儲存留言</button>
     </div>
   </aside>
 
@@ -1823,6 +1825,7 @@
       var DENSER_LIMIT = 7; /* 超過 7 張再縮成一行標題，13 張也放得下 */
       var DRAWER_TEXT = '留言：位置在 App 投研報告-理財講堂，觸發條件設為全部，建好後請確認 App 畫面。';
       var REDISPATCH_TEXT = '測資與 App 畫面都確認 OK，請回覆 Slack 原討論串，通知 PM 可以驗證。';
+      var APPROVE_TEXT = '草稿確認 OK，請直接送出到 Slack 原討論串。';
       var REPLY_TEXT = '@PM 模擬資料「歐印台積電」已建立，APP 投研報告-理財講堂已可看到，麻煩協助驗證～';
 
       var isEmbed = /[?&]embed\b/.test(location.search);
@@ -1873,8 +1876,7 @@
       var workWho = document.getElementById('workWho');
       var workList = document.getElementById('workList');
       var thread = document.getElementById('thread');
-      var btnReview = document.getElementById('btnReview');
-      var btnReview2 = document.getElementById('btnReview2');
+      var btnSave = document.getElementById('btnSave');
       var slackModal = document.getElementById('slackModal');
       var heroRow = document.getElementById('heroRow');
       var finish = document.getElementById('finish');
@@ -2250,10 +2252,11 @@
         },
         mocked: { statusText: '待驗收', statusClass: 'amber', cardClass: 'highlight-amber', note: 'AI Agent 已留言回報結果' },
         noted: { statusText: '再派工', statusClass: 'purple', cardClass: 'highlight-purple', note: '留言：請回覆 Slack' },
-        drafting: function (pct) {
-          return { statusText: '執行中', statusClass: 'purple', cardClass: 'highlight-purple', tags: [{ text: 'gpt-6-luna', cls: 'purple' }, { text: 'Low', cls: 'green' }], progress: pct, progressLabel: '撰寫回覆草稿' };
+        drafting: function (pct, label) {
+          return { statusText: '執行中', statusClass: 'purple', cardClass: 'highlight-purple', tags: [{ text: 'gpt-6-luna', cls: 'purple' }, { text: 'Low', cls: 'green' }], progress: pct, progressLabel: label || '撰寫回覆草稿' };
         },
         drafted: { statusText: '草稿待確認', statusClass: 'amber', cardClass: 'highlight-amber', note: 'AI Agent 已留言：回覆草稿' },
+        approved: { statusText: '再派工', statusClass: 'purple', cardClass: 'highlight-purple', note: '留言：草稿 OK，請送出' },
         replied: { statusText: '已回覆', statusClass: 'green', cardClass: 'highlight-green', note: '測資、App 畫面、Slack 回覆都完成', noteClass: 'pass' },
         done: { statusText: '已完成', statusClass: 'green', cardClass: 'highlight-green' }
       };
@@ -2285,8 +2288,6 @@
             comment({ who: '我', when: '稍早', body: REDISPATCH_TEXT }) +
             comment({ breed: 'luna', who: '笨笨豬（gpt-6-luna）', when: '剛剛', fresh: true, body: 'Slack 回覆草稿寫好了，確認後才會送出：<blockquote>' + REPLY_TEXT + '</blockquote>' })
           : comment({ breed: 'codex', who: '工頭豬（Codex）', when: '剛剛', fresh: true, body: RESULT_TEXT + RESULT_SHOTS });
-        btnReview.textContent = isDraft ? '確認送出' : '儲存留言';
-        btnReview2.textContent = isDraft ? '退回修改' : '取消';
         drawerTextarea.value = text;
         drawer.classList.add('review', 'open');
       }
@@ -2409,10 +2410,10 @@
           play: function () {
             seq([wait(300), click('我', function () { return drawerTextarea; }), type(drawerTextarea, REDISPATCH_TEXT, 55)]);
           } },
-        { who: '我', title: '把卡片拉到「待派工」', desc: '留言存好，直接拉卡片，同一張接著用', ms: 5500,
+        { who: '我', title: '把卡片拉到「待派工」', desc: '留言存好，直接拖曳卡片，同一張接著用', ms: 5500,
           end: { hero: ['dispatch', CARD.noted], others: 'todo', focus: ['dispatch'] },
           play: function () {
-            seq([wait(300), click('我', function () { return btnReview; }),
+            seq([wait(300), click('我', function () { return btnSave; }),
               act(function () { drawer.classList.remove('open'); }), wait(500),
               move(HERO, 'dispatch', CARD.noted, { who: '我' })]);
           } },
@@ -2429,17 +2430,28 @@
           play: function () {
             seq([wait(300), act(function () { setWork(4); }), progress(100), wait(600), hide(workPanel), wait(300), move(HERO, 'review', CARD.drafted)]);
           } },
-        { who: '我', title: '打開卡片，確認回覆草稿', desc: '草稿寫在留言裡；要改就在下方留言，沒問題就送出', ms: 6000,
+        { who: '我', title: '打開卡片，確認回覆草稿', desc: '草稿寫在留言裡；要改、要送出，都在下方留言交代', ms: 6000,
           end: { hero: ['review', CARD.drafted], others: 'todo', focus: ['review'], ui: function () { openReview('draft', ''); } },
           play: function () {
             seq([wait(300), click('我', heroCard), dropCursor, act(function () { openReview('draft', ''); })]);
           } },
-        { who: '我', title: '按下確認送出', desc: 'Slack 原討論串收到回覆，PM 可以開始驗證', ms: 5000,
+        { who: '我', title: '草稿沒問題，留言請豬仔送出', desc: '一樣用留言交代：草稿 OK，請直接送出', ms: 4500,
+          end: { hero: ['review', CARD.drafted], others: 'todo', focus: ['review'], ui: function () { openReview('draft', APPROVE_TEXT); } },
+          play: function () {
+            seq([wait(300), click('我', function () { return drawerTextarea; }), type(drawerTextarea, APPROVE_TEXT, 55)]);
+          } },
+        { who: '我', title: '這次不用拖，面板直接點「派工」', desc: '拖曳卡片或點快捷鍵都可以，卡片一樣回到「待派工」', ms: 4500,
+          end: { hero: ['dispatch', CARD.approved], others: 'todo', focus: ['dispatch'] },
+          play: function () {
+            seq([wait(300), click('我', function () { return btnDispatch; }),
+              closeDrawer, wait(450),
+              move(HERO, 'dispatch', CARD.approved)]);
+          } },
+        { who: '自動', title: '笨笨豬送出 Slack 回覆', desc: '原討論串收到回覆，PM 可以開始驗證；卡片回到「待驗收」', ms: 7000,
           end: { hero: ['review', CARD.replied], others: 'todo', focus: ['review'], ui: openSlack },
           play: function () {
-            seq([wait(300), click('我', function () { return btnReview; }),
-              closeDrawer, wait(450),
-              act(function () { openSlack(); appendCard('review', HERO, CARD.replied); })]);
+            seq([wait(300), move(HERO, 'doing', CARD.drafting(20, '送出 Slack 回覆')), wait(150), progress(100), wait(600),
+              move(HERO, 'review', CARD.replied), wait(300), act(openSlack)]);
           } },
         { who: '我', title: '確認完成，拉到「已完成」', desc: '測資、畫面、回覆都做完，這張結案', ms: 4500,
           end: { hero: ['done', CARD.done], others: 'todo', focus: ['done'] },
