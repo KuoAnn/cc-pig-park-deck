@@ -15,15 +15,17 @@
 </head>
 <body>
 <div id="viewport"><div id="stage">
-<section class="slide" data-steps="5" aria-label="工程師先判斷任務內容、檢傷分類：要動腦的給聰明豬，有 SOP 可照做的給笨笨豬，要把關的給驗收豬，各帶一個技能，各司其職">
+<section class="slide" data-steps="6" aria-label="工程師先判斷任務內容、檢傷分類：要動腦的給聰明豬，有 SOP 可照做的給笨笨豬，要把關的給驗收豬，各帶一個技能，各司其職；最後連分工也外包給工頭豬">
   <div class="abs pills" style="left:76.8px;top:53.8px"><span class="pl y">現況</span><span class="pl">檢傷分類</span><span class="pl">一問一豬一技</span></div>
-  <h2 class="abs ttl trittl" style="left:76.8px;top:102.4px;width:680px;height:70px"><span data-cur="0">要做的事情又多又<em class="mess">雜</em></span><span data-cur="1">要做的事情又多又<em class="mess">雜</em></span><span data-cur="2" data-hold>先檢傷分類，再派<em>對的豬仔</em></span></h2>
-  <!-- 步驟：1 九件任務進來 → 2 工程師逐張判斷（要動腦／有 SOP 可照做／要把關）→ 3 卡片分到三隻豬，換成技能 → 4 笨笨豬先做完 → 5 聰明豬、驗收豬也做完＝交付 -->
+  <h2 class="abs ttl trittl" style="left:76.8px;top:102.4px;width:680px;height:70px"><span data-cur="0">要做的事情又多又<em class="mess">雜</em></span><span data-cur="1">要做的事情又多又<em class="mess">雜</em></span><span data-cur="2" data-hold>先檢傷分類，再派<em>對的豬仔</em></span><span data-cur="6">連分工，也<em>外包給豬仔</em></span></h2>
+  <!-- 步驟：1 九件任務進來 → 2 工程師逐張判斷（要動腦／有 SOP 可照做／要把關）→ 3 卡片分到三隻豬，換成技能 → 4 笨笨豬先做完 → 5 聰明豬、驗收豬也做完＝交付 → 6 分工也不必人來做，外包給工頭豬（接到下一頁的自動化工作流） -->
   <div class="abs f" data-s="2" data-fx="pop" style="left:1103px;top:62px;line-height:0"><cc-engineer look="dev" prop="laptop" act="check" size="100" aria-label="工程師"></cc-engineer></div>
   <div class="abs say" data-cur="2">要動腦？有 SOP？<br>還是要幫忙把關？</div>
   <div class="abs say" data-cur="3">三種型態派三隻豬，<br>再各配一個技能</div>
   <div class="abs say" data-cur="4">有 SOP 的先交件，<br>另外兩隻慢慢來，不催</div>
   <div class="abs say" data-cur="5">各司其職，<br>一問一豬一技＝<em>交付</em></div>
+  <div class="abs say" data-cur="6">分工還要人類來做？<br>我不同意，<em>交給豬仔！</em></div>
+  <div class="abs f" data-s="6" data-fx="pop" style="left:648px;top:62px;line-height:0"><cc-pig breed="codex" state="run" size="100" tag="工頭豬"></cc-pig></div>
   <div class="abs lane f" data-s="3" data-fx="up" style="left:76.8px"><cc-pig breed="sol" size="76" notag aria-hidden="true" data-states='["idle","idle","idle","run","run","done"]'></cc-pig><div><h3>聰明豬<span class="tri hard">要動腦</span></h3><p>沒標準答案，慢慢想</p></div></div>
   <div class="abs lane f" data-s="3" data-fx="up" style="left:459.6px"><cc-pig breed="luna" size="76" notag aria-hidden="true" data-states='["idle","idle","idle","run","done"]'></cc-pig><div><h3>笨笨豬<span class="tri easy">有 SOP 可照做</span></h3><p>步驟都寫好，照跑就快</p></div></div>
   <div class="abs lane f" data-s="3" data-fx="up" style="left:842.4px"><cc-pig breed="copilot" size="76" notag aria-hidden="true" data-states='["idle","idle","idle","run","run","done"]'></cc-pig><div><h3>驗收豬<span class="tri gate">要把關</span></h3><p>東西有了，專挑毛病</p></div></div>
