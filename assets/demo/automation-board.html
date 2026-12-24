@@ -2216,7 +2216,7 @@
       }
 
       /* 拉卡片的豬仔：名牌只在主角卡片顯示，過場用迷你版 */
-      var PIG_NAMES = { luna: '笨笨豬', sol: '學霸豬', codex: '工頭豬', copilot: '驗收豬' };
+      var PIG_NAMES = { luna: '笨笨豬', sol: '聰明豬', codex: '工頭豬', copilot: '驗收豬' };
       function createHauler(breed, mini) {
         var el = document.createElement('div');
         el.className = 'pig-hauler' + (mini ? ' mini' : '');
@@ -2359,12 +2359,12 @@
       function openReview(stage, text) {
         var isDraft = stage === 'draft';
         if (isDraft) setDrawer('草稿待確認', 'Slack 回覆草稿', '笨笨豬 · gpt-6-luna');
-        else setDrawer('待驗收', 'Skill : cube-mock-case', '工頭豬 · Codex');
+        else setDrawer('待驗收', 'Skill : cube-mock-case', '聰明豬 · Codex');
         thread.innerHTML = isDraft
-          ? comment({ breed: 'codex', who: '工頭豬（Codex）', when: '稍早', body: RESULT_TEXT }) +
+          ? comment({ breed: 'sol', who: '聰明豬（Codex）', when: '稍早', body: RESULT_TEXT }) +
             comment({ who: '我', when: '稍早', body: REDISPATCH_TEXT }) +
             comment({ breed: 'luna', who: '笨笨豬（gpt-6-luna）', when: '剛剛', fresh: true, body: 'Slack 回覆草稿寫好了，確認後才會送出：<blockquote>' + REPLY_TEXT + '</blockquote>' })
-          : comment({ breed: 'codex', who: '工頭豬（Codex）', when: '剛剛', fresh: true, body: RESULT_TEXT + RESULT_SHOTS });
+          : comment({ breed: 'sol', who: '聰明豬（Codex）', when: '剛剛', fresh: true, body: RESULT_TEXT + RESULT_SHOTS });
         drawerTextarea.value = text;
         drawer.classList.add('review', 'open');
       }
@@ -2380,7 +2380,7 @@
       }
       /* 背景處理面板：豬仔打筆電，前 doneCount 項打勾、下一項轉圈；最後一項一直轉到按下一步 */
       var WORK = {
-        mock: { breed: 'codex', who: '工頭豬（Codex）', items: ['讀取卡片需求與留言', '套用技能 cube-mock-case', '建立測資，確認 App 畫面', '整理結果，回報到卡片'] },
+        mock: { breed: 'sol', who: '聰明豬（Codex）', items: ['讀取卡片需求與留言', '套用技能 cube-mock-case', '建立測資，確認 App 畫面', '整理結果，回報到卡片'] },
         reply: { breed: 'luna', who: '笨笨豬（gpt-6-luna）', items: ['讀取卡片上的留言', '對照 Slack 原討論串', '撰寫回覆草稿', '整理結果，回報到卡片'] }
       };
       function setWork(doneCount) {
@@ -2466,12 +2466,12 @@
             list.push(act(function () { pigAtRow(heroRow, false); }), wait(500), act(function () { heroRow.classList.add('pick'); pigAtRow(heroRow, true); }));
             seq(list);
           } },
-        { who: '豬仔', title: '工頭豬自己拉卡片開工', desc: '不用我動手，豬仔自己把卡片從「待派工」拉到「執行中」', ms: 4000,
+        { who: '豬仔', title: '聰明豬自己拉卡片開工', desc: '不用我動手，豬仔自己把卡片從「待派工」拉到「執行中」', ms: 4000,
           end: { hero: ['doing', CARD.mocking(20)], others: 'todo', focus: ['doing'] },
           play: function () {
-            seq([wait(300), hide(matrixModal), wait(400), move(HERO, 'doing', CARD.mocking(5), { pig: 'codex' }), wait(150), progress(20)]);
+            seq([wait(300), hide(matrixModal), wait(400), move(HERO, 'doing', CARD.mocking(5), { pig: 'sol' }), wait(150), progress(20)]);
           } },
-        { who: '豬仔', title: 'AI Agent 背景處理中', desc: '工頭豬自己建測資、自己確認畫面，我可以先忙別的', ms: 7500,
+        { who: '豬仔', title: 'AI Agent 背景處理中', desc: '聰明豬自己建測資、自己確認畫面，我可以先忙別的', ms: 7500,
           end: { hero: ['doing', CARD.mocking(90)], others: 'todo', focus: ['doing'], ui: function () { openWork('mock', 3); } },
           play: function () { playWork('mock'); } },
         { who: '自動', title: '做完送驗收', desc: '卡片從「執行中」移到「待驗收」，換我看', ms: 3500,
