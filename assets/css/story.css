@@ -108,13 +108,17 @@ body.dark .dayclock b{background:var(--yellow);color:var(--yTxt)}
 .fcol.ai{border-color:#8E7CC3;background:#F1EDFA}
 .flegend{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:center;gap:16px;font-size:17px;font-weight:700}
 .flegend span{padding:3px 16px;border-radius:16px}
-.flegend .me{background:var(--yellow);color:var(--yTxt)}.flegend .ai{background:#8E7CC3;color:#fff}
+.flegend .me,.fcol.me .who{background:var(--yellow);color:var(--yTxt)}.flegend .ai,.fcol.ai .who{background:#6B56A8;color:#fff}
+.fcol .who{margin-bottom:20px;padding:3px 12px;border-radius:14px;font-size:15px;font-weight:700;white-space:nowrap}
+.fcol.me{transition:box-shadow .4s,transform .4s}
+.fcol.me.cur{border-style:solid;box-shadow:0 0 0 4px var(--yellow),0 10px 22px rgba(0,0,0,.25);transform:translateY(-6px)}
 /* 轉折頁右側重點卡：跟看板同色系（紫＝豬仔跑、黃＝我顧），深色底上才跳得出來 */
 .cvrow.ai,.cvrow.me{box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .cvrow.ai{background:#F1EDFA;border:2px solid #8E7CC3}
 .cvrow.me{background:var(--cream);border:2px dashed var(--yLine)}
 .cvrow.ai b,.cvrow.me b{color:var(--ink)}
 .cvrow.ai p,.cvrow.me p{color:var(--muted)}
+.cvrow p strong{margin-right:10px;color:var(--ink)}
 .gate .door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#8A6A45 0 10px,#D8B48A 10px 46px);transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
 .gate .door.l{left:0;border-right:3px solid #5E4630}.gate .door.r{right:0;border-left:3px solid #5E4630}
 .gate.cur .door.l{transform:translateX(-101%)}.gate.cur .door.r{transform:translateX(101%)}
