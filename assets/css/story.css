@@ -185,12 +185,12 @@ cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-o
 .offrun .eng-body>:is(:nth-child(1),:nth-child(3)){transform:rotate(48deg) translateY(var(--shoe,0px)) scaleY(var(--leg,1))}
 .offrun .eng-body>:is(:nth-child(2),:nth-child(4)){transform:rotate(-52deg) translateY(var(--shoe,0px)) scaleY(var(--leg,1))}
 .offttl{left:430px;top:96px;width:800px;margin:0;text-align:center;font-size:120px;line-height:1.25;font-weight:700;letter-spacing:6px;color:var(--yellow);text-shadow:0 6px 0 #2B2100,0 14px 28px rgba(0,0,0,.45)}
-.offnote{left:430px;top:258px;width:800px;margin:0;text-align:center;font-size:28px;line-height:1.4;font-weight:500;letter-spacing:4px;color:#FFF3D6}
+.offnote{left:0;top:610px;width:1280px;margin:0;text-align:center;font-size:28px;line-height:1.4;font-weight:500;letter-spacing:4px;color:#FFF3D6}
 .offwork.on .sun{animation:off-sun 5s ease-out both}
 .offwork.on .w{animation:off-light .3s calc(1.9s + var(--n)*.18s) both}
 .offwork.on .t0{animation:off-t0 1.7s step-end both}
 .offwork.on .t1{animation:off-t1 .5s 1.7s both}
-.offwork.on .offrun{animation:off-run 1.9s 2.2s linear both}
+.offwork.on .offrun{animation:off-run 1.1s 2.2s linear both}
 .offwork.on .offrun cc-engineer{animation:off-hop .16s 2.2s ease-out infinite alternate}
 .offwork.on .dash path{animation:off-dash .32s 2.2s linear infinite}
 .offwork.on .dash path:nth-child(2){animation-delay:2.3s}
@@ -198,8 +198,8 @@ cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-o
 .offwork.on .dust circle:nth-child(2){animation-delay:2.33s}
 .offwork.on .eng-body>:is(:nth-child(1),:nth-child(3)){animation:off-leg .16s 2.2s ease-in-out infinite alternate}
 .offwork.on .eng-body>:is(:nth-child(2),:nth-child(4)){animation:off-leg .16s 2.2s ease-in-out infinite alternate-reverse}
-.offwork.on .offttl{animation:off-ttl .6s 3.9s cubic-bezier(.2,.9,.3,1.3) both}
-.offwork.on .offnote{animation:off-note .8s 5s ease-out both}
+.offwork.on .offttl{animation:off-ttl .6s 3.2s cubic-bezier(.2,.9,.3,1.3) both}
+.offwork.on .offnote{animation:off-note .8s 4.1s ease-out both}
 @keyframes off-sun{from{transform:translateY(-130px)}to{transform:none}}
 @keyframes off-light{from{fill:#FFE7A3}to{fill:#5B5F78}}
 @keyframes off-t0{from{opacity:1}to{opacity:0}}
