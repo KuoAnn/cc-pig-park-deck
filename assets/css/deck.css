@@ -183,6 +183,15 @@ body.dark #counter{color:#77746D}
 .lane h3{display:flex;align-items:center;justify-content:space-between;margin:0;font-size:25px;line-height:1.3;white-space:nowrap;color:var(--ink)}
 .lane p{margin:0;font-size:18px;line-height:1.5;font-weight:700;color:var(--brown)}
 .lane .tri{font-size:16px;line-height:1.5}
+.lookup{z-index:4;padding:6px 18px;background:#fff;border:2px solid var(--border);border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.lookup table{width:100%;height:100%;border-collapse:collapse;font-size:18px;line-height:1.3;color:var(--ink);text-align:left;white-space:nowrap}
+.lookup th,.lookup td{padding:0 10px}
+.lookup thead th{font-size:16px;color:var(--brown);border-bottom:2px solid var(--ink)}
+.lookup tbody tr+tr>*{border-top:1px solid var(--border)}
+.lookup .ag{padding:2px 12px;border-radius:14px;font-size:16px;font-weight:700}
+.lookup .codex{background:#F1EDFA;color:#5A4792}.lookup .copilot{background:#E3F0EE;color:#1F5C58}
+.lookup code{padding:2px 9px;border-radius:6px;background:#EFEDE7;color:var(--ink);font-size:15px}
+.lookup .ext>*{color:var(--muted);font-weight:400}
 .say{left:772px;top:74px;width:306px;padding:14px 20px;background:#fff;border:2.5px solid var(--ink);border-radius:18px;font-size:20px;line-height:1.5;font-weight:700;color:var(--ink);visibility:hidden}
 .say.cur{visibility:visible;animation:mood-in .4s cubic-bezier(.2,.9,.3,1.3);transform-origin:right center}
 .say::after{content:"";position:absolute;right:-10px;top:50%;width:15px;height:15px;margin-top:-9px;background:#fff;border:solid var(--ink);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
