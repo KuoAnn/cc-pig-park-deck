@@ -2,7 +2,7 @@
 window.DECK_PAGES = [
   {
     "file": "01-cover.html",
-    "title": "cube 豬仔園區"
+    "title": "CC豬仔園區"
   },
   {
     "file": "02-pain-messages.html",
