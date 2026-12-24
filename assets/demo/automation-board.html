@@ -1217,6 +1217,16 @@
     .demo-cursor b { position: absolute; left: 26px; top: 26px; padding: 1px 9px; border-radius: 999px; font-size: 14px; white-space: nowrap; }
     .demo-cursor.me b { background: #ffd966; color: #2b2100; }
     .demo-cursor.pig b { background: #8957e5; color: #fff; }
+    /* 豬仔自己拉卡片：走到卡片右側，用繩子拉進執行中 */
+    .pig-hauler { position: fixed; left: 0; top: 0; width: 92px; pointer-events: none; z-index: 95; line-height: 0; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6)); }
+    .pig-hauler.mini { width: 48px; }
+    .pig-hauler i { display: block; animation: pigTrot 0.34s ease-in-out infinite alternate; }
+    .pig-hauler b { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); padding: 1px 9px; border-radius: 999px; background: #8957e5; color: #fff; font-size: 14px; line-height: 1.5; white-space: nowrap; }
+    .pig-hauler::before { content: ""; position: absolute; right: 78%; top: 62%; width: 44px; height: 4px; border-radius: 2px; background: #ffd966; opacity: 0; }
+    .pig-hauler.mini::before { width: 22px; height: 3px; }
+    .pig-hauler.pull::before { opacity: 1; }
+    .pig-hauler.pull i { rotate: 8deg; }
+    @keyframes pigTrot { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-6px) rotate(3deg); } }
     .click-ring {
       position: fixed; width: 44px; height: 44px; margin: -20px 0 0 -18px; border-radius: 50%; border: 3px solid #ffd966;
       pointer-events: none; z-index: 94; animation: clickRing 0.45s ease-out forwards;
@@ -1956,7 +1966,7 @@
         finish.classList.remove('show');
         finishPigs.innerHTML = '';
         finishSub.textContent = '';
-        document.querySelectorAll('.drag-card, .demo-cursor, .click-ring').forEach(function (el) { el.remove(); });
+        document.querySelectorAll('.drag-card, .demo-cursor, .pig-hauler, .click-ring').forEach(function (el) { el.remove(); });
         cursor = null;
         heroRow.classList.remove('pick');
         document.querySelectorAll('tr.scan').forEach(function (el) { el.classList.remove('scan'); });
@@ -2190,14 +2200,39 @@
         };
       }
 
-      /* 卡片換欄：有 who 就由游標拖曳，沒有就是系統自動移動 */
+      /* 拉卡片的豬仔：名牌只在主角卡片顯示，過場用迷你版 */
+      var PIG_NAMES = { luna: '笨笨豬', sol: '學霸豬', codex: '工頭豬', copilot: '驗收豬' };
+      function createHauler(breed, mini) {
+        var el = document.createElement('div');
+        el.className = 'pig-hauler' + (mini ? ' mini' : '');
+        el.setAttribute('aria-hidden', 'true');
+        el.innerHTML = '<i><cc-pig breed="' + breed + '" state="idle" size="' + (mini ? 48 : 92) + '" notag></cc-pig></i>' + (mini ? '' : '<b>' + PIG_NAMES[breed] + '</b>');
+        document.body.appendChild(el);
+        return el;
+      }
+
+      /* 卡片換欄：有 who 就由游標拖曳，有 pig 就由豬仔走過來拉（mini 省略走路），都沒有就是系統自動移動 */
       function move(key, toCol, opts, how) {
         return function (done) {
           var o = how || {};
-          var ms = o.ms || (o.who ? 1300 : 1000);
+          var ms = o.ms || (o.who ? 1300 : o.pig ? 1500 : 1000);
           var card = document.getElementById('card-' + key);
           var from = card.getBoundingClientRect();
-          var grab = o.who ? 900 : 0;
+          var grab = o.who ? 900 : o.pig && !o.mini ? 1100 : 0;
+          var hauler = o.pig ? createHauler(o.pig, o.mini) : null;
+          /* 豬仔站在卡片右側，繩子接著卡片邊緣 */
+          function besideCard(x, y) {
+            return translate(x + from.width + (o.mini ? 8 : 18), y + (from.height - (o.mini ? 48 : 92)) / 2);
+          }
+          if (hauler && o.mini) hauler.style.transform = besideCard(from.left, from.top);
+          if (hauler && !o.mini) {
+            /* 從目的欄位（自己的崗位）走過來 */
+            var post = bodies[toCol].getBoundingClientRect();
+            hauler.style.transform = translate(post.left + post.width - 92, Math.min(post.top + 210, window.innerHeight - 130));
+            hauler.getBoundingClientRect();
+            hauler.style.transition = 'transform 900ms ease-in-out';
+            hauler.style.transform = besideCard(from.left, from.top);
+          }
 
           if (o.who) {
             ensureCursor(o.who);
@@ -2223,8 +2258,15 @@
             ghost.style.transition = 'transform ' + ms + 'ms cubic-bezier(0.45, 0, 0.2, 1)';
             ghost.style.transform = translate(x, y);
             if (o.who) slideCursor(x + from.width * 0.5, y + 24, ms);
+            if (hauler) {
+              hauler.classList.add('pull');
+              hauler.getBoundingClientRect();
+              hauler.style.transition = ghost.style.transition;
+              hauler.style.transform = besideCard(x, y);
+            }
             scheduleTimeout(function () {
               ghost.remove();
+              if (hauler) hauler.remove();
               appendCard(toCol, key, opts);
               done();
             }, ms + 60);
@@ -2387,10 +2429,10 @@
             list.push(act(function () { heroRow.classList.add('pick'); }));
             seq(list);
           } },
-        { who: '自動', title: '工頭豬接手開工', desc: '卡片從「待派工」移到「執行中」', ms: 4000,
+        { who: '豬仔', title: '工頭豬自己拉卡片開工', desc: '不用我動手，豬仔自己把卡片從「待派工」拉到「執行中」', ms: 4000,
           end: { hero: ['doing', CARD.mocking(20)], others: 'todo', focus: ['doing'] },
           play: function () {
-            seq([wait(300), hide(matrixModal), wait(400), move(HERO, 'doing', CARD.mocking(5)), wait(150), progress(20)]);
+            seq([wait(300), hide(matrixModal), wait(400), move(HERO, 'doing', CARD.mocking(5), { pig: 'codex' }), wait(150), progress(20)]);
           } },
         { who: '豬仔', title: 'AI Agent 背景處理中', desc: '工頭豬自己建測資、自己確認畫面，我可以先忙別的', ms: 7500,
           end: { hero: ['doing', CARD.mocking(90)], others: 'todo', focus: ['doing'], ui: function () { openWork('mock', 3); } },
@@ -2417,10 +2459,10 @@
               act(function () { drawer.classList.remove('open'); }), wait(500),
               move(HERO, 'dispatch', CARD.noted, { who: '我' })]);
           } },
-        { who: '自動', title: '換笨笨豬接手', desc: '寫回覆很簡單，便宜的豬就夠；卡片自動移到「執行中」', ms: 4000,
+        { who: '豬仔', title: '換笨笨豬自己來拉', desc: '寫回覆很簡單，便宜的豬就夠；牠自己把卡片拉到「執行中」', ms: 4000,
           end: { hero: ['doing', CARD.drafting(20)], others: 'todo', focus: ['doing'] },
           play: function () {
-            seq([wait(500), move(HERO, 'doing', CARD.drafting(5)), wait(150), progress(20)]);
+            seq([wait(500), move(HERO, 'doing', CARD.drafting(5), { pig: 'luna' }), wait(150), progress(20)]);
           } },
         { who: '豬仔', title: 'AI Agent 背景處理中', desc: '笨笨豬在背景寫 Slack 回覆草稿，但不會自己送出', ms: 7500,
           end: { hero: ['doing', CARD.drafting(90)], others: 'todo', focus: ['doing'], ui: function () { openWork('reply', 3); } },
@@ -2450,7 +2492,7 @@
         { who: '自動', title: '笨笨豬送出 Slack 回覆', desc: '原討論串收到回覆，PM 可以開始驗證；卡片回到「待驗收」', ms: 7000,
           end: { hero: ['review', CARD.replied], others: 'todo', focus: ['review'], ui: openSlack },
           play: function () {
-            seq([wait(300), move(HERO, 'doing', CARD.drafting(20, '送出 Slack 回覆')), wait(150), progress(100), wait(600),
+            seq([wait(300), move(HERO, 'doing', CARD.drafting(20, '送出 Slack 回覆'), { pig: 'luna' }), wait(150), progress(100), wait(600),
               move(HERO, 'review', CARD.replied), wait(300), act(openSlack)]);
           } },
         { who: '我', title: '確認完成，拉到「已完成」', desc: '測資、畫面、回覆都做完，這張結案', ms: 4500,
@@ -2499,7 +2541,7 @@
               var retryFlag = tries > 1 ? { flag: '第 ' + tries + ' 次', flagClass: 'retry' } : {};
               var agent = [{ text: t.agent, cls: t.agent === 'Copilot' ? 'green' : 'purple' }];
               seq([
-                move(k, 'doing', Object.assign({ statusText: tries > 1 ? '重新執行' : '執行中', statusClass: 'purple', tags: agent, progress: 30 }, retryFlag), fast),
+                move(k, 'doing', Object.assign({ statusText: tries > 1 ? '重新執行' : '執行中', statusClass: 'purple', tags: agent, progress: 30 }, retryFlag), { get ms() { return fast.ms; }, pig: t.agent === 'Copilot' ? 'copilot' : 'codex', mini: true }),
                 act(function () { setProgress(k, 100); }), pause(300, 2200),
                 move(k, 'review', Object.assign({ statusText: '待驗收', statusClass: 'amber' }, retryFlag), fast), pause(250, 900),
                 function () {
