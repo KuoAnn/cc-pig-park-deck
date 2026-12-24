@@ -1226,6 +1226,15 @@
     .pig-hauler.mini::before { width: 22px; height: 3px; }
     .pig-hauler.pull::before { opacity: 1; }
     .pig-hauler.pull i { rotate: 8deg; }
+    /* 查分派表時，工頭豬站在表格右側逐列比對，幫忙選分類 */
+    #matrixModal { padding-right: 132px !important; }
+    .embed #matrixModal .matrix-table { font-size: 16px; }
+    .embed #matrixModal .matrix-table th, .embed #matrixModal .matrix-table td { padding: 6px 9px; white-space: nowrap; }
+    .embed #matrixModal .matrix-table .tag { font-size: 14px; }
+    .matrix-pig { position: absolute; right: 18px; top: 0; width: 92px; line-height: 0; transition: transform 0.22s ease-in-out; }
+    .matrix-pig::before { content: ""; position: absolute; right: 92%; top: 50%; border: 9px solid transparent; border-right: 16px solid #ffd966; border-left: 0; margin-top: -9px; }
+    .matrix-pig b { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); padding: 1px 10px; border-radius: 999px; background: #8957e5; color: #fff; font-size: 14px; line-height: 1.5; white-space: nowrap; }
+    .matrix-pig.picked b { background: #ffd966; color: #2b2100; font-weight: 700; }
     /* 做完就衝出畫面：繩子換成三條速度線 */
     .pig-hauler.flee::before { opacity: 0.85; right: 100%; top: 30%; height: 3px; background: #ffe7a3; box-shadow: -14px 18px 0 #ffe7a3, 4px 36px 0 #ffe7a3; }
     .pig-hauler.mini.flee::before { box-shadow: -8px 9px 0 #ffe7a3, 2px 18px 0 #ffe7a3; }
@@ -1550,6 +1559,7 @@
       <div class="matrix-title">AI 任務分派劃分表（Routing Matrix）</div>
       <span class="matrix-sub">依任務類型自動匹配最佳資源</span>
     </div>
+    <div class="matrix-pig" id="matrixPig" aria-hidden="true"><cc-pig breed="codex" state="idle" size="92" notag></cc-pig><b></b></div>
     <table class="matrix-table">
       <thead>
         <tr>
@@ -1893,6 +1903,7 @@
       var btnSave = document.getElementById('btnSave');
       var slackModal = document.getElementById('slackModal');
       var heroRow = document.getElementById('heroRow');
+      var matrixPig = document.getElementById('matrixPig');
       var finish = document.getElementById('finish');
       var finishPigs = document.getElementById('finishPigs');
       var finishSub = document.getElementById('finishSub');
@@ -2238,6 +2249,15 @@
         });
       }
 
+      /* 工頭豬站到某一列旁邊；picked 表示選定這個分類 */
+      function pigAtRow(row, picked) {
+        var y = row.offsetTop + row.offsetParent.offsetTop + row.offsetHeight / 2 - 51;
+        matrixPig.style.transform = translate(0, y);
+        matrixPig.classList.toggle('picked', picked);
+        matrixPig.querySelector('cc-pig').setAttribute('state', picked ? 'done' : 'idle');
+        matrixPig.querySelector('b').textContent = picked ? '選這類！' : '這類嗎？';
+      }
+
       /* 卡片換欄：有 who 就由游標拖曳，有 pig 就由豬仔走過來拉（mini 省略走路），都沒有就是系統自動移動 */
       function move(key, toCol, opts, how) {
         return function (done) {
@@ -2442,18 +2462,20 @@
               closeDrawer, wait(450),
               move(HERO, 'dispatch', CARD.dispatched)]);
           } },
-        { who: '自動', title: '查分派表，配豬配技能', desc: '模擬測試資料交給 Codex，帶上 cube-mock-case', ms: 9000,
+        { who: '豬仔', title: '工頭豬幫我選分類', desc: '逐列比對分派表，選定「模擬測試資料」：交給 Codex，帶上 cube-mock-case', ms: 9000,
           end: { hero: ['dispatch', CARD.dispatched], others: 'todo', focus: ['dispatch'], ui: function () {
             heroRow.classList.add('pick');
+            pigAtRow(heroRow, true);
             matrixModal.classList.add('show');
           } },
           play: function () {
             var rows = Array.prototype.slice.call(matrixModal.querySelectorAll('tbody tr'));
-            var list = [wait(400), show(matrixModal), wait(500)];
+            pigAtRow(rows[0], false);
+            var list = [wait(400), show(matrixModal), wait(600)];
             rows.slice(0, rows.indexOf(heroRow)).forEach(function (row) {
-              list.push(act(function () { row.classList.add('scan'); }), wait(190), act(function () { row.classList.remove('scan'); }));
+              list.push(act(function () { row.classList.add('scan'); pigAtRow(row, false); }), wait(420), act(function () { row.classList.remove('scan'); }));
             });
-            list.push(act(function () { heroRow.classList.add('pick'); }));
+            list.push(act(function () { pigAtRow(heroRow, false); }), wait(500), act(function () { heroRow.classList.add('pick'); pigAtRow(heroRow, true); }));
             seq(list);
           } },
         { who: '豬仔', title: '工頭豬自己拉卡片開工', desc: '不用我動手，豬仔自己把卡片從「待派工」拉到「執行中」', ms: 4000,
