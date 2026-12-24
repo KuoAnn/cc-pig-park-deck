@@ -1264,6 +1264,24 @@
     .embed .matrix-table th, .embed .matrix-table td { padding: 6px 12px; }
     .embed .matrix-table .tag { font-size: 15px; }
 
+    /* 最後一步全部完成：蓋上「打完收工」 */
+    .finish {
+      position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 14px;
+      background: rgba(13, 17, 23, 0.86); visibility: hidden; opacity: 0; transition: opacity 0.35s ease;
+    }
+    .finish.show { visibility: visible; opacity: 1; }
+    .finish-pigs { display: flex; align-items: flex-end; gap: 26px; }
+    .finish-title {
+      padding: 6px 54px 12px; border: 6px solid #ffd966; border-radius: 20px; background: #2b2e33; color: #ffd966;
+      font-size: 92px; line-height: 1.25; font-weight: 700; letter-spacing: 10px; text-indent: 10px; rotate: -3deg;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+    .finish-sub { margin-top: 12px; font-size: 24px; font-weight: 700; color: #fff; }
+    .finish.show .finish-title { animation: finishStamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+    .finish.show .finish-pigs, .finish.show .finish-sub { animation: finishRise 0.45s 0.35s ease-out both; }
+    @keyframes finishStamp { from { opacity: 0; transform: scale(2.6); } to { opacity: 1; transform: none; } }
+    @keyframes finishRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
@@ -1622,6 +1640,13 @@
     <div class="sw-sent">✓ Slack 回覆已成功送出</div>
   </section>
 
+  <!-- 最後一步的結尾畫面 -->
+  <section class="finish" id="finish" role="status">
+    <div class="finish-pigs" id="finishPigs"></div>
+    <div class="finish-title">打完收工</div>
+    <div class="finish-sub" id="finishSub"></div>
+  </section>
+
   <!-- 底部固定簡報控制列 -->
   <footer class="control-bar">
     <div class="control-top">
@@ -1852,6 +1877,9 @@
       var btnReview2 = document.getElementById('btnReview2');
       var slackModal = document.getElementById('slackModal');
       var heroRow = document.getElementById('heroRow');
+      var finish = document.getElementById('finish');
+      var finishPigs = document.getElementById('finishPigs');
+      var finishSub = document.getElementById('finishSub');
       var drawerStatus = document.getElementById('drawerStatus');
       var drawerSkill = document.getElementById('drawerSkill');
       var drawerAgent = document.getElementById('drawerAgent');
@@ -1923,6 +1951,9 @@
         if (matrixModal) matrixModal.classList.remove('show');
         workPanel.classList.remove('show');
         slackModal.classList.remove('show', 'sent');
+        finish.classList.remove('show');
+        finishPigs.innerHTML = '';
+        finishSub.textContent = '';
         document.querySelectorAll('.drag-card, .demo-cursor, .click-ring').forEach(function (el) { el.remove(); });
         cursor = null;
         heroRow.classList.remove('pick');
@@ -2294,6 +2325,16 @@
         });
         seq(list);
       }
+      /* 結尾畫面；內嵌時通知簡報頁（用來停配樂） */
+      function openFinish() {
+        finishPigs.innerHTML = [['luna', 120], ['codex', 145], ['copilot', 120]].map(function (p) {
+          return '<cc-pig breed="' + p[0] + '" state="done" size="' + p[1] + '" notag aria-hidden="true"></cc-pig>';
+        }).join('');
+        finishSub.textContent = ALL_KEYS.length + ' 件任務，全部完成';
+        finish.classList.add('show');
+        if (isEmbed) window.parent.postMessage({ type: 'board:finish' }, '*');
+      }
+
       function openSlack() {
         slackModal.classList.add('show', 'sent');
       }
@@ -2406,13 +2447,19 @@
             seq([wait(300), hide(slackModal), wait(500), move(HERO, 'done', CARD.done, { who: '我' })]);
           } },
         { who: '總結', title: '其他十二件，走同一條路', desc: '補充、派工、執行、驗收、結案；我顧頭尾，豬仔跑中間', ms: 9000,
-          end: { hero: ['done', CARD.done], others: 'done', focus: ['done'] },
+          end: { hero: ['done', CARD.done], others: 'done', focus: ['done'], ui: openFinish },
           play: function () {
-            /* 十二件亂序開跑、每站停留時間也隨機；每輪抽幾件驗收不過，退回「待派工」重跑到通過為止
-               → 全部完成停一下 → 回到「待處理」再跑一輪；換步時 renderState 會清掉計時器，循環就停 */
-            var fast = { ms: 380 };
+            /* 十二件亂序開跑、每站停留時間也隨機；抽幾件驗收不過，退回「待派工」重跑到通過為止
+               → 全部完成後跳出「打完收工」，只播一次；剩越少件跑越快，收尾不拖 */
+            var fast = { get ms() { return 380 * pace(); } };
             var left = 0;
             function rand(min, max) { return min + Math.random() * (max - min); }
+            /* 最後六件開始加速，最後三件更快 */
+            function pace() { return left <= 3 ? 0.35 : left <= 6 ? 0.6 : 1; }
+            /* 等到真的輪到時才算長度，才吃得到當下的速度 */
+            function pause(min, max) {
+              return function (done) { scheduleTimeout(done, rand(min, max) * pace()); };
+            }
             function shuffled(list) {
               var a = list.slice();
               for (var i = a.length - 1; i > 0; i--) {
@@ -2441,45 +2488,37 @@
               var agent = [{ text: t.agent, cls: t.agent === 'Copilot' ? 'green' : 'purple' }];
               seq([
                 move(k, 'doing', Object.assign({ statusText: tries > 1 ? '重新執行' : '執行中', statusClass: 'purple', tags: agent, progress: 30 }, retryFlag), fast),
-                act(function () { setProgress(k, 100); }), wait(rand(300, 2200)),
-                move(k, 'review', Object.assign({ statusText: '待驗收', statusClass: 'amber' }, retryFlag), fast), wait(rand(250, 900)),
+                act(function () { setProgress(k, 100); }), pause(300, 2200),
+                move(k, 'review', Object.assign({ statusText: '待驗收', statusClass: 'amber' }, retryFlag), fast), pause(250, 900),
                 function () {
                   if (rejects > 0) {
-                    seq([reject(k), wait(750),
+                    seq([reject(k), pause(750, 750),
                       move(k, 'dispatch', { statusText: '退回重派', statusClass: 'red', cardClass: 'highlight-red', flag: '↩ 退回' }, fast),
-                      wait(rand(400, 1000)),
+                      pause(400, 1000),
                       act(function () { runFrom(k, rejects - 1, tries + 1); })]);
                   } else {
                     seq([move(k, 'done', CARD.done, fast),
-                      act(function () { if (--left === 0) { focusCols(['done']); scheduleTimeout(restart, 1800); } })]);
+                      act(function () { if (--left === 0) { focusCols(['done']); scheduleTimeout(openFinish, 700); } })]);
                   }
                 }
               ]);
             }
-            function round() {
+            function run() {
               left = OTHERS.length;
-              /* 每輪抽 4 件退回一次，其中一半機率有一件要退兩次 */
+              /* 抽 4 件退回一次，其中一半機率有一件要退兩次 */
               var bad = shuffled(OTHERS).slice(0, 4);
               var rejects = {};
               bad.forEach(function (k) { rejects[k] = 1; });
               if (Math.random() < 0.5) rejects[bad[0]] = 2;
               focusCols(['dispatch', 'doing', 'review', 'done']);
               OTHERS.forEach(function (k) {
-                seq([wait(rand(200, 4200)),
-                  move(k, 'dispatch', { statusText: '已派工', statusClass: 'purple' }, fast), wait(rand(100, 900)),
+                /* 會被退回的先出發，才不會只剩它在最後慢慢跑 */
+                seq([wait(rejects[k] ? rand(200, 1200) : rand(200, 4200)),
+                  move(k, 'dispatch', { statusText: '已派工', statusClass: 'purple' }, fast), pause(100, 900),
                   act(function () { runFrom(k, rejects[k] || 0, 1); })]);
               });
             }
-            function restart() {
-              OTHERS.forEach(function (k) {
-                var c = document.getElementById('card-' + k);
-                if (c) c.remove();
-              });
-              appendAll('todo', OTHERS, { statusText: 'Slack 進件' });
-              focusCols(['todo']);
-              scheduleTimeout(round, 900);
-            }
-            round();
+            run();
           } }
       ];
 
@@ -2516,8 +2555,13 @@
         if (isEmbed) {
           window.parent.postMessage({ type: 'board:info', index: idx, total: ACTS.length, who: step.who, title: step.title, desc: step.desc }, '*');
         }
+        if (isPlaying && idx === ACTS.length - 1) {
+          /* 自動播放到最後一步就停，不從頭輪播 */
+          isPlaying = false;
+          btnPlayPause.textContent = '播放';
+        }
         if (isPlaying) {
-          scheduleTimeout(function () { renderAct((currentAct + 1) % ACTS.length); }, step.ms);
+          scheduleTimeout(function () { renderAct(currentAct + 1); }, step.ms);
         }
       }
 

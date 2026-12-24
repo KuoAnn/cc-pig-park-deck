@@ -36,7 +36,7 @@
   document.addEventListener("deck:step", (e) => {
     act = e.detail.step;
     send();
-    // 最後一步（其他十二件循環）配《大黃蜂的飛行》；離開這一步就淡出
+    // 最後一步（其他十二件過場）配《大黃蜂的飛行》；跳出「打完收工」或離開這一步就淡出
     if (!window.Bumblebee) return;
     if (act === +e.detail.slide.dataset.steps) Bumblebee.start(); else Bumblebee.stop();
   });
@@ -45,7 +45,9 @@
     Bumblebee.toggleMute();
   });
   window.addEventListener("message", (e) => {
-    if (e.source !== board.contentWindow || e.data?.type !== "board:info") return;
+    if (e.source !== board.contentWindow) return;
+    if (e.data?.type === "board:finish") window.Bumblebee?.stop();
+    if (e.data?.type !== "board:info") return;
     const { index, total, who, title, desc } = e.data;
     const em = document.createElement("em");
     em.textContent = title;
