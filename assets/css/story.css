@@ -100,7 +100,7 @@ body.dark .dayclock b{background:var(--yellow);color:var(--yTxt)}
 /* ---------- 頁面積木 ---------- */
 .gate{overflow:hidden;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .gate img{display:block;width:100%;height:100%;object-fit:cover}
-.flow{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:22px 18px 66px;background:var(--bg)}
+.flow{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:40px 18px 66px;isolation:isolate;background:var(--bg)}
 .fcol{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 4px;border-radius:10px;background:#fff;border:2px solid var(--border);text-align:center}
 .fcol b{font-size:22px;color:var(--ink)}
 .fcol p{margin:6px 0 26px;font-size:16px;color:var(--muted)}
@@ -114,8 +114,20 @@ body.dark .dayclock b{background:var(--yellow);color:var(--yTxt)}
 .flegend span{padding:3px 16px;border-radius:16px}
 .flegend .me,.fcol.me .who{background:var(--yellow);color:var(--yTxt)}.flegend .ai,.fcol.ai .who{background:#6B56A8;color:#fff}
 .fcol .who{margin-bottom:20px;padding:3px 12px;border-radius:14px;font-size:15px;font-weight:700;white-space:nowrap}
-.fcol.me{transition:box-shadow .4s,transform .4s}
-.fcol.me.cur{border-style:solid;box-shadow:0 0 0 4px var(--yellow),0 10px 22px rgba(0,0,0,.25);transform:translateY(-6px)}
+/* 輪到誰，誰的欄位就放大、其他欄淡出；AI 兩欄各往外側長，工程師欄縮小讓位 */
+.fcol{transition:box-shadow .5s,transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.flow:has(.fcol.cur) .fcol:not(.cur){opacity:.45}
+.fcol.cur{position:relative;z-index:1}
+.fcol.me.cur{border-style:solid;box-shadow:0 0 0 4px var(--yellow),0 10px 22px rgba(0,0,0,.25);transform:translateY(-11px) scale(1.12)}
+.fcol.ai{transform-origin:left bottom}
+.fcol.ai.cur{box-shadow:0 0 0 3px #6B56A8,0 10px 22px rgba(0,0,0,.25);transform:scale(1.25)}
+.fcol.ai:has(+.ai){transform-origin:right bottom}
+.flow:has(.ai.cur) .fcol.me{transform:translateX(-6px) scale(.9)}
+.flow:has(.ai.cur) .ai~.me{transform:translateX(8px) scale(.9)}
+.cvrow.f.on[data-cur]{transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.cvrow.f.on.cur[data-fx]{transform:scale(1.05)}
+.cvrow.me.cur{border-style:solid;box-shadow:0 0 0 4px var(--yellow),0 10px 26px rgba(0,0,0,.35)}
+.cvrow.ai.cur{box-shadow:0 0 0 4px #8E7CC3,0 10px 26px rgba(0,0,0,.35)}
 /* 轉折頁右側重點卡：跟看板同色系（紫＝豬仔跑、黃＝我顧），深色底上才跳得出來 */
 .cvrow.ai,.cvrow.me{box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .cvrow.ai{background:#F1EDFA;border:2px solid #8E7CC3}
@@ -131,6 +143,9 @@ body.dark .dayclock b{background:var(--yellow);color:var(--yTxt)}
 .gate.cur .gsign,.gate.cur .shout{opacity:0}
 .crew>div{position:absolute;left:0;bottom:76px;width:70px;transform-origin:center bottom;transform:translate(var(--x0),52px) scale(1.7);transition:transform 1.5s cubic-bezier(.4,0,.3,1)}
 .gate.cur .crew>div{transform:translate(var(--x1),0) scale(var(--s1));transition-delay:var(--d)}
+.gate.cur:has(.fcol.cur) .crew>div{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:0s}
+.gate.cur:has(.me.cur) .crew>div{opacity:.45}
+.gate.cur:has(.ai.cur) .crew>div{transform:translate(var(--x2),-2px) scale(calc(var(--s1)*1.25))}
 .gate.cur .crew cc-pig{animation:off-step .3s var(--d) 5 ease-in-out}
 .crew .pz-laptop{opacity:0;transition:opacity .2s}
 .gate.cur .crew .pz-laptop{opacity:1;transition-delay:calc(var(--d) + 1.5s)}
