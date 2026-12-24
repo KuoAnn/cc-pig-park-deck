@@ -15,8 +15,9 @@
 </head>
 <body>
 <div id="viewport"><div id="stage">
-<section class="slide" data-steps="3" data-dark aria-label="整合導入看板自動化工作流：園區開園、豬仔上工，工程師只專注待處理與待驗收，AI Agent 負責待派工與執行中">
+<section class="slide" data-steps="4" data-dark aria-label="整合導入看板自動化工作流：園區開園、豬仔上工，工程師只專注待處理與待驗收，AI Agent 負責待派工與執行中；最後指派一張任務給工程師，看看會怎麼執行">
   <h2 class="abs ttl cvttl" style="left:76.8px;top:92.2px;width:1126.4px">整合導入 <span>看板自動化工作流</span></h2>
+  <h2 class="abs ttl cvttl next f" data-s="4" style="left:76.8px;top:92.2px;width:1126.4px">指派一張任務，<span>看看會怎麼執行</span></h2>
   <div class="abs gate" data-cur="1" data-hold style="left:76.8px;top:200px;width:700px;height:437.5px">
     <div class="flow" role="img" aria-label="五站工作流：待處理、待派工、執行中、待驗收、已完成；工程師只負責待處理與待驗收，待派工、執行中由 AI Agent 負責；已完成只存放成果，沒有負責人">
       <div class="fcol me" data-cur="2"><span class="who">工程師</span><b>待處理</b><p>補齊需求</p><cc-engineer look="dev" prop="laptop" size="104" aria-label="工程師"></cc-engineer></div>
@@ -38,6 +39,8 @@
   </div>
   <div class="abs cvrow me f" data-s="2" data-cur="2" data-fx="left" style="left:820px;top:200px;width:383px;height:195px"><cc-engineer look="dev" prop="laptop" act="check" size="92" aria-label="工程師"></cc-engineer><div><b>工程師只專注 2 區</b><p><strong>待處理</strong>把需求補齊</p><p><strong>待驗收</strong>確認送出，或退件</p></div></div>
   <div class="abs cvrow ai f" data-s="3" data-cur="3" data-fx="left" style="left:820px;top:415px;width:383px;height:222.5px"><cc-pig breed="sol" state="run" size="92" notag></cc-pig><div><b>中間交給 AI Agent</b><p><strong>待派工</strong>自動配豬、配技能</p><p><strong>執行中</strong>多豬並行，不用排隊</p></div></div>
+  <!-- 收尾：下一頁示範的那張任務卡飛進「待處理」，指派給工程師 -->
+  <div class="abs wtoast r-qa assign f" data-s="4" style="left:220px;top:208px;width:276px;height:118px"><div style="--r:0deg"><i class="tav">新</i><b>模擬測資</b><p>理財講堂標題改成<br>「歐印台積電」</p><span class="to">指派給：工程師</span></div></div>
 </section>
 </div></div>
 </body>

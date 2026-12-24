@@ -124,6 +124,15 @@ body.dark .dayclock b{background:var(--yellow);color:var(--yTxt)}
 .fcol.ai:has(+.ai){transform-origin:right bottom}
 .flow:has(.ai.cur) .fcol.me{transform:translateX(-6px) scale(.9)}
 .flow:has(.ai.cur) .ai~.me{transform:translateX(8px) scale(.9)}
+/* 收尾：任務卡飛進「待處理」指派給工程師，只留這一欄亮著 */
+.slide:has(.assign.on) .cvttl:not(.next){visibility:hidden}
+.assign.f{transform:translate(700px,60px) rotate(8deg);transition:opacity .3s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.assign.f.on{transform:none}
+.assign>div{padding:8px 10px 8px 76px}
+.assign b{font-size:19px}
+.assign .to{grid-area:3/1/4/3;justify-self:start;margin-top:4px;padding:1px 10px;border-radius:12px;background:var(--yellow);color:var(--yTxt);font-size:15px;font-weight:700}
+.slide:has(.assign.on) .fcol:not(:first-child),.slide:has(.assign.on) .gate.cur .crew>div{opacity:.45}
+.slide:has(.assign.on) .fcol:first-child{position:relative;z-index:1;border-style:solid;box-shadow:0 0 0 4px var(--yellow),0 10px 22px rgba(0,0,0,.25);transform:translateY(-11px) scale(1.12)}
 .cvrow.f.on[data-cur]{transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .cvrow.f.on.cur[data-fx]{transform:scale(1.05)}
 .cvrow.me.cur{border-style:solid;box-shadow:0 0 0 4px var(--yellow),0 10px 26px rgba(0,0,0,.35)}
