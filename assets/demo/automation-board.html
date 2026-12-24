@@ -2237,18 +2237,6 @@
         scheduleTimeout(function () { el.remove(); }, ms + 50);
       }
 
-      /* 背景工作做完：面板收起，豬仔從面板位置跑走 */
-      function leaveWork(breed) {
-        return act(function () {
-          var r = workPig.getBoundingClientRect();
-          var el = createHauler(breed, false);
-          var y = r.top + (r.height - 92) / 2;
-          el.style.transform = translate(r.left + (r.width - 92) / 2, y);
-          workPanel.classList.remove('show');
-          runOff(el, y);
-        });
-      }
-
       /* 工頭豬站到某一列旁邊；picked 表示選定這個分類 */
       function pigAtRow(row, picked) {
         var y = row.offsetTop + row.offsetParent.offsetTop + row.offsetHeight / 2 - 51;
@@ -2489,7 +2477,7 @@
         { who: '自動', title: '做完送驗收', desc: '卡片從「執行中」移到「待驗收」，換我看', ms: 3500,
           end: { hero: ['review', CARD.mocked], others: 'todo', focus: ['review'] },
           play: function () {
-            seq([wait(300), act(function () { setWork(4); }), progress(100), wait(600), leaveWork('codex'), wait(700), move(HERO, 'review', CARD.mocked)]);
+            seq([wait(300), act(function () { setWork(4); }), progress(100), wait(600), hide(workPanel), wait(300), move(HERO, 'review', CARD.mocked)]);
           } },
         { who: '我', title: '打開卡片，看 AI Agent 的留言', desc: '執行結果直接回報在卡片上：測資已啟用、App 畫面也對', ms: 6000,
           end: { hero: ['review', CARD.mocked], others: 'todo', focus: ['review'], ui: function () { openReview('result', ''); } },
@@ -2519,7 +2507,7 @@
         { who: '自動', title: '草稿送驗收', desc: '卡片從「執行中」移到「待驗收」，等我確認', ms: 3500,
           end: { hero: ['review', CARD.drafted], others: 'todo', focus: ['review'] },
           play: function () {
-            seq([wait(300), act(function () { setWork(4); }), progress(100), wait(600), leaveWork('luna'), wait(700), move(HERO, 'review', CARD.drafted)]);
+            seq([wait(300), act(function () { setWork(4); }), progress(100), wait(600), hide(workPanel), wait(300), move(HERO, 'review', CARD.drafted)]);
           } },
         { who: '我', title: '打開卡片，確認回覆草稿', desc: '草稿寫在留言裡；要改、要送出，都在下方留言交代', ms: 6000,
           end: { hero: ['review', CARD.drafted], others: 'todo', focus: ['review'], ui: function () { openReview('draft', ''); } },
