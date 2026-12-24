@@ -85,43 +85,17 @@ cc-engineer[mood=panic] .eng-body{transform-origin:center bottom;animation:pz-sh
 body.dark .dayclock b{background:var(--yellow);color:var(--yTxt)}
 
 /* ---------- 常用積木 ---------- */
-.todo-shot{display:grid;place-items:center;align-content:center;gap:6px;border:2.5px dashed #A9A59D;border-radius:12px;background:repeating-linear-gradient(135deg,#fff 0 14px,#F4F2EC 14px 28px);color:var(--muted);text-align:center;font-size:17px;padding:12px}
-.todo-shot b{font-size:20px;color:var(--ink)}
-body.dark .todo-shot{background:repeating-linear-gradient(135deg,#33373E 0 14px,#2D3036 14px 28px);border-color:#77746D;color:#C9C5BD}
-body.dark .todo-shot b{color:#fff}
-.say{background:#fff;border:2px solid var(--border);border-radius:18px;padding:10px 18px;font-size:22px;font-weight:700;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.say.y{background:var(--yellow);border-color:var(--yLine);color:var(--yTxt)}
-.say.d{background:var(--ink);border-color:var(--ink);color:#fff}
 .lead{margin:0;font-size:24px;line-height:1.6;color:var(--body)}
 .lead b{color:var(--ink)}
-.big{font-size:64px;font-weight:700;line-height:1.1;color:var(--ink);margin:0}
-.toast2{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--border);border-left:6px solid var(--orange);border-radius:10px;padding:10px 14px;box-shadow:0 6px 16px rgba(0,0,0,.1);font-size:17px;color:var(--body)}
-.toast2 b{color:var(--ink);white-space:nowrap}
-.toast2 .msrc{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
-.msrc.sl{background:#4A154B}.msrc.tm{background:#4B53BC}.msrc.ml{background:#B8650A}.msrc.pn{background:#2F7D4F}
-.badge-count{display:grid;place-items:center;min-width:78px;height:78px;padding:0 14px;border-radius:39px;background:#B3261E;color:#fff;font-size:36px;font-weight:700;box-shadow:0 0 0 6px var(--bg)}
-.boom{display:grid;place-items:center;text-align:center;font-weight:700;color:#fff}
-.f.on.shake{animation:shake .5s 2}
-.fence{position:absolute;border:8px solid #D8B48A;border-radius:22px;background:#FFF6DA;box-shadow:inset 0 0 0 3px #8A6A45,0 0 0 3px #8A6A45}
-.fence .sign{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:var(--ink);color:var(--yellow);font-weight:700;font-size:18px;padding:4px 16px;border-radius:8px;white-space:nowrap}
-.pigrow{display:flex;align-items:flex-end;justify-content:space-around}
-.eqn{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;color:var(--ink)}
-.eqn i{font-style:normal;color:var(--orange);font-size:34px}
-.eqbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:200px;height:220px;background:#fff;border:2px solid var(--border);border-radius:16px;padding:12px}
-.eqbox small{font-size:16px;color:var(--muted2);font-weight:400}
 .breed{background:#fff;border:2px solid var(--border);border-radius:16px;padding:14px 14px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .breed h3{margin:0;font-size:24px;color:var(--ink)}
 .breed .mdl{font-size:15px;font-weight:700;color:var(--brown);background:var(--cream);border-radius:999px;padding:2px 12px}
 .breed p{margin:0;font-size:16px;line-height:1.5;color:var(--muted2)}
 .breed .use{font-size:16px;color:var(--ink);font-weight:700}
-.tagline{font-size:20px;color:var(--muted)}
 .pzlegend{display:flex;flex-direction:column;gap:12px}
 .pzlegend div{display:flex;align-items:center;gap:12px;font-size:19px;color:var(--body)}
 .pzlegend b{min-width:84px;color:var(--ink)}
-.homebtn{font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--yLine);border-radius:20px;padding:7px 20px;cursor:pointer}
-.homebtn:hover,.homebtn:focus-visible{background:var(--yellow);outline:none}
 .zap-hit{font-size:46px;font-weight:700;color:#B3261E;letter-spacing:2px;transform:rotate(-6deg)}
-.sun{border-radius:50%;background:radial-gradient(circle,#FFD966 0 55%,rgba(255,217,102,0) 70%)}
 
 /* ---------- 頁面積木 ---------- */
 .gate{overflow:hidden;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
@@ -149,19 +123,7 @@ body.dark .todo-shot b{color:#fff}
 .gate.cur .gsign{opacity:0}
 /* 派工頁：問題、豬、技能四組同步輪流，一組 2 秒、一輪 8 秒；四個疊在同一格，格子不會跳動。
    文字往上滑進滑出，豬轉出縮小、下一隻彈進來 */
-.swap4{display:grid;place-items:center}
-.swap4>*{grid-area:1/1;animation:swap4-text 8s infinite both}
-.swap4.pigs>*{animation-name:swap4-pig}
-.swap4>.toast2{justify-self:stretch}
-.swap4>:nth-child(2){animation-delay:-6s}
-.swap4>:nth-child(3){animation-delay:-4s}
-.swap4>:nth-child(4){animation-delay:-2s}
-@keyframes swap4-text{0%{opacity:0;transform:translateY(12px)}4%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-12px)}}
-@keyframes swap4-pig{0%{opacity:0;transform:scale(.4) rotate(-14deg)}4%{opacity:1;transform:scale(1.08) rotate(3deg)}7%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:scale(.4) rotate(14deg)}}
 cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-offset:4px;animation:pulse 1s infinite}
-.dusk{background:linear-gradient(180deg,#FFE3B0 0%,#FCEBD0 45%,#F7F5F0 80%)}
-.sun.setting{animation:sunset 6s ease-in-out forwards}
-@keyframes sunset{from{transform:translateY(-40px)}to{transform:translateY(120px)}}
 
 /* 片尾卡（07-wrapup）：黃色星星一圈圈往外擴散；色帶兩色交替，縮放 1/0.75² 剛好接回同色，所以能無縫循環 */
 .starburst .a{fill:#FFD54F;stroke:#FFD54F;stroke-linejoin:round}
@@ -175,7 +137,6 @@ cc-pig.suspect.cur .pz-art{border-radius:50%;outline:5px solid #B3261E;outline-o
   text-shadow:6.0px 0.0px 0 #5A3600,5.5px 2.3px 0 #5A3600,4.2px 4.2px 0 #5A3600,2.3px 5.5px 0 #5A3600,0.0px 6.0px 0 #5A3600,-2.3px 5.5px 0 #5A3600,-4.2px 4.2px 0 #5A3600,-5.5px 2.3px 0 #5A3600,-6.0px 0.0px 0 #5A3600,-5.5px -2.3px 0 #5A3600,-4.2px -4.2px 0 #5A3600,-2.3px -5.5px 0 #5A3600,-0.0px -6.0px 0 #5A3600,2.3px -5.5px 0 #5A3600,4.2px -4.2px 0 #5A3600,5.5px -2.3px 0 #5A3600,0 8px 0 #5A3600,0 14px 24px rgba(90,54,0,.35)}
 
 @media (prefers-reduced-motion:reduce){
-  cc-pig *,cc-engineer *,.f.on.shake,.sun.setting,cc-pig.suspect.cur .pz-art{animation:none!important}
+  cc-pig *,cc-engineer *,cc-pig.suspect.cur .pz-art{animation:none!important}
   .gate .door{transition:none}
-  .swap4>:not(:first-child){visibility:hidden}
 }
