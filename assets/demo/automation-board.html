@@ -1139,7 +1139,7 @@
     /* =========================================
        App 模擬需求流程
        ========================================= */
-    /* 待驗收時的卡片詳情：AI Agent 以留言回報，下方輸入框可再補充 */
+    /* 待驗收時的卡片詳情：AI Agent 以留言回報，下方輸入框可再留言 */
     .drawer.review { width: 880px; }
     .drawer .thread, .drawer.review .only-new, .drawer:not(.review) .only-review { display: none; }
     .drawer.review .thread { display: grid; gap: 9px; }
@@ -1512,8 +1512,8 @@
       </div>
 
       <div class="drawer-section">
-        <div class="drawer-label">補充 / 交接指示（管理者留言）</div>
-        <textarea class="drawer-textarea" id="drawerTextarea" readonly placeholder="請補充需求細節、欄位規則或驗收意見..."></textarea>
+        <div class="drawer-label">留言 / 交接指示</div>
+        <textarea class="drawer-textarea" id="drawerTextarea" readonly placeholder="請留言需求細節、欄位規則或驗收意見..."></textarea>
       </div>
     </div>
 
@@ -1821,7 +1821,7 @@
       var OTHERS = ALL_KEYS.filter(function (k) { return k !== HERO; });
       var DENSE_LIMIT = 2; /* 3 張以上就精簡顯示：最後一步亂序時執行中可能同時有 3 張帶進度條的卡 */
       var DENSER_LIMIT = 7; /* 超過 7 張再縮成一行標題，13 張也放得下 */
-      var DRAWER_TEXT = '補充：位置在 App 投研報告-理財講堂，觸發條件設為全部，建好後請確認 App 畫面。';
+      var DRAWER_TEXT = '留言：位置在 App 投研報告-理財講堂，觸發條件設為全部，建好後請確認 App 畫面。';
       var REDISPATCH_TEXT = '測資與 App 畫面都確認 OK，請回覆 Slack 原討論串，通知 PM 可以驗證。';
       var REPLY_TEXT = '@PM 模擬資料「歐印台積電」已建立，APP 投研報告-理財講堂已可看到，麻煩協助驗證～';
 
@@ -2244,12 +2244,12 @@
       /* 主角卡片在各階段的樣子 */
       var CARD = {
         todo: { statusText: '待補資料', statusClass: 'amber', cardClass: 'highlight-amber' },
-        dispatched: { statusText: '已派工', statusClass: 'purple', cardClass: 'highlight-purple', note: '已補充：投研報告-理財講堂，觸發條件全部。' },
+        dispatched: { statusText: '已派工', statusClass: 'purple', cardClass: 'highlight-purple', note: '已留言：投研報告-理財講堂，觸發條件全部。' },
         mocking: function (pct) {
           return { statusText: '執行中', statusClass: 'purple', cardClass: 'highlight-purple', tags: [{ text: 'Codex', cls: 'purple' }, { text: 'Medium', cls: 'green' }], progress: pct, progressLabel: '建立模擬測資' };
         },
         mocked: { statusText: '待驗收', statusClass: 'amber', cardClass: 'highlight-amber', note: 'AI Agent 已留言回報結果' },
-        noted: { statusText: '再派工', statusClass: 'purple', cardClass: 'highlight-purple', note: '補充：請回覆 Slack' },
+        noted: { statusText: '再派工', statusClass: 'purple', cardClass: 'highlight-purple', note: '留言：請回覆 Slack' },
         drafting: function (pct) {
           return { statusText: '執行中', statusClass: 'purple', cardClass: 'highlight-purple', tags: [{ text: 'gpt-6-luna', cls: 'purple' }, { text: 'Low', cls: 'green' }], progress: pct, progressLabel: '撰寫回覆草稿' };
         },
@@ -2285,7 +2285,7 @@
             comment({ who: '我', when: '稍早', body: REDISPATCH_TEXT }) +
             comment({ breed: 'luna', who: '笨笨豬（gpt-6-luna）', when: '剛剛', fresh: true, body: 'Slack 回覆草稿寫好了，確認後才會送出：<blockquote>' + REPLY_TEXT + '</blockquote>' })
           : comment({ breed: 'codex', who: '工頭豬（Codex）', when: '剛剛', fresh: true, body: RESULT_TEXT + RESULT_SHOTS });
-        btnReview.textContent = isDraft ? '確認送出' : '儲存補充';
+        btnReview.textContent = isDraft ? '確認送出' : '儲存留言';
         btnReview2.textContent = isDraft ? '退回修改' : '取消';
         drawerTextarea.value = text;
         drawer.classList.add('review', 'open');
@@ -2302,8 +2302,8 @@
       }
       /* 背景處理面板：豬仔打筆電，前 doneCount 項打勾、下一項轉圈；最後一項一直轉到按下一步 */
       var WORK = {
-        mock: { breed: 'codex', who: '工頭豬（Codex）', items: ['讀取卡片需求與補充條件', '套用技能 cube-mock-case', '建立測資，確認 App 畫面', '整理結果，回報到卡片'] },
-        reply: { breed: 'luna', who: '笨笨豬（gpt-6-luna）', items: ['讀取卡片上的補充', '對照 Slack 原討論串', '撰寫回覆草稿', '整理結果，回報到卡片'] }
+        mock: { breed: 'codex', who: '工頭豬（Codex）', items: ['讀取卡片需求與留言', '套用技能 cube-mock-case', '建立測資，確認 App 畫面', '整理結果，回報到卡片'] },
+        reply: { breed: 'luna', who: '笨笨豬（gpt-6-luna）', items: ['讀取卡片上的留言', '對照 Slack 原討論串', '撰寫回覆草稿', '整理結果，回報到卡片'] }
       };
       function setWork(doneCount) {
         Array.prototype.forEach.call(workList.children, function (li, i) {
@@ -2360,7 +2360,7 @@
           play: function () {
             seq([wait(300), click('我', heroCard), act(function () { openDrawer(''); })]);
           } },
-        { who: '我', title: '補充條件', desc: '需求沒講清楚的，補一句：App 位置、觸發條件', ms: 5500,
+        { who: '我', title: '留言說明條件', desc: '需求沒講清楚的，留言一句：App 位置、觸發條件', ms: 5500,
           end: { hero: ['todo', CARD.todo], others: 'todo', focus: ['todo'], ui: function () { openDrawer(DRAWER_TEXT); } },
           play: function () {
             seq([wait(300), click('我', function () { return drawerTextarea; }), type(drawerTextarea, DRAWER_TEXT, 55)]);
@@ -2404,12 +2404,12 @@
           play: function () {
             seq([wait(300), click('我', heroCard), dropCursor, act(function () { openReview('result', ''); })]);
           } },
-        { who: '我', title: '結果沒問題，順手補充下一步', desc: '在同一張卡片的輸入框補一句：請回覆 Slack', ms: 6000,
+        { who: '我', title: '結果沒問題，順手留言下一步', desc: '在同一張卡片的輸入框留言：請回覆 Slack', ms: 6000,
           end: { hero: ['review', CARD.mocked], others: 'todo', focus: ['review'], ui: function () { openReview('result', REDISPATCH_TEXT); } },
           play: function () {
             seq([wait(300), click('我', function () { return drawerTextarea; }), type(drawerTextarea, REDISPATCH_TEXT, 55)]);
           } },
-        { who: '我', title: '把卡片拉到「待派工」', desc: '補充存好，直接拉卡片，同一張接著用', ms: 5500,
+        { who: '我', title: '把卡片拉到「待派工」', desc: '留言存好，直接拉卡片，同一張接著用', ms: 5500,
           end: { hero: ['dispatch', CARD.noted], others: 'todo', focus: ['dispatch'] },
           play: function () {
             seq([wait(300), click('我', function () { return btnReview; }),
@@ -2429,7 +2429,7 @@
           play: function () {
             seq([wait(300), act(function () { setWork(4); }), progress(100), wait(600), hide(workPanel), wait(300), move(HERO, 'review', CARD.drafted)]);
           } },
-        { who: '我', title: '打開卡片，確認回覆草稿', desc: '草稿寫在留言裡；要改就在下方補充，沒問題就送出', ms: 6000,
+        { who: '我', title: '打開卡片，確認回覆草稿', desc: '草稿寫在留言裡；要改就在下方留言，沒問題就送出', ms: 6000,
           end: { hero: ['review', CARD.drafted], others: 'todo', focus: ['review'], ui: function () { openReview('draft', ''); } },
           play: function () {
             seq([wait(300), click('我', heroCard), dropCursor, act(function () { openReview('draft', ''); })]);
@@ -2446,7 +2446,7 @@
           play: function () {
             seq([wait(300), hide(slackModal), wait(500), move(HERO, 'done', CARD.done, { who: '我' })]);
           } },
-        { who: '總結', title: '其他十二件，走同一條路', desc: '補充、派工、執行、驗收、結案；我顧頭尾，豬仔跑中間', ms: 9000,
+        { who: '總結', title: '其他十二件，走同一條路', desc: '留言、派工、執行、驗收、結案；我顧頭尾，豬仔跑中間', ms: 9000,
           end: { hero: ['done', CARD.done], others: 'done', focus: ['done'], ui: openFinish },
           play: function () {
             /* 十二件亂序開跑、每站停留時間也隨機；抽幾件驗收不過，退回「待派工」重跑到通過為止
