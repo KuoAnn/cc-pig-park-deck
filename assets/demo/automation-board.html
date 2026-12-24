@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>任務交接站：自動化看板生命週期 POC</title>
+  <link rel="stylesheet" href="../css/story.css">
+  <script src="../js/story.js" defer></script>
   <style>
     /* =========================================
        設計系統與色票變數
@@ -1137,18 +1139,10 @@
     /* =========================================
        App 模擬需求流程
        ========================================= */
-    .mock-form { display: grid; grid-template-columns: 1fr 1fr 150px; gap: 10px 14px; margin-bottom: 14px; }
-    .mock-form label { font-size: 13px; color: var(--text-secondary); }
-    .mock-form input {
-      display: block; width: 100%; height: 38px; margin-top: 3px; padding: 0 12px; font: inherit; font-size: 16px; color: #f8e3a8;
-      background: var(--bg-base); border: 1px solid var(--border-light); border-radius: var(--radius-sm); outline: none;
-    }
-    .mock-form .btn-primary { grid-column: 3; grid-row: 1 / 3; align-self: end; height: 38px; font-size: 16px; }
-    .mock-result { min-height: 148px; border: 1.5px dashed var(--border-light); border-radius: var(--radius-md); }
-    .mock-result .reveal:not(.on), .ok-line.reveal:not(.on) { opacity: 0; }
     .reveal { opacity: 0.12; transition: opacity 0.4s ease, border-color 0.4s ease; }
     .reveal.on { opacity: 1; }
     .shot-img { display: block; width: 100%; border-radius: var(--radius-md); }
+    .ok-line.reveal:not(.on) { opacity: 0; }
     .ok-line { margin-top: 14px; font-size: 18px; font-weight: 700; color: #9be9a8; text-align: center; }
 
     .app-check { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; }
@@ -1157,6 +1151,35 @@
     .check-list small { display: block; font-size: 13px; font-weight: 400; color: var(--text-secondary); }
     .check-list .reveal.on { border-color: var(--green); }
     .check-list .reveal.on::before { content: '✓'; float: right; color: #9be9a8; font-size: 20px; }
+
+    /* AI Agent 背景處理中：豬仔打筆電＋工作項目逐項打勾，停在這一步時持續轉動 */
+    .work-panel {
+      position: fixed; left: 50%; bottom: 100px; z-index: 66; width: min(680px, 92vw); padding: 18px 26px;
+      display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: center;
+      background: rgba(22, 27, 34, 0.98); border: 1.5px solid var(--purple); border-radius: var(--radius-lg);
+      opacity: 0; pointer-events: none; transform: translate(-50%, 24px);
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-panel.show { opacity: 1; transform: translate(-50%, 0); animation: workGlow 2s ease-in-out infinite; }
+    .embed .work-panel { bottom: 18px; }
+    @keyframes workGlow {
+      0%, 100% { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 14px rgba(163, 113, 247, 0.25); }
+      50% { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 38px rgba(163, 113, 247, 0.65); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes workDot { 0%, 60%, 100% { opacity: 0.2; } 30% { opacity: 1; } }
+    .work-title { font-size: 21px; font-weight: 700; color: #fff; }
+    .work-title i { font-style: normal; animation: workDot 1.2s infinite; }
+    .work-title i:nth-of-type(2) { animation-delay: 0.2s; }
+    .work-title i:nth-of-type(3) { animation-delay: 0.4s; }
+    .work-list { list-style: none; margin: 10px 0 12px; display: grid; gap: 7px; }
+    .work-list li { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--text-secondary); }
+    .work-list li::before { content: ''; flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid var(--border-light); font-size: 14px; line-height: 15px; text-align: center; }
+    .work-list li.now { color: #fff; font-weight: 700; }
+    .work-list li.now::before { border-color: rgba(163, 113, 247, 0.3); border-top-color: #d2baff; animation: spin 0.8s linear infinite; }
+    .work-list li.ok { color: #9be9a8; }
+    .work-list li.ok::before { content: '✓'; border-color: var(--green); font-weight: 700; }
+    .work-hint { font-size: 14px; color: #d2baff; }
 
     /* 模擬 Slack 視窗 */
     .slack-win {
@@ -1573,23 +1596,14 @@
     </table>
   </section>
 
-  <!-- 成功建立模擬測資 -->
-  <section class="matrix-modal" id="mockModal">
-    <div class="matrix-header">
-      <div class="matrix-title">工頭豬（Codex）建立模擬測資</div>
-      <span class="matrix-sub">cube-mock-case</span>
+  <!-- AI Agent 背景處理中（內容由 openWork 填入） -->
+  <section class="work-panel" id="workPanel">
+    <div id="workPig"></div>
+    <div>
+      <div class="work-title"><span id="workWho"></span> 背景處理中<i>．</i><i>．</i><i>．</i></div>
+      <ul class="work-list" id="workList"></ul>
+      <div class="work-hint">我不用盯著看，做完會自動送「待驗收」</div>
     </div>
-    <div class="mock-form">
-      <label>測資名稱<input type="text" readonly tabindex="-1" data-value="測試歐印台積電"></label>
-      <label>觸發條件<input type="text" readonly tabindex="-1" data-value="全部"></label>
-      <label>標題<input type="text" readonly tabindex="-1" data-value="歐印台積電"></label>
-      <label>內容<input type="text" readonly tabindex="-1" data-value="買就對了"></label>
-      <button type="button" class="btn-primary" id="btnMock" tabindex="-1">建立測資</button>
-    </div>
-    <div class="mock-result">
-      <img class="shot-img reveal" src="../img/10-results-1.jpg" alt="mock 工具：測資「測試歐印台積電」已開啟，狀態碼 200，模擬回應查詢成功">
-    </div>
-    <div class="ok-line reveal">✓ 模擬測資建立成功，狀態碼 200</div>
   </section>
 
   <!-- 確認 App 畫面 -->
@@ -1848,12 +1862,13 @@
       var drawerTextarea = document.getElementById('drawerTextarea');
       var btnDispatch = document.getElementById('btnDispatch');
       var matrixModal = document.getElementById('matrixModal');
-      var mockModal = document.getElementById('mockModal');
+      var workPanel = document.getElementById('workPanel');
+      var workPig = document.getElementById('workPig');
+      var workWho = document.getElementById('workWho');
+      var workList = document.getElementById('workList');
       var appModal = document.getElementById('appModal');
       var slackModal = document.getElementById('slackModal');
       var heroRow = document.getElementById('heroRow');
-      var mockInputs = document.querySelectorAll('.mock-form input');
-      var btnMock = document.getElementById('btnMock');
       var slackLabel = document.getElementById('slackLabel');
       var slackDraft = document.getElementById('slackDraft');
       var drawerStatus = document.getElementById('drawerStatus');
@@ -1926,14 +1941,13 @@
         ghosts.forEach(function (g) { g.remove(); });
         if (drawer) drawer.classList.remove('open');
         if (matrixModal) matrixModal.classList.remove('show');
-        if (mockModal) mockModal.classList.remove('show');
+        workPanel.classList.remove('show');
         appModal.classList.remove('show');
         slackModal.classList.remove('show', 'sent');
         document.querySelectorAll('.drag-card, .demo-cursor, .click-ring').forEach(function (el) { el.remove(); });
         cursor = null;
         heroRow.classList.remove('pick');
         document.querySelectorAll('tr.scan').forEach(function (el) { el.classList.remove('scan'); });
-        mockInputs.forEach(function (el) { el.value = ''; });
         document.querySelectorAll('.reveal').forEach(function (el) { el.classList.remove('on'); });
       }
 
@@ -2230,7 +2244,7 @@
         pulled: { statusText: '再派工', statusClass: 'purple', cardClass: 'highlight-purple', note: '測資與 App 畫面驗收 OK' },
         noted: { statusText: '再派工', statusClass: 'purple', cardClass: 'highlight-purple', note: '補充：請回覆 Slack' },
         drafting: function (pct) {
-          return { statusText: '執行中', statusClass: 'purple', cardClass: 'highlight-purple', tags: [{ text: 'gpt-6-luna', cls: 'purple' }, { text: 'Low', cls: 'green' }], note: '補充：請回覆 Slack', progress: pct, progressLabel: '撰寫回覆草稿' };
+          return { statusText: '執行中', statusClass: 'purple', cardClass: 'highlight-purple', tags: [{ text: 'gpt-6-luna', cls: 'purple' }, { text: 'Low', cls: 'green' }], progress: pct, progressLabel: '撰寫回覆草稿' };
         },
         drafted: { statusText: '草稿待確認', statusClass: 'amber', cardClass: 'highlight-amber', note: 'Slack 回覆草稿已寫好' },
         replied: { statusText: '已回覆', statusClass: 'green', cardClass: 'highlight-green', note: '測資、App 畫面、Slack 回覆都完成', noteClass: 'pass' },
@@ -2251,14 +2265,34 @@
         cursor = null;
         done();
       }
-      function fillMock(created) {
-        mockInputs.forEach(function (el) { el.value = el.dataset.value; });
-        if (created) mockModal.querySelectorAll('.reveal').forEach(on);
-        mockModal.classList.add('show');
+      /* 背景處理面板：豬仔打筆電，前 doneCount 項打勾、下一項轉圈；最後一項一直轉到按下一步 */
+      var WORK = {
+        mock: { breed: 'codex', who: '工頭豬（Codex）', items: ['讀取卡片需求與補充條件', '套用技能 cube-mock-case', '建立測資，確認 App 畫面', '整理結果，回報到卡片'] },
+        reply: { breed: 'luna', who: '笨笨豬（gpt-6-luna）', items: ['讀取卡片上的補充', '對照 Slack 原討論串', '撰寫回覆草稿', '整理結果，回報到卡片'] }
+      };
+      function setWork(doneCount) {
+        Array.prototype.forEach.call(workList.children, function (li, i) {
+          li.className = i < doneCount ? 'ok' : i === doneCount ? 'now' : '';
+        });
+      }
+      function openWork(name, doneCount) {
+        var w = WORK[name];
+        workPig.innerHTML = '<cc-pig breed="' + w.breed + '" state="run" size="150" notag aria-hidden="true"></cc-pig>';
+        workWho.textContent = w.who;
+        workList.innerHTML = w.items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        setWork(doneCount);
+        workPanel.classList.add('show');
+      }
+      function playWork(name) {
+        var list = [wait(300), act(function () { openWork(name, 0); })];
+        [40, 65, 90].forEach(function (pct, i) {
+          list.push(wait(1500), act(function () { setWork(i + 1); }), progress(pct));
+        });
+        seq(list);
       }
       function openSlack(state) {
         slackModal.classList.toggle('sent', state === 'sent');
-        slackLabel.textContent = state === 'writing' ? '草稿・笨笨豬撰寫中' : '草稿・笨笨豬寫好，等我確認';
+        slackLabel.textContent = '草稿・笨笨豬寫好，等我確認';
         slackDraft.value = REPLY_TEXT;
         slackModal.classList.add('show');
       }
@@ -2315,27 +2349,13 @@
           play: function () {
             seq([wait(300), hide(matrixModal), wait(400), move(HERO, 'doing', CARD.mocking(5)), wait(150), progress(20)]);
           } },
-        { who: '豬仔', title: '填入模擬測資', desc: '照需求把名稱、標題、內容、觸發條件填好', ms: 8000,
-          end: { hero: ['doing', CARD.mocking(60)], others: 'todo', focus: ['doing'], ui: function () { fillMock(false); } },
-          play: function () {
-            var list = [wait(300), show(mockModal), wait(400)];
-            mockInputs.forEach(function (el) {
-              list.push(click('豬仔', function () { return el; }), type(el, el.dataset.value, 60));
-            });
-            list.push(progress(60));
-            seq(list);
-          } },
-        { who: '豬仔', title: '成功建立模擬測資', desc: '按下建立，測資已開啟，API 回 200、查詢成功', ms: 5000,
-          end: { hero: ['doing', CARD.mocking(100)], others: 'todo', focus: ['doing'], ui: function () { fillMock(true); } },
-          play: function () {
-            var parts = mockModal.querySelectorAll('.reveal');
-            seq([wait(300), click('豬仔', function () { return btnMock; }), wait(400),
-              act(function () { on(parts[0]); }), wait(700), act(function () { on(parts[1]); }), progress(100)]);
-          } },
+        { who: '豬仔', title: 'AI Agent 背景處理中', desc: '工頭豬自己建測資、自己確認畫面，我可以先忙別的', ms: 7500,
+          end: { hero: ['doing', CARD.mocking(90)], others: 'todo', focus: ['doing'], ui: function () { openWork('mock', 3); } },
+          play: function () { playWork('mock'); } },
         { who: '自動', title: '做完送驗收', desc: '卡片從「執行中」移到「待驗收」，換我看', ms: 3500,
           end: { hero: ['review', CARD.mocked], others: 'todo', focus: ['review'] },
           play: function () {
-            seq([wait(300), hide(mockModal), wait(400), move(HERO, 'review', CARD.mocked)]);
+            seq([wait(300), act(function () { setWork(4); }), progress(100), wait(600), hide(workPanel), wait(300), move(HERO, 'review', CARD.mocked)]);
           } },
         { who: '我', title: '確認 App 畫面，模擬成功', desc: '打開卡片，位置、標題、內容逐項對過需求', ms: 8000,
           end: { hero: ['review', CARD.mocked], others: 'todo', focus: ['review'], ui: function () {
@@ -2369,16 +2389,13 @@
               closeDrawer, wait(450),
               move(HERO, 'doing', CARD.drafting(5)), wait(150), progress(20)]);
           } },
-        { who: '豬仔', title: '寫 Slack 回覆草稿', desc: '在原討論串寫好回覆，但不會自己送出', ms: 6500,
-          end: { hero: ['doing', CARD.drafting(100)], others: 'todo', focus: ['doing'], ui: function () { openSlack('writing'); } },
-          play: function () {
-            seq([wait(300), act(function () { openSlack('writing'); slackDraft.value = ''; }), wait(500),
-              click('豬仔', function () { return slackDraft; }), type(slackDraft, REPLY_TEXT, 55), progress(100)]);
-          } },
+        { who: '豬仔', title: 'AI Agent 背景處理中', desc: '笨笨豬在背景寫 Slack 回覆草稿，但不會自己送出', ms: 7500,
+          end: { hero: ['doing', CARD.drafting(90)], others: 'todo', focus: ['doing'], ui: function () { openWork('reply', 3); } },
+          play: function () { playWork('reply'); } },
         { who: '自動', title: '草稿送驗收', desc: '卡片從「執行中」移到「待驗收」，等我確認', ms: 3500,
           end: { hero: ['review', CARD.drafted], others: 'todo', focus: ['review'] },
           play: function () {
-            seq([wait(300), hide(slackModal), wait(400), move(HERO, 'review', CARD.drafted)]);
+            seq([wait(300), act(function () { setWork(4); }), progress(100), wait(600), hide(workPanel), wait(300), move(HERO, 'review', CARD.drafted)]);
           } },
         { who: '我', title: '看過草稿，按下送出', desc: 'Slack 回覆成功，PM 可以開始驗證', ms: 6000,
           end: { hero: ['review', CARD.replied], others: 'todo', focus: ['review'], ui: function () { openSlack('sent'); } },
