@@ -14,7 +14,7 @@ window.DECK_PAGES = [
   },
   {
     "file": "04-workflow.html",
-    "title": "還好我有看板自動化工作流"
+    "title": "整合導入看板自動化工作流"
   },
   {
     "file": "05-breeds.html",
