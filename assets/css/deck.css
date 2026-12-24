@@ -162,6 +162,7 @@ body.dark #counter{color:#77746D}
 /* 一天要接的雜事：九張卡先排 3×3（--x/--y），第 3 步（.cur）移到聰明豬／笨笨豬的分流區（--x2/--y2/--h2），分類標籤換成技能 */
 .trittl span{position:absolute;inset:0;white-space:nowrap;visibility:hidden}
 .trittl span.cur{visibility:visible}
+.trittl .mess{display:inline-block;margin-left:10px;padding:0 10px;border-radius:10px;background:var(--yellow);color:var(--yTxt);font-size:60px;line-height:70px;transform:rotate(-6deg)}
 .wtoast.ask{left:var(--x);top:var(--y);width:360.8px;height:128px;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),left .7s ease,top .7s ease,width .7s ease,height .7s ease}
 .wtoast.ask.cur{left:var(--x2);top:var(--y2);width:527px;height:var(--h2)}
 .wtoast.ask.cur>div{padding-top:6px;padding-bottom:6px;box-shadow:none}

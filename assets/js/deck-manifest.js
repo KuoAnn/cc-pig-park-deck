@@ -10,7 +10,7 @@ window.DECK_PAGES = [
   },
   {
     "file": "03-daily-asks.html",
-    "title": "工程師一天要接的雜事"
+    "title": "要做的事情又多又雜"
   },
   {
     "file": "04-workflow.html",
