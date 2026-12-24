@@ -154,7 +154,6 @@ body.dark #counter{color:#77746D}
 .askeq{display:flex;align-items:center;justify-content:flex-end;gap:8px}
 .askeq i{font-style:normal;font-weight:700;font-size:26px;color:var(--orange)}
 .wtoast.ask code{grid-area:3/1/4/3;justify-self:start;margin-top:5px;padding:2px 9px;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.wtoast.cur>div{box-shadow:0 0 0 4px var(--yellow),0 12px 28px rgba(0,0,0,.28)}
 .askmore{display:grid;place-items:center;text-align:center;border:2px dashed #B9B3A6;border-radius:12px;color:var(--muted);font-size:17px;font-weight:700;line-height:1.6}
 .pen.on{animation:none}
 .piglet{transform-box:fill-box;transform-origin:center bottom;animation:hop 1.8s ease-in-out infinite}
