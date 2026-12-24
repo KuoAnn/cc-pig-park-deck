@@ -1,45 +1,30 @@
 /*
  * deck.js — 每頁共用的簡報 runtime
- *  - 注入共用元件：HUD（回首頁／備忘稿／全螢幕按鈕）、頁碼、備忘稿面板
+ *  - 注入共用元件：HUD（回首頁／全螢幕按鈕）、頁碼
  *  - 頁內分步（data-steps / .f[data-s] / [data-cur] / demo 狀態）
  *  - 跨頁導航：依 deck-manifest.js 的 DECK_PAGES 決定上下頁（標 hidden: true 的頁面播放時跳過）
  *  - 網址 hash：#2 = 本頁第 2 步；#end = 本頁最後一步
- *  - 計時器與備忘稿開關以 sessionStorage 跨頁保留
  */
 (() => {
   const PAGES = (window.DECK_PAGES || []).filter((p) => !p.hidden);
-  const ss = {
-    get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
-  };
 
   /* ---------- 共用元件：注入 chrome ---------- */
   document.body.insertAdjacentHTML("beforeend", `
 <div id="hud">
   <button id="bHome" title="回到首頁 (H)">回首頁</button>
-  <button id="bNotes" title="備忘稿 (N)">備忘稿</button>
   <button id="bFull" title="全螢幕 (F)">全螢幕</button>
 </div>
-<div id="counter" aria-live="polite"></div>
-<aside id="notes" hidden>
-  <div class="nh"><b id="nTitle"></b><button id="timer" title="點一下歸零">00:00</button></div>
-  <div id="nBody"></div>
-</aside>`);
+<div id="counter" aria-live="polite"></div>`);
 
   const stage = document.getElementById("stage");
   const viewport = document.getElementById("viewport");
-  const notes = document.getElementById("notes");
-  const timerBtn = document.getElementById("timer");
   const el = document.querySelector(".slide");
   const maxStep = +el.dataset.steps || 0;
 
   const file = decodeURIComponent(location.pathname.split("/").pop());
   const pageIdx = PAGES.findIndex((p) => p.file === file);
-  const title = pageIdx >= 0 ? PAGES[pageIdx].title : el.getAttribute("aria-label") || "";
-  const notesText = (document.getElementById("speaker-notes")?.textContent || "").trim();
 
   let step = 0;
-  let t0 = +ss.get("herdr-t0") || null;
 
   document.querySelectorAll("[data-d]").forEach((x) => (x.style.transitionDelay = `${+x.dataset.d * 0.15}s`));
 
@@ -85,8 +70,6 @@
 
     const n = pageIdx >= 0 ? pageIdx + 1 : "?";
     document.getElementById("counter").textContent = `${n} / ${PAGES.length || "?"}`;
-    document.getElementById("nTitle").textContent = `${n}. ${title}`;
-    document.getElementById("nBody").textContent = notesText;
     try { history.replaceState(null, "", step ? `#${step}` : location.pathname + location.search); } catch (e) {}
   }
 
@@ -98,9 +81,7 @@
     if (pageIdx === 0) { step = 0; render(true); }
     else goPage(0);
   }
-  function startTimer() { if (!t0) { t0 = Date.now(); ss.set("herdr-t0", t0); } }
   function next() {
-    startTimer();
     if (step < maxStep) { step++; render(false); }
     else if (pageIdx >= 0) goPage(pageIdx + 1);
   }
@@ -109,12 +90,6 @@
     else if (pageIdx >= 0) goPage(pageIdx - 1, "#end");
   }
 
-  function setNotes(open) {
-    notes.hidden = !open;
-    document.body.classList.toggle("notes-open", open);
-    ss.set("herdr-notes", open ? "1" : "");
-  }
-  function toggleNotes() { setNotes(notes.hidden); setTimeout(fit, 320); }
   function full() {
     if (document.fullscreenElement) document.exitFullscreen?.();
     else document.documentElement.requestFullscreen?.().catch(() => {});
@@ -127,7 +102,6 @@
     else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
     else if (k === "Home" || k === "h" || k === "H") goHome();
     else if (k === "End") goPage(PAGES.length - 1);
-    else if (k === "n" || k === "N") toggleNotes();
     else if (k === "f" || k === "F") full();
   });
   stage.addEventListener("click", (e) => {
@@ -146,16 +120,7 @@
   document.getElementById("bHome").addEventListener("click", goHome);
   // 頁面內的回首頁按鈕（data-home）：不觸發舞台的上一步／下一步
   document.querySelectorAll("[data-home]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); goHome(); }));
-  document.getElementById("bNotes").addEventListener("click", toggleNotes);
   document.getElementById("bFull").addEventListener("click", full);
-  timerBtn.addEventListener("click", () => { t0 = Date.now(); ss.set("herdr-t0", t0); });
-  function tick() {
-    const s = t0 ? Math.floor((Date.now() - t0) / 1000) : 0;
-    timerBtn.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-    timerBtn.style.color = s > 180 ? "#FF9C8A" : "#fff";
-  }
-  setInterval(tick, 500);
-  tick();
 
   let hudT;
   document.addEventListener("mousemove", () => {
@@ -165,7 +130,6 @@
   });
 
   window.addEventListener("resize", fit);
-  if (ss.get("herdr-notes")) setNotes(true);
   fit();
   const h = location.hash.slice(1);
   step = h === "end" ? maxStep : Math.min(Math.max(parseInt(h, 10) || 0, 0), maxStep);

@@ -25,7 +25,7 @@ index.html                 入口
 slides/NN-slug.html        每頁一檔
 assets/css/deck.css        v1 共用樣式（標題、標籤、卡片、截圖框…）
 assets/css/story.css       故事線元件與動畫
-assets/js/deck.js          簡報 runtime：HUD、頁碼、備忘稿、分步、跨頁導航
+assets/js/deck.js          簡報 runtime：HUD、頁碼、分步、跨頁導航
 assets/js/story.js         <cc-pig>、<cc-engineer>、時鐘進度條
 assets/js/deck-manifest.js 頁序清單
 assets/js/bumblebee.js     《大黃蜂的飛行》主旋律（公版曲），Web Audio 即時合成、不需音檔；06-board 最後一步播放，M 靜音
@@ -57,9 +57,8 @@ assets/demo/automation-board.html  工作流看板動畫：直接開可獨立播
 ## 編輯單頁
 - 分步：`data-steps="N"`；元素加 `class="f" data-s="k"` 第 k 步出現，`data-fx` 選效果（up／pop／drop／left）；`data-cur="k"` 在第 k 步加 `.cur`，加 `data-hold` 之後保持。
 - 深色頁：section 加 `data-dark`。
-- 備忘稿：頁尾 `<script type="text/plain" id="speaker-notes">`，含講稿與時間配速。
 - 新增一頁：複製相近頁面，再到 `deck-manifest.js` 加一行。
 - 暫時隱藏一頁：在 `deck-manifest.js` 那一頁加 `"hidden": true`，播放與頁碼都會跳過它（檔案保留，拿掉這行就恢復）。
 
 ## 導航
-→／空白／Enter 下一步（最後一步換頁），←／Backspace 上一步，H／Home 回首頁（右上角按鈕、末頁按鈕也可），End 末頁，N 備忘稿，F 全螢幕。
+→／空白／Enter 下一步（最後一步換頁），←／Backspace 上一步，H／Home 回首頁（右上角按鈕、末頁按鈕也可），End 末頁，F 全螢幕。

@@ -7,8 +7,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--outer);overflow:hidden}
 body{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--body);-webkit-font-smoothing:antialiased}
-#viewport{position:fixed;inset:0;display:grid;place-items:center;place-content:center;overflow:hidden;transition:bottom .3s}
-body.notes-open #viewport{bottom:32vh}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;place-content:center;overflow:hidden}
 #stage{width:1280px;height:720px;flex:none;position:relative;background:var(--bg);box-shadow:0 10px 40px rgba(0,0,0,.12);overflow:hidden;cursor:pointer}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
 .slide.active{opacity:1;visibility:visible;transition:opacity .35s ease}
@@ -190,12 +189,6 @@ body.hud-on #hud,#hud:focus-within{opacity:1}
 #hud .grp button[aria-pressed=true]{background:var(--yellow);color:var(--yTxt);font-weight:700}
 #hud button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 #counter{position:fixed;right:16px;bottom:10px;font-size:13px;color:#8A877F;z-index:4;pointer-events:none}
-body.notes-open #counter{bottom:calc(32vh + 10px)}
-#notes{position:fixed;left:0;right:0;bottom:0;height:32vh;background:var(--ink);color:#F3F1EC;padding:14px 28px 20px;overflow:auto;z-index:6}
-#notes .nh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:16px}
-#notes .nh b{font-size:16px;color:var(--yellow)}
-#timer{font:600 18px/1 ui-monospace,Consolas,monospace;background:#3F434A;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
-#nBody{white-space:pre-wrap;font-size:17px;line-height:1.65}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
