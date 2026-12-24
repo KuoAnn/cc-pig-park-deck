@@ -119,7 +119,6 @@ body.dark #counter{color:#77746D}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .ctitle{margin:0;font-size:84px;line-height:1.12;font-weight:700;color:var(--ink);letter-spacing:2px}
 .csub{margin:0;font-size:28px;line-height:1.5;color:var(--body)}
-.cmeta{font-size:17px;color:var(--muted2)}
 /* 痛點：角色＋通知塞滿畫面 */
 .charart{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
 .swapc{position:absolute;inset:0;opacity:0;transition:opacity .35s}
