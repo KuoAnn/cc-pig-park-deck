@@ -1,7 +1,7 @@
 /*
  * deck.js — 每頁共用的簡報 runtime
  *  - 注入共用元件：HUD（回首頁／全螢幕按鈕）、頁碼
- *  - 頁內分步（data-steps / .f[data-s] / [data-cur] / demo 狀態）
+ *  - 頁內分步（data-steps / .f[data-s] / [data-cur]）
  *  - 跨頁導航：依 deck-manifest.js 的 DECK_PAGES 決定上下頁（標 hidden: true 的頁面播放時跳過）
  *  - 網址 hash：#2 = 本頁第 2 步；#end = 本頁最後一步
  */
@@ -34,30 +34,6 @@
     stage.style.transform = `scale(${s})`;
   }
 
-  const CHIP = { "待處理": "c-todo", "處理中": "c-doing", "已完成": "c-done", "處理完成": "c-done", "篩選中": "c-filter", "看結果": "c-filter" };
-  function demo() {
-    el.querySelectorAll(".ds").forEach((d) => {
-      const n = +d.dataset.ds;
-      d.classList.toggle("cur", n === step);
-      d.classList.toggle("done", n < step);
-    });
-    el.querySelectorAll(".chip").forEach((c) => {
-      const st = JSON.parse(c.dataset.states)[step];
-      const label = (CHIP[st] === "c-done" ? "✓ " : "") + st;
-      if (c.textContent !== label) {
-        if (c.textContent) { c.classList.remove("flip"); void c.offsetWidth; c.classList.add("flip"); }
-        c.textContent = label;
-        c.className = "chip " + CHIP[st] + (c.classList.contains("flip") ? " flip" : "");
-      }
-    });
-    const AST = { run: "處理中", done: "完成", idle: "閒置", need: "needs you" };
-    el.querySelectorAll(".ast[data-states]").forEach((a) => {
-      const st = JSON.parse(a.dataset.states)[step];
-      if (!a.classList.contains("s-" + st)) { a.className = "ast s-" + st; a.textContent = AST[st]; }
-    });
-    el.querySelectorAll(".row[data-hl]").forEach((r) => r.classList.toggle("hl", JSON.parse(r.dataset.hl).includes(step)));
-  }
-
   function render(restart) {
     el.classList.add("active");
     const frags = el.querySelectorAll(".f");
@@ -65,7 +41,6 @@
     frags.forEach((x) => x.classList.toggle("on", +x.dataset.s <= step));
     el.querySelectorAll("[data-cur]").forEach((x) => x.classList.toggle("cur", +x.dataset.cur === step || (x.dataset.hold != null && step >= +x.dataset.cur)));
     document.body.classList.toggle("dark", el.hasAttribute("data-dark"));
-    if (el.hasAttribute("data-demo")) demo();
     document.dispatchEvent(new CustomEvent("deck:step", { detail: { step, slide: el } }));
 
     const n = pageIdx >= 0 ? pageIdx + 1 : "?";
@@ -118,8 +93,6 @@
   });
 
   document.getElementById("bHome").addEventListener("click", goHome);
-  // 頁面內的回首頁按鈕（data-home）：不觸發舞台的上一步／下一步
-  document.querySelectorAll("[data-home]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); goHome(); }));
   document.getElementById("bFull").addEventListener("click", full);
 
   let hudT;
